@@ -1,0 +1,101 @@
+/* Floor Plan: the walls are the plan's background showing through the gaps of a grid of rooms. */
+.lay-floor-plan{--fp-wall:var(--fg);--fp-floor:color-mix(in srgb,var(--a1) 8%,var(--bg));--fp-door:oklab(from var(--a1) max(l,.72) a b);--fp-ease:cubic-bezier(.22,1,.36,1);--fp-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;display:grid;gap:20px;color:var(--fg)}
+.lay-floor-plan svg{overflow:visible}
+/* The front door is the accent, kept light on a dark plan and dark on a light one. On light paper the less colour the
+   accent has, the closer the door comes to the ink of the walls, so a neutral theme still has one door that stands out */
+.lay-floor-plan-light{--fp-door:oklab(from var(--a1) min(l,.55,.25 + hypot(a,b) * 2) a b)}
+
+/* The sheet's head: banner, mark, name, the business's own buttons */
+.lay-floor-plan-head{display:grid;gap:16px}
+.lay-floor-plan-banner{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:4px}
+.lay-floor-plan-title{display:flex;align-items:center;gap:12px;min-width:0}
+.lay-floor-plan-mark{flex:none;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:4px;border:1.5px solid var(--fp-wall);font:500 13px/1 var(--fp-mono);letter-spacing:.02em;overflow:hidden}
+.lay-floor-plan-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.lay-floor-plan-wide{width:auto;max-width:152px;padding:4px 8px;border-color:var(--line)}
+.lay-floor-plan-wide img{width:auto;max-width:100%}
+.lay-floor-plan-id{display:grid;gap:2px;min-width:0}
+.lay-floor-plan-id h1{margin:0;font-size:22px;line-height:28px;font-weight:600;overflow-wrap:break-word}
+.lay-floor-plan-id p{margin:0;font-size:13px;line-height:18px;color:var(--muted)}
+.lay-floor-plan-acts{display:flex;flex-wrap:wrap;gap:8px}
+.lay-floor-plan-act{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .16s var(--fp-ease),border-color .16s var(--fp-ease)}
+.lay-floor-plan-act:hover{background:var(--card);border-color:var(--fp-wall)}
+.lay-floor-plan-act:focus-visible{outline:2px solid var(--atext);outline-offset:2px}
+
+/* The plan: exterior walls 6px, inner walls 3px */
+.lay-floor-plan-plan{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:0;padding:0;background:var(--fp-wall);border:6px solid var(--fp-wall)}
+.lay-floor-plan-room{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;min-height:120px;padding:16px 16px 12px;background:var(--bg);color:var(--fg);text-align:start;cursor:pointer;transition:background-color .18s var(--fp-ease)}
+/* After the room's all:unset, which would reset them */
+.lay-floor-plan-c2{grid-column:span 2}
+.lay-floor-plan-c3{grid-column:span 3}
+.lay-floor-plan-c4{grid-column:span 4}
+.lay-floor-plan-c6{grid-column:span 6}
+.lay-floor-plan-room:hover,.lay-floor-plan-room:focus-visible{background:var(--fp-floor)}
+.lay-floor-plan-room:focus-visible{outline:2px solid var(--atext);outline-offset:-6px}
+.lay-floor-plan-tx{display:grid;gap:4px;min-width:0;padding-right:32px}
+.lay-floor-plan-no{font:400 12px/16px var(--fp-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.lay-floor-plan-no em{margin-left:8px;font-style:normal;color:var(--atext)}
+.lay-floor-plan-tx b{font-size:15px;line-height:20px;font-weight:500;overflow-wrap:break-word}
+.lay-floor-plan-tx small{font-size:13px;line-height:20px;color:var(--muted)}
+
+/* The first room: the largest, with the front door */
+.lay-floor-plan-start{flex-direction:row;align-items:center;gap:20px;min-height:152px;padding:24px 20px 20px}
+.lay-floor-plan-start .lay-floor-plan-tx{flex:1;max-width:340px;padding-right:0}
+.lay-floor-plan-start .lay-floor-plan-tx b{font-size:20px;line-height:26px}
+
+/* Furniture, drawn in the muted ink */
+.lay-floor-plan .lay-floor-plan-furn{flex:none;align-self:flex-end;width:64px;height:44px;color:var(--muted);stroke-width:1.25;opacity:.8}
+.lay-floor-plan .lay-floor-plan-big{align-self:center;width:220px;height:120px;margin-left:auto}
+
+/* Doors: a gap in the wall above the room, the leaf and its swing */
+.lay-floor-plan-door{position:absolute;top:0;right:12px;width:28px;height:28px;color:var(--muted);transition:color .18s var(--fp-ease)}
+.lay-floor-plan-door::before{content:"";position:absolute;left:0;top:-3px;width:28px;height:3px;background:var(--bg)}
+.lay-floor-plan .lay-floor-plan-door svg{position:relative;display:block;width:28px;height:28px;stroke-width:1}
+.lay-floor-plan .lay-floor-plan-leaf{stroke-width:2;transform-box:fill-box;transform-origin:50% 0}
+.lay-floor-plan .lay-floor-plan-arc{stroke-dasharray:100}
+.lay-floor-plan-start .lay-floor-plan-door{right:16px;color:var(--fp-door)}
+.lay-floor-plan-start .lay-floor-plan-door::before{top:-6px;height:6px}
+.lay-floor-plan-room:hover .lay-floor-plan-door,.lay-floor-plan-room:focus-visible .lay-floor-plan-door{color:var(--fp-door)}
+.lay-floor-plan-room:hover .lay-floor-plan-leaf,.lay-floor-plan-room:focus-visible .lay-floor-plan-leaf{animation:lay-floor-plan-swing .48s var(--fp-ease) both}
+.lay-floor-plan-room:hover .lay-floor-plan-arc,.lay-floor-plan-room:focus-visible .lay-floor-plan-arc{animation:lay-floor-plan-trace .48s var(--fp-ease) both}
+@keyframes lay-floor-plan-swing{from{transform:rotate(90deg)}to{transform:rotate(0deg)}}
+@keyframes lay-floor-plan-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+/* Windows: the wall opened, with the frame and the glass drawn as three thin lines */
+.lay-floor-plan-win{position:absolute;box-sizing:border-box;border:1px solid var(--fp-wall);border-left:0;border-right:0;background:linear-gradient(var(--fp-wall),var(--fp-wall)) 50% 50%/100% 1px no-repeat var(--bg)}
+.lay-floor-plan-w1,.lay-floor-plan-w2{top:-6px;height:6px;width:18%}
+.lay-floor-plan-w1{left:8%}
+.lay-floor-plan-w2{left:38%}
+.lay-floor-plan-w5{bottom:-6px;height:6px;left:6%;width:15%}
+.lay-floor-plan-w3,.lay-floor-plan-w4{width:6px;height:44px;border:1px solid var(--fp-wall);border-top:0;border-bottom:0;background-size:1px 100%}
+.lay-floor-plan-w3{left:-6px;top:40px}
+.lay-floor-plan-w4{right:-6px;top:72px}
+
+/* Ask bar */
+.lay-floor-plan-ask{display:flex;gap:8px}
+.lay-floor-plan-ask input{all:unset;box-sizing:border-box;flex:1;min-width:0;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);font-size:16px;transition:border-color .16s var(--fp-ease)}
+.lay-floor-plan-ask input::placeholder{color:var(--muted);opacity:1}
+.lay-floor-plan-ask input:focus-visible{border-color:var(--fp-wall)}
+.lay-floor-plan-go{all:unset;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:4px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:500;cursor:pointer;transition:opacity .16s var(--fp-ease)}
+.lay-floor-plan-go:hover{opacity:.86}
+.lay-floor-plan-go:focus-visible{outline:2px solid var(--atext);outline-offset:2px}
+.lay-floor-plan-eg{display:none}
+
+/* Phone: rooms in twos, smaller drawings */
+@media (max-width:560px){
+.lay-floor-plan-room{min-height:112px;padding:12px}
+.lay-floor-plan-tx{padding-right:28px}
+.lay-floor-plan-door{right:8px}
+.lay-floor-plan-start{gap:12px;min-height:148px;padding:20px 16px 16px}
+.lay-floor-plan-start .lay-floor-plan-door{right:12px}
+.lay-floor-plan-start .lay-floor-plan-tx b{font-size:18px;line-height:24px}
+.lay-floor-plan .lay-floor-plan-furn{width:56px;height:40px}
+.lay-floor-plan .lay-floor-plan-big{width:132px;height:72px}
+.lay-floor-plan-w1{left:6%;width:22%}
+.lay-floor-plan-w2{left:40%;width:22%}
+.lay-floor-plan-m3{grid-column:span 3}
+.lay-floor-plan-m6{grid-column:span 6}
+}
+@media (prefers-reduced-motion:reduce){
+.lay-floor-plan .lay-floor-plan-leaf,.lay-floor-plan .lay-floor-plan-arc{animation:none!important}
+.lay-floor-plan-room,.lay-floor-plan-door,.lay-floor-plan-act,.lay-floor-plan-go{transition:none}
+}

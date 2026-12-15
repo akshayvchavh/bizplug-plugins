@@ -1,0 +1,11 @@
+{
+  "id": "floor-plan",
+  "name": "Floor Plan",
+  "version": "1.0.0",
+  "author": { "name": "AbdulBakr", "github": "AbdulBakr" },
+  "license": "MIT",
+  "summary": "Your menu drawn as the floor plan of a house: every button is a numbered room with a piece of furniture, the first is the largest room with the front door in your accent colour, and a room's door swings open when people point at it. Your banner, logo and name head the sheet, with an ask bar under the plan. Motion stops for people who turn it off on their device.",
+  "suits": "Realtors and property managers, home builders, architects and interior designers, holiday homes, hotels and B&Bs.",
+  "ownHeader": true,
+  "sample": "hospitality/demo-hotel"
+}
