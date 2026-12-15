@@ -41,7 +41,7 @@ Prefer not to write the file? Describe the industry in the [Propose a new indust
 - Every tool with its inputs, and how to call a plug-in yourself: [TOOLS.md](TOOLS.md) ([tools.json](tools.json))
 - Card themes, and how to propose one: [THEMES.md](THEMES.md)
 - Menu layouts, with desktop and mobile pictures, and how to code one: [LAYOUTS.md](LAYOUTS.md)
-- Activities and games in the card (a poll, a scored check, clips, a timed build; games: Firefly Maze, Cargo Drop, Comet Watch, Property Ladder) and the kit to build your own. Hosted plug-ins run BizPlug's own; contributions are welcome: [ACTIVITIES.md](ACTIVITIES.md)
+- Activities and games in the card (a poll, a scored check, clips, a timed build; games: Firefly Maze, Cargo Drop, Comet Watch, Property Ladder, Canyon Glide) and the kit to build your own. Hosted plug-ins run BizPlug's own; contributions are welcome: [ACTIVITIES.md](ACTIVITIES.md)
 - Contribute a plug-in, a theme, a layout or an industry: [Contribute](#contribute-plug-ins-themes-layouts-and-industries)
 - Skills for AI agents, such as building a business's plug-in from its website: [Skills](#skills-for-ai-agents)
 
@@ -164,10 +164,11 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plug-in. Questions: info@bizplug.ai.
 
-## Version 0.138.0
+## Version 0.139.0
 
 All 94 plug-ins share one version. What changed in each:
 
+- **0.139.0** (15 December 2026): Games: GamezPlug's game kit in the card, and Canyon Glide, a 3D flight through 45 gates.
 - **0.138.0** (15 December 2026): Event guide: Agenda, Speakers and Sponsors pages can say Coming Soon before your programme is published.
 - **0.137.0** (14 December 2026): Default Forms: change the words of the options your plug-in comes with, switch off the ones you do not use, and change Make a reservation or Leave a review to fit your business.
 - **0.136.0** (14 December 2026): Area guide: a topic's picture shows on its tile, not only once the topic is opened.

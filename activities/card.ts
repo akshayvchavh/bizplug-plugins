@@ -12,6 +12,8 @@ import type { Activity, Sample } from "./kit";
 const here = typeof __dirname !== "undefined" ? __dirname : dirname(fileURLToPath(import.meta.url));
 export const RUNTIME_JS = readFileSync(join(here, "runtime.js"), "utf8");
 export const RUNTIME_CSS = readFileSync(join(here, "runtime.css"), "utf8");
+/** GamezPlug's game kit (game-kit.js, plug-in 0.139.0): loaded before the runtime, which hands it to every game as ctx.kit. */
+export const GAME_KIT_JS = existsSync(join(here, "game-kit.js")) ? readFileSync(join(here, "game-kit.js"), "utf8") : "";
 
 export type Loaded = { dir: string; activity: Activity; sample: Sample; js: string; css: string; game: string; text: Record<string, string> };
 
@@ -32,7 +34,9 @@ export function load(dir: string): Loaded {
 /** The runtime, for Node: render(state) as the browser has it. */
 export function runtime(): { render: (state: unknown) => string; kinds: string[]; clean: (html: string) => string } {
   const box: { module: { exports: unknown }; globalThis?: unknown } = { module: { exports: {} } };
-  vm.runInNewContext(RUNTIME_JS, box);
+  vm.createContext(box);
+  if (GAME_KIT_JS) vm.runInContext(GAME_KIT_JS, box);
+  vm.runInContext(RUNTIME_JS, box);
   return box.module.exports as ReturnType<typeof runtime>;
 }
 
@@ -73,6 +77,7 @@ export function page(a: Loaded, o: { mode?: "dark" | "light"; callUrl?: string; 
   ask: function (text) { var n = document.getElementById("asked"); if (n) n.textContent = "Sent to the chat: " + text; } });`;
   return `<!doctype html><html lang="en" data-theme="${o.mode || "dark"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${a.activity.name}: BizPlug activity</title>
 <style>${TOKENS}\n${RUNTIME_CSS}\n${a.css}</style></head><body>${o.chrome || ""}<div id="app"></div>
+<script>${GAME_KIT_JS}</script>
 <script>${RUNTIME_JS}</script>
 <script>var A = ${js(a.activity)}; var B = ${js(a.sample?.business || { name: "Sample business" })}; var CUSTOM = ${custom}; var GAME = ${game};
 ${boot}</script></body></html>`;

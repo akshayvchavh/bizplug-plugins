@@ -913,7 +913,7 @@ const ACTIVITY_ADDONS: Addon[] = [
   // 0.127.0 (card-games.ts): switched on by the business itself on the Look tab; no content needed.
   {
     id: "activity-games", name: "Games", group: "card", status: "included",
-    what: "Short games in your card's menu: Firefly Maze (a maze chase), Cargo Drop (a falling-crates puzzle), Comet Watch (a space shooter) and Property Ladder (a home-merging puzzle).",
+    what: "Short games in your card's menu: Firefly Maze (a maze chase), Cargo Drop (a falling-crates puzzle), Comet Watch (a space shooter), Property Ladder (a home-merging puzzle) and Canyon Glide (a 3D flight through a canyon).",
     value: "Customers have something to play while they wait or browse, without leaving the chat.",
     steps: [
       "Open the Look tab of your plug-in and, under Games, tick the games you want and press Save.",

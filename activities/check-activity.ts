@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import vm from "node:vm";
 import { basename, join, resolve, sep } from "node:path";
 import { CAPABILITIES, Kit, RESTRICTED_RUNNERS, type Activity, type Sample, type Screen } from "./kit";
-import { customScreen, gameScript, load, runtime } from "./card";
+import { customScreen, GAME_KIT_JS, gameScript, load, runtime } from "./card";
 
 export const LIMITS = { tools: 6, screens: 8, datasets: 2, columns: 10, fields: 10, buttons: 4, steps: 8, js: 24_000, css: 16_000, game: 32_000, summary: 160, menuTitle: 30 };
 const ID = /^[a-z][a-z0-9-]{1,30}$/;
@@ -253,6 +253,10 @@ export function gameProblems(a: Activity, game: string): string[] {
   if (/\$\{/.test(game) && /`/.test(game)) out.push("game.js: use ' or \" strings joined with +, not template literals.");
   const code = codeOnly(game);
   for (const [re, what] of [...FORBIDDEN_JS, ...FORBIDDEN_GAME]) if (re.test(code)) out.push(`game.js uses ${what}, which a game may not.`);
+  // 0.139.0: GamezPlug's game kit (ctx.kit) is in the card from that version on, so a game that uses it needs it.
+  const needs = String(a.needs || "0.0.0").split(".").map(Number);
+  const older = needs[0] === 0 && (needs[1] ?? 0) < 139;
+  if (/\bctx\s*\.\s*kit\b/.test(code) && older) out.push('game.js uses ctx.kit (GamezPlug\'s game kit), which the card has from plug-in 0.139.0: set "needs": "0.139.0" or later.');
   return out;
 }
 
@@ -261,14 +265,16 @@ export function gameProblems(a: Activity, game: string): string[] {
  * game over, in a sandbox that stops it after 5 seconds. What draw returns must be shapes the runtime knows.
  */
 export function playProblems(game: string, steps = 3600): string[] {
-  const play = `(function () {
+  // GamezPlug's kit is loaded first, as in the card (0.139.0), and the game gets it as ctx.kit.
+  const play = `${GAME_KIT_JS}
+;(function () {
 "use strict";
 ${game}
 var rng = (function (seed) { var a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(7);
 var keys = (function (seed) { var a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(11);
 var out = [];
 var KINDS = { rect: 6, circle: 5, poly: 8, line: 6, text: 6 };
-var g = game({ mode: "dark" });
+var g = game({ mode: "dark", kit: globalThis.GamesKit });
 if (!g || typeof g !== "object") return ["game(ctx) must return an object with width, height, start, step and draw."];
 ["start", "step", "draw"].forEach(function (k) { if (typeof g[k] !== "function") out.push("game(ctx) must return " + k + " as a function."); });
 ["width", "height"].forEach(function (k) { if (!(Number(g[k]) >= 64 && Number(g[k]) <= (k === "width" ? 480 : 640))) out.push("game(ctx) must return " + k + " as a number from 64 to " + (k === "width" ? 480 : 640) + "."); });

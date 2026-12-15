@@ -54,7 +54,7 @@ import { brand } from "@/lib/brand";
 import { siteConfig, siteOrigins } from "@/lib/seo";
 import { CARD_IMAGE_ORIGINS } from "@/lib/profile-store";
 import { LAYOUT_PACKAGES, type LayoutPackage } from "@/lib/layouts.generated";
-import { ACTIVITY_RUNTIME_CSS, ACTIVITY_RUNTIME_JS, BUILT_ACTIVITIES } from "@/lib/activities.generated";
+import { ACTIVITY_RUNTIME_CSS, ACTIVITY_RUNTIME_JS, BUILT_ACTIVITIES, GAME_KIT_JS } from "@/lib/activities.generated";
 
 export const PLUGIN_WIDGET_MIME = "text/html+skybridge";
 /** The same card for an MCP Apps host (Claude), from plug-in version 0.23.0. */
@@ -4260,7 +4260,8 @@ if (!window.openai && window.parent !== window) {
 function buildCard(packages: LayoutPackage[]): string {
   const code = packages.map((l) => `LAYOUTS[${JSON.stringify(l.meta.id)}] = (function () {\n"use strict";\n${l.js}\nreturn { render: render, own: ${l.meta.ownHeader ? "true" : "false"}, foot: ${l.meta.ownFooter ? "true" : "false"}, inner: ${l.meta.inner ? "true" : "false"} };\n})();`).join("\n");
   // 0.122.0: the kit's runtime, then each activity's screen.js as a function of its own, strict, with nothing of the card in reach.
-  const acts = `${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n") + "\n" + BUILT_ACTIVITIES.filter((b) => b.game).map((b) => `ACT_GAMES[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.game}\nreturn game;\n})();`).join("\n");
+  // 0.139.0: GamezPlug's game kit first (pure helpers, no page access), which the runtime hands to every game as ctx.kit.
+  const acts = `${GAME_KIT_JS}\n${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n") + "\n" + BUILT_ACTIVITIES.filter((b) => b.game).map((b) => `ACT_GAMES[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.game}\nreturn game;\n})();`).join("\n");
   const script = SCRIPT_SRC.replace("__LAYOUTS__", () => code).replace("__ACTIVITIES__", () => acts).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI));
   // 0.31.0: the layouts' own styles, each scoped under .lay-<id> (layout-check.ts), after the card's. A style
   // closing tag in a layout's CSS would end the style element, so it is taken out.

@@ -19,6 +19,9 @@
 // size, its controls and three pure functions, start(rand), step(state, input, rand) and draw(state). The runtime owns
 // the frame loop (60 steps a second), the keyboard and the touch buttons, and paints what draw returns: a list of
 // shapes (rect, circle, poly, line, text) in the game's own units. A game never touches the page, a timer or the network.
+// From plug-in 0.139.0 the card loads GamezPlug's game kit (game-kit.js) first, and every game gets it as ctx.kit: pure
+// helpers for collisions, timers, shapes, effects and 3D. The runtime applies the kit's screen shake (not with reduced
+// motion); the sounds a game asks for with kit.sfx are not played.
 //
 // render(state) is a pure function from the state to an HTML string, so it also runs in Node: the checker and
 // the pictures use it. mount() adds the taps, the tool calls, the timer, the sound and the game loop.
@@ -138,7 +141,7 @@
   function gameOf(st) {
     if (!st.game) return null;
     try {
-      var g = st.game({ mode: st.mode });
+      var g = st.game({ mode: st.mode, kit: root.GamesKit || undefined });
       if (!g || typeof g.start !== "function" || typeof g.step !== "function" || typeof g.draw !== "function") return null;
       g.width = Math.min(480, Math.max(64, Number(g.width) || 240));
       g.height = Math.min(640, Math.max(64, Number(g.height) || 320));
@@ -609,9 +612,17 @@
         var css = getComputedStyle(stage);
         var tok = {};
         Object.keys(TOKENS).forEach(function (k) { tok[k] = css.getPropertyValue("--" + k).trim() || "#888"; });
-        var paint = function (list) {
+        // 0.139.0: the kit's screen shake (kit.fx.shake), kept in the game's state; never with reduced motion.
+        var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var shiftOf = function (s) {
+          var k = root.GamesKit;
+          if (still || !k || !k.fx || typeof k.fx.shift !== "function") return [0, 0];
+          try { var v = k.fx.shift(s); return [num(v && v[0]), num(v && v[1])]; } catch { return [0, 0]; }
+        };
+        var paint = function (list, sh) {
           c2.setTransform(dpr, 0, 0, dpr, 0, 0);
           c2.clearRect(0, 0, g.width, g.height);
+          if (sh && (sh[0] || sh[1])) c2.setTransform(dpr, 0, 0, dpr, dpr * sh[0], dpr * sh[1]);
           (Array.isArray(list) ? list : []).slice(0, 4000).forEach(function (c) {
             if (!Array.isArray(c)) return;
             var col = function (v) { v = String(v || ""); return TOKENS[v] ? tok[v] : /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v) ? v : ""; };
@@ -684,7 +695,7 @@
               if (gs && gs.over) break;
             }
             if (n === 5) me.acc = 0;
-            paint(g.draw(gs));
+            paint(g.draw(gs), shiftOf(gs));
           } catch (e) {
             return fail(e);
           }

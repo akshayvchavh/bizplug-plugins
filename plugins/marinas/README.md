@@ -1,6 +1,6 @@
 # BizPlug Marinas & Boat Slips
 
-Version 0.138.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
+Version 0.139.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
 
 - Main function: Visitor berths by the night and harbour services
 - MCP server URL: `https://mcp.bizplug.ai/plugin/marinas` (streamable HTTP, no sign-in)
@@ -48,6 +48,7 @@ Version 0.138.0. Visitor berths by the night and harbour services for marinas & 
 
 ## Changes
 
+- **0.139.0** (15 December 2026): Games: GamezPlug's game kit in the card, and Canyon Glide, a 3D flight through 45 gates.
 - **0.138.0** (15 December 2026): Event guide: Agenda, Speakers and Sponsors pages can say Coming Soon before your programme is published.
 - **0.137.0** (14 December 2026): Default Forms: change the words of the options your plug-in comes with, switch off the ones you do not use, and change Make a reservation or Leave a review to fit your business.
 - **0.136.0** (14 December 2026): Area guide: a topic's picture shows on its tile, not only once the topic is opened.

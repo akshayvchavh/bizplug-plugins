@@ -20,6 +20,7 @@ Activities are open source. An activity is a folder of plain files: no server, n
 | [Cargo Drop](activities/cargo-drop/)             | Plays a falling-crates puzzle: slides and turns each load into a ship's hold, and unloads every full row.              | none | a game | [computer](activities/cargo-drop/preview-desktop.png), [phone](activities/cargo-drop/preview-mobile.png) |
 | [Comet Watch](activities/comet-watch/)           | Plays a space shooter: slides an observatory's telescope and breaks up a drifting field of space rocks.              | none | a game | [computer](activities/comet-watch/preview-desktop.png), [phone](activities/comet-watch/preview-mobile.png) |
 | [Property Ladder](activities/property-ladder/) | Plays a home-merging puzzle: trades homes up from a tent to a skyscraper and sells them to buyers. By AbdulBakr, synced from GamezPlug. | none | a game | [computer](activities/property-ladder/preview-desktop.png), [phone](activities/property-ladder/preview-mobile.png) |
+| [Canyon Glide](activities/canyon-glide/) | Plays a 3D flight: steers through 45 rings in a canyon, with tighter cyan rings for triple points. Synced from GamezPlug; uses its game kit (plug-in 0.139.0). | none | a game | [computer](activities/canyon-glide/preview-desktop.png), [phone](activities/canyon-glide/preview-mobile.png) |
 
 Try one:
 
@@ -180,6 +181,7 @@ function game(ctx) {
 - The state needs `score` (a number) and `over` (true when the game ends). An optional `status` (such as `"Wave 2 · ♥♥"`) shows above the game.
 - `draw(state)` returns at most 4,000 shapes: `["rect", x, y, w, h, colour, radius?]`, `["circle", x, y, r, colour]`, `["poly", colour, x1, y1, x2, y2, ...]`, `["line", x1, y1, x2, y2, colour, width]` and `["text", x, y, text, colour, size, align?]`. A colour is a hex colour (`#ffcf5a`, `#ffcf5a80`) or one of the card's colours by name (`fg`, `muted`, `a1`, `a2`, `bg`, `ink`, `card`, `card2`, `line`).
 - `width` is 64 to 480 and `height` 64 to 640. `ctx.mode` is `"dark"` or `"light"`.
+- From plug-in 0.139.0, `ctx.kit` is GamezPlug's game kit ([game-kit.js](activities/game-kit.js), MIT): pure helpers for collisions (`overlap`, `circleBox`), timers (`timer`, `tick`, `secondsLeft`), shapes (`shape.rect`, `shape.bar`, …), effects (`fx.pop`, `fx.burst`, `fx.flash`, `fx.shake`, `fx.draw`) and 3D (`d3.render`, `d3.mix`, …). The card applies screen shake (not with reduced motion) and plays no sounds (`sfx`). A game that uses the kit sets `"needs": "0.139.0"` in activity.json.
 
 The game starts only when the person presses Play, pauses when the chat is out of view, and shows the score and the best score of this card when it ends. Nothing is stored or sent. The checker plays a minute of your game with made-up key presses, starting again after each game over: it must not stop, take more than 5 seconds, or draw anything but the shapes above.
 

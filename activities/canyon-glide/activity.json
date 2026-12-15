@@ -1,0 +1,26 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "canyon-glide",
+  "name": "Canyon Glide",
+  "summary": "Chase the sunset through 45 gates. Bank through gold rings or risk the tighter cyan route for triple points.",
+  "author": {
+    "name": "BizPlug",
+    "url": "https://github.com/msg2ai"
+  },
+  "needs": "0.139.0",
+  "uses": [],
+  "menu": {
+    "title": "Canyon Glide",
+    "description": "Chase the sunset through 45 gates. Bank through gold rings or risk the tighter cyan route for triple points.",
+    "ask": "Let's play Canyon Glide"
+  },
+  "tools": [],
+  "screens": [
+    {
+      "id": "play",
+      "kind": "game",
+      "title": "Canyon Glide"
+    }
+  ],
+  "start": "play"
+}
