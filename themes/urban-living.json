@@ -1,0 +1,40 @@
+{
+  "id": "urban-living",
+  "name": "Urban Living",
+  "version": "1.0.0",
+  "description": "Magenta to rose on charcoal plum, the colours of the Urban Living Festival's site, with a London sunset band. For hospitality and real estate events.",
+  "author": "Bart Cant - Rethink Labs",
+  "colors": {
+    "a1": "#f0508f",
+    "a2": "#ff8fb8",
+    "ink": "#1a0a12",
+    "bg": "#17121a",
+    "glow": "rgba(240,80,143,.14)"
+  },
+  "decor": {
+    "header": {
+      "pattern": "lines",
+      "colors": [
+        "#c8195f",
+        "#7a2a5c",
+        "#e8875a"
+      ]
+    },
+    "divider": {
+      "pattern": "dots",
+      "colors": [
+        "#f0508f"
+      ]
+    },
+    "footer": {
+      "pattern": "stripes",
+      "colors": [
+        "#2a2a2e",
+        "#c8195f",
+        "#2a2a2e"
+      ]
+    },
+    "surface": "glass",
+    "background": "mesh"
+  }
+}
