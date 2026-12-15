@@ -1,6 +1,6 @@
 # BizPlug Meal Kits & Subscriptions
 
-Version 0.139.0. Pick a plan and order a weekly box for meal kits & subscriptions businesses.
+Version 0.140.0. Pick a plan and order a weekly box for meal kits & subscriptions businesses.
 
 - Main function: Pick a plan and order a weekly box
 - MCP server URL: `https://mcp.bizplug.ai/plugin/meal-kits` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.139.0. Pick a plan and order a weekly box for meal kits & subscription
 
 ## Changes
 
+- **0.140.0** (15 December 2026): Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plug-in again.
 - **0.139.0** (15 December 2026): Games: GamezPlug's game kit in the card, and Canyon Glide, a 3D flight through 45 gates.
 - **0.138.0** (15 December 2026): Event guide: Agenda, Speakers and Sponsors pages can say Coming Soon before your programme is published.
 - **0.137.0** (14 December 2026): Default Forms: change the words of the options your plug-in comes with, switch off the ones you do not use, and change Make a reservation or Leave a review to fit your business.
