@@ -1,6 +1,6 @@
 # BizPlug Vacation Rentals
 
-Version 0.140.0. Home availability, nightly rates and booking for vacation rentals businesses.
+Version 0.141.0. Home availability, nightly rates and booking for vacation rentals businesses.
 
 - Main function: Home availability, nightly rates and booking
 - MCP server URL: `https://mcp.bizplug.ai/plugin/vacation-rentals` (streamable HTTP, no sign-in)
@@ -46,6 +46,7 @@ Version 0.140.0. Home availability, nightly rates and booking for vacation renta
 
 ## Changes
 
+- **0.141.0** (16 December 2026): Check availability & book opens the booking screen on the home your guest chose, with its prices for their dates and the request button in view.
 - **0.140.0** (15 December 2026): Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plug-in again.
 - **0.139.0** (15 December 2026): Games: GamezPlug's game kit in the card, and Canyon Glide, a 3D flight through 45 gates.
 - **0.138.0** (15 December 2026): Event guide: Agenda, Speakers and Sponsors pages can say Coming Soon before your programme is published.

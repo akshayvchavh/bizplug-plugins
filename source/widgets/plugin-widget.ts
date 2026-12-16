@@ -1580,10 +1580,14 @@ function stayScreen() {
     : (sp === "single" ? "<h4>Who&rsquo;s coming</h4>" : "<h4>Guests</h4>") + stepper("adults", "Adults", q.adults, 1, pol.maxAdults || 12) + stepper("children", "Children", q.children, 0, pol.maxChildren || 9) + (homes || sp !== "nights" ? "" : stepper("rooms", "Rooms", q.rooms, 1, pol.maxRooms || 3));
   // Rooms: only once both dates are chosen.
   let rooms = "";
-  if (q.start && q.end && s.query && s.query.start === q.start && s.query.end === q.end) {
+  const asked = q.start && q.end && s.query && s.query.start === q.start && s.query.end === q.end;
+  // 0.141.0 (homeFocus): the home chosen with Check availability & book shows alone, above the calendar, with its
+  // night-by-night price open and a way back to every home. One that is not free for these dates leaves the full list.
+  const focus = p().homeFocus && asked && !s.problem && state.homePick ? s.rooms.filter((r) => r.id === state.homePick)[0] : null;
+  if (asked) {
     if (s.problem) rooms = '<div class="empty">' + esc(s.problem) + "</div>";
     else if (!s.rooms.length) rooms = '<div class="empty">' + esc(w.none) + "</div>";
-    else rooms = '<div class="list">' + s.rooms.slice().sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick)).map((r) => {
+    else rooms = '<div class="list">' + (focus ? [focus] : s.rooms.slice().sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick))).map((r) => {
       const label = s.book === "pay" ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
       // 0.105.0: the business's own booking site, opened for this home and these dates; nothing is sent from the card.
       const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(r.bookUrl) + '">' + esc(label) + "</button>" : "")
@@ -1591,13 +1595,13 @@ function stayScreen() {
         : '<button class="' + (s.book === "whatsapp" ? "btn wa" : "btn go") + '" data-book-room="' + esc(r.id) + '" data-name="' + esc(r.name) + '"' + (state.busy ? " disabled" : "") + ">" + (s.book === "whatsapp" ? icon("whatsapp") : "") + esc(label) + "</button>";
       const chips = [r.view ? r.view + " view" : "", r.bed, r.max ? "Up to " + r.max + " people" : ""].filter(Boolean).map((c) => '<span class="chip">' + esc(c) + "</span>").join("") +
         (r.left != null && r.left <= 3 ? '<span class="chip left">Only ' + r.left + " left</span>" : "") + (r.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
-      const nights = w.breakdown && r.nightly && r.nightly.length > 1 ? "<details><summary>" + esc(w.breakdown) + "</summary>" + r.nightly.map((n) => "<div><span>" + esc(shortDay(n.date)) + "</span><span>" + esc(n.rate) + "</span></div>").join("") + "</details>" : "";
+      const nights = w.breakdown && r.nightly && r.nightly.length > 1 ? "<details" + (focus ? " open" : "") + "><summary>" + esc(w.breakdown) + "</summary>" + r.nightly.map((n) => "<div><span>" + esc(shortDay(n.date)) + "</span><span>" + esc(n.rate) + "</span></div>").join("") + "</details>" : "";
       // 0.106.0 (stayPictures): the home's or room's own picture on top; one that fails to load is taken away.
       const pic = r.image && /^https:\/\//.test(r.image) ? r.image : "";
       return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
         (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
-    }).join("") + "</div>";
-    const out = [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : ""].filter(Boolean).join(" ");
+    }).join("") + "</div>" + (focus ? '<div class="actions" style="margin-top:10px"><button class="link" data-act="allhomes">See all homes</button></div>' : "");
+    const out = focus ? "" : [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : ""].filter(Boolean).join(" ");
     rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
   }
   const how = s.book === "pay" ? "Book & pay opens " + (s.checkout ? s.checkout.label : "the hotel") + "'s secure page; the room is held for 30 minutes while you pay. Card details are never entered here."
@@ -1608,8 +1612,8 @@ function stayScreen() {
   const concierge = s.concierge ? '<div class="actions" style="margin-top:12px"><button class="btn wa" data-href="' + esc(s.concierge) + '">' + icon("whatsapp") + "Questions? Chat with the concierge</button></div>" : "";
   // 0.121.0: the home chosen in All property listings, named above the calendar.
   const picked = (p().homeList || []).filter((h) => h.id === state.homePick)[0];
-  const chosen = picked ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
-  return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + chosen + calendar + guests + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + rooms + policies + concierge + "</div>";
+  const chosen = picked && !focus ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
+  return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + guests + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + (focus ? "" : rooms) + policies + concierge + "</div>";
 }
 function availabilityView() {
   const a = state.data.availability || { options: [] };
@@ -2522,6 +2526,8 @@ function conciergeHandlers(on, app, guard) {
     const lk = opt("lookup"), d = state.data.plan || state.data.match || {};
     const pa = (d.party || {});
     state.sq = { adults: pa.adults || 2, children: pa.children || 0, rooms: 1, start: d.start || v("start"), end: d.end || v("end") };
+    // 0.141.0 (homeFocus): the home that was tapped goes with the dates and party, and the booking screen shows it alone.
+    if (p().homeFocus) state.homePick = b.dataset.cbook;
     run(lk && lk.tool, clean({ adults: state.sq.adults, children: state.sq.children, rooms: 1, start: state.sq.start, end: state.sq.end }), (lk && lk.example) || "");
   });
   on('[data-act="ctrip"]', () => {
@@ -3663,6 +3669,10 @@ function render() {
   }
   // A side panel opens level with what was tapped when the card is taller than the screen (inline in ChatGPT the
   // card's frame is as tall as the card, so a panel pinned to its top could open far above what the customer sees).
+  // 0.141.0 (homeFocus): a new screen opens at its top, not at the point the last one was scrolled to (in full screen
+  // the card scrolls itself; inline its frame is as tall as the card and this does nothing).
+  if (p() && p().homeFocus && state.view !== state.shownView) window.scrollTo(0, 0);
+  state.shownView = state.view;
   placeSheet(app.querySelector(".fly .sheet"));
   if (state.view === "activity") mountActivity();
   enterFx(app);
@@ -3895,6 +3905,8 @@ function render() {
     if (q.start && !q.end && (sp === "days" ? d >= q.start : d > q.start)) { q.end = d; stayAsk(); return; }
     q.start = d; q.end = ""; render();
   });
+  // 0.141.0 (homeFocus): See all homes puts every home back in the list, below the calendar, and shows the list.
+  on('[data-act="allhomes"]', () => { state.homePick = ""; render(); const l = document.querySelector(".stay .list"); if (l && l.scrollIntoView) l.scrollIntoView({ block: "start" }); });
   on("[data-smonth]", (b) => { if (!b.dataset.smonth) return; const q = stayQ(); q.month = b.dataset.smonth; stayAsk({ month: b.dataset.smonth }); });
   on("[data-g]", (b) => {
     const q = stayQ(), k = b.dataset.g, pol = (state.data.availability.stay || {}).policies || {};

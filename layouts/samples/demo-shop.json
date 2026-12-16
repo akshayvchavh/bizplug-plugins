@@ -67,6 +67,7 @@
     "eventPanels": true,
     "askMore": true,
     "askHint": true,
+    "homeFocus": true,
     "askMoreHint": true,
     "askedNotes": true,
     "askPanel": true,
