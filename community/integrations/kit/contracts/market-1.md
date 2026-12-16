@@ -11,8 +11,8 @@ disagree, this page wins.
 likely the market makes each one. A business picks a few markets that matter to its customers (a mortgage broker, the
 next rate decision) and its plug-in shows them in the card, with the source and the time they were read.
 
-- **Read only.** There is no call that trades, no price to take, no account, and no address of a page that has one. An
-  adapter never adds one to a text.
+- **Read only.** There is no call that trades, no price to take, and no account. A market may name its own
+  page at the source (`url`), where a reader can check the figure; no other field carries an address.
 - **Public data, so no connection.** No business account is behind it: the listing says `"connect": { "kind": "none" }`,
   there is no `/v1/connect` and no connection token. BizPlug's signature is required on **every** call instead.
 - **Nothing about a customer.** No call carries anything about the person who looks at the card, or which business asks.
@@ -52,6 +52,7 @@ signature, the error format, the deadlines and the limits. There are no signed o
   ],
   "volume": 252880,
   "source": "Kalshi",
+  "url": "https://example.com/markets/EX-27MAR",
   "read_at": "2026-12-16T12:00:00.000Z"
 }
 ```
@@ -64,9 +65,11 @@ signature, the error format, the deadlines and the limits. There are no signed o
 | `chance` | 0 to 1, or `null`. Only `one_of` and `range` add up to about 1; market prices rarely do so exactly, and an adapter does not correct them. |
 | `result` | `yes` or `no` on an outcome, once settled; `chance` is then 1 or 0. `settled_at` is on the market. |
 | `volume` | How much was traded so far, in the source's own contracts: a thin market says less. |
+| `url` | Optional: the market's own page at the source, `https`. The listing names its host in `source_hosts`; BizPlug drops an address on any other, and links to none without that list. |
 | `read_at` | When the adapter read the figures from the source, not when it answered. |
 
-Every text is one line of plain text without an address.
+Every text is one line of plain text without an address. A source's logo never comes from an adapter: BizPlug shows one only
+from its own site, after reading the source's brand rules.
 
 ## 3. Categories
 

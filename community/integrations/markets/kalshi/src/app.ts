@@ -116,6 +116,8 @@ export function marketOf(e: KalshiEvent, s: Series): Market | null {
     ...(markets.length < e.markets.length ? { outcomes_total: e.markets.length } : {}),
     volume: Math.round(e.markets.reduce((n, m) => n + (num(m.volume_fp) || 0), 0)),
     source: "Kalshi",
+    // Kalshi sends this short address on to the market's own page.
+    url: `https://kalshi.com/events/${encodeURIComponent(e.event_ticker)}`,
     read_at: new Date(e.readAt).toISOString(),
   };
 }

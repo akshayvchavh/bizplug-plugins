@@ -414,6 +414,11 @@
           "source": {
             "type": "string"
           },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The market's own page at the source, https, on a host in the listing's source_hosts"
+          },
           "read_at": {
             "type": "string",
             "format": "date-time"

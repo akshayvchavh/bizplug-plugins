@@ -7,13 +7,15 @@ against Kalshi's live public API on 16 December 2026 (searches, markets, a month
 stand-in with the shapes it answered.
 
 It reads Kalshi's public market data, which needs no account and no key. **It cannot trade**: there is no such call in
-it, no key to make one with, and no link to a page that has one in anything it answers.
+it and no key to make one with. Each market carries the address of its own page at Kalshi (`url`), where a figure can be
+checked; people can trade on that page.
 
 ## Still to settle
 
-**Permission to show the data.** Kalshi documents these calls as public, and no terms that allow or forbid showing the
-prices in another product were found (December 2026). Ask Kalshi in writing before a business's customers see them.
-Its name is the only attribution given (`source: "Kalshi"`); its logo is not used.
+**Permission to show the data.** The calls need no key, but Kalshi's
+[Developer Agreement](https://assets.kalshi.com/Kalshi-Developer-Agreement.pdf) covers its API and asks for Kalshi's
+written authorization to share the data with others. Get Kalshi's authorization before you run a copy of this adapter for
+other people. The MIT licence here covers the code, not Kalshi's data, name or logo; the logo is not in this repository.
 
 ## Try it
 
@@ -45,6 +47,7 @@ harmless (a question that only mentions a president): that is the side to be wro
 | An outcome | One of the event's markets: `yes_sub_title` the name, `title` the question |
 | `chance` | The middle of the best yes bid and ask while they are at most 10 cents apart, else the last trade, else none |
 | `shape` | One market: `yes_no`. Mutually exclusive: `range` when they are number bands, else `one_of`. Not exclusive: `levels` when they are all "above" or all "below", else `several` |
+| `url` | `https://kalshi.com/events/{ticker}`, which Kalshi sends on to the market's page |
 | `history` | Daily candlesticks, the same rule for each day's closing prices |
 | `search` | Kalshi has no search by words. The series of each served category are read (kept six hours) and matched on title and tags, and the open events of the best 24 are read, four at a time, until there are enough |
 

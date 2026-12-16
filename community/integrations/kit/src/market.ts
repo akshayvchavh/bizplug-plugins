@@ -7,7 +7,8 @@
  *   market   one market: its question, its answers and how likely the market makes each one
  *   history  one answer's chance, day by day
  *
- * Nothing here can trade: the contract has no price to take, no order, no account and no link to a page that has one.
+ * Nothing here can trade: the contract has no price to take, no order and no
+ * account. A market may name its own page at the source (`url`), for a reader who wants to see where a figure comes from.
  * It also has no category for sports or for elections and politics, and an adapter leaves those markets out, whatever
  * category its source files them under.
  */
@@ -62,6 +63,8 @@ export type Market = {
   volume: number;
   /** Where the figures come from, as the card names it. */
   source: string;
+  /** The market's own page at the source, https. BizPlug links to it only on a host in the listing's `source_hosts`. */
+  url?: string;
   /** When the adapter read them from the source. */
   read_at: string;
 };
