@@ -57,6 +57,9 @@ Columns (first row of the file, exactly these names):
 - `maps_url`: Event: directions, url. Optional: a directions link (https). Example: 
 - `image`: Picture, url. Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plugin version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time. Example: 
 - `amenities`: Features, text. Optional, from plugin version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs. Example: 
+- `neighbourhood`: Neighbourhood, text. Optional, from plugin version 0.149.0 (vacation rentals): the part of town the home is in. Example: 
+- `lat`: Latitude, text. Optional, from plugin version 0.149.0 (vacation rentals), such as 12.3456: Plan my stay then shows how far each pick with a latitude and longitude is from this home. Example: 
+- `lng`: Longitude, text. Optional, from plugin version 0.149.0 (vacation rentals), such as -65.4321. Example: 
 
 How to collect it:
 1. Copy each bookable option and its standard published rate from the website or booking engine.

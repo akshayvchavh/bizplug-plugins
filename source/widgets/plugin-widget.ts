@@ -478,6 +478,10 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .guest{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
 .guest:first-of-type{border-top:0}
 .guest .qty{margin:0}
+.gpick .gnum{width:40px;min-height:0;padding:5px 2px;text-align:center;font:inherit;font-weight:650;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;outline:none}.gpick .gnum:focus{border-color:var(--a2)}.gpick .err{margin:-2px 0 6px}.gpick .gline{margin-top:6px}
+.form select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;width:100%;color-scheme:dark}:root[data-theme=light] .form select{color-scheme:light}.form select:focus{border-color:var(--a2)}
+.form input[aria-invalid=true],.gpick .gnum[aria-invalid=true]{border-color:#e5484d;box-shadow:0 0 0 1px #e5484d}.planat{margin:8px 0;padding:12px 14px}
+.bfit{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;margin-bottom:6px;border-radius:999px;color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2))}.hfit{margin:18px 0 2px}.hsort{margin:10px 0}.ctrip .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.form label .err{font-weight:400;text-transform:none;letter-spacing:normal}
 .room.pic{padding:0;overflow:hidden}
 .room.pic .rpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
 .room.pic .rbody{padding:13px 14px}
@@ -665,8 +669,8 @@ const state = { closed: [], plugin: null, options: [], view: "loading", open: nu
   // 0.38.0: the language the customer chose on the card, and whether the menu was already asked for in the host's.
   lang: "", langAsked: false };
 const p = () => state.plugin || {};
-function save() { try { oa() && oa().setWidgetState && oa().setWidgetState({ f: state.f, business: state.business, bizName: state.bizName, lang: state.lang, trip: state.trip || [], closed: state.closed || [], qlog: state.qlog || [], seen: state.seen || [], noTrail: Boolean(state.noTrail) }); } catch (e) {} }
-function load() { const ws = oa() && oa().widgetState; if (ws && Array.isArray(ws.qlog)) state.qlog = ws.qlog.filter((x) => typeof x === "string").slice(-10); if (ws && Array.isArray(ws.seen)) state.seen = ws.seen.filter((x) => typeof x === "string").slice(-10); if (ws && ws.noTrail) state.noTrail = true; if (ws && ws.f) state.f = Object.assign(state.f, ws.f); if (ws && ws.business) state.business = ws.business; if (ws && ws.bizName) state.bizName = ws.bizName; if (ws && ws.lang) state.lang = ws.lang; if (ws && Array.isArray(ws.trip)) state.trip = ws.trip.filter((x) => typeof x === "string").slice(0, 30); if (ws && Array.isArray(ws.closed)) state.closed = ws.closed.filter((x) => typeof x === "string").slice(0, 30); }
+function save() { try { oa() && oa().setWidgetState && oa().setWidgetState({ f: state.f, business: state.business, bizName: state.bizName, lang: state.lang, trip: state.trip || [], party: state.party || null, closed: state.closed || [], qlog: state.qlog || [], seen: state.seen || [], noTrail: Boolean(state.noTrail) }); } catch (e) {} }
+function load() { const ws = oa() && oa().widgetState; if (ws && Array.isArray(ws.qlog)) state.qlog = ws.qlog.filter((x) => typeof x === "string").slice(-10); if (ws && Array.isArray(ws.seen)) state.seen = ws.seen.filter((x) => typeof x === "string").slice(-10); if (ws && ws.noTrail) state.noTrail = true; if (ws && ws.f) state.f = Object.assign(state.f, ws.f); if (ws && ws.business) state.business = ws.business; if (ws && ws.bizName) state.bizName = ws.bizName; if (ws && ws.lang) state.lang = ws.lang; if (ws && Array.isArray(ws.trip)) state.trip = ws.trip.filter((x) => typeof x === "string").slice(0, 30); if (ws && ws.party && typeof ws.party === "object") state.party = { adults: Number(ws.party.adults) || 2, children: Number(ws.party.children) || 0, dogs: Number(ws.party.dogs) || 0 }; if (ws && Array.isArray(ws.closed)) state.closed = ws.closed.filter((x) => typeof x === "string").slice(0, 30); }
 const opt = (kind) => state.options.find((o) => o.kind === kind) || null;
 // 0.131.0 (askedNotes): what the customer asked from this card and which items they opened, kept in the card only.
 // The request form lists them and sends them with the request as part of its notes, unless the customer leaves them
@@ -747,7 +751,10 @@ function receive(sc) {
   if (sc.view === "menu" || !sc.view) { if (state.view === "loading") state.view = "menu"; }
   else {
     state.data[sc.view] = sc[sc.view];
-    if (sc.view === "availability" && sc.availability) { state.f.start = sc.availability.start || state.f.start; state.f.end = sc.availability.end || ""; state.f.guests = String(sc.availability.guests || ""); }
+    if (sc.view === "availability" && sc.availability) { state.f.start = sc.availability.start || state.f.start; state.f.end = sc.availability.end || ""; state.f.guests = String(sc.availability.guests || ""); if (sc.availability.stay) guestsFrom(sc.availability.stay.query); }
+    // 0.149.0: a plan or a match says who it is for and, once dates are given, which.
+    if ((sc.view === "plan" || sc.view === "match") && trip1() && sc[sc.view]) { const d = sc[sc.view]; guestsFrom(d.party); if (d.start) { state.f.start = d.start; state.f.end = d.end; } state.moreHomes = false; if (d.where) setHome(d.where.home ? d.where.home.id : "none"); }
+    if (sc.view === "sent" && trip1()) state.fe = null;
     if (sc.view === "forms" && sc.forms) state.formSel = sc.forms.open || "";
     if (sc.view === "slots" && sc.slots) { state.f.date = sc.slots.date; if (sc.slots.service) state.f.what = sc.slots.service.id; }
     // Up to 0.3.0 a new list starts a new order; from 0.4.0 the order is kept while browsing categories.
@@ -1625,10 +1632,11 @@ function stayQ() {
     state.sqKeep = "";
     state.sq = { v: a, start: q.start || keep, end: q.start ? q.end || "" : "", adults: q.adults || 2, children: q.children || 0, rooms: q.rooms || 1, month: q.month || (a.calendar || {}).month || "" };
   }
+  if (trip1()) { Object.assign(state.sq, guests()); state.sq.rooms = 1; }
   return state.sq;
 }
 function stayArgsOf(q, over) {
-  const o = Object.assign({ adults: q.adults, children: q.children, rooms: q.rooms }, over || {});
+  const o = Object.assign({ adults: q.adults, children: q.children, rooms: q.rooms }, trip1() ? { dogs: q.dogs } : {}, over || {});
   if (q.start && q.end && !("month" in (over || {}))) { o.start = q.start; o.end = q.end; }
   else if (o.month === undefined) o.month = q.month;
   return clean(o);
@@ -1678,9 +1686,9 @@ function stayScreen() {
   const n = s.query && s.query.nights;
   const pickNote = !q.start ? w.pick[0] : sp === "single" ? shortDay(q.start) : !q.end ? (sp === "nights" ? "Check-in " : "From ") + shortDay(q.start) + ". " + w.pick[1] : shortDay(q.start) + " to " + shortDay(q.end) + (n ? " · " + n + " " + (n === 1 ? w.unit : w.units) : "");
   const calendar = "<h4>Dates</h4>" + '<div class="calhd"><button class="calnav" data-smonth="' + esc(cal.prev || "") + '"' + (cal.prev ? "" : " disabled") + ' aria-label="Previous month">‹</button><b>' + esc(monthName(cal.month)) +
-    '</b><button class="calnav" data-smonth="' + esc(cal.next || "") + '"' + (cal.next ? "" : " disabled") + ' aria-label="Next month">›</button></div><div class="cal">' + cells + '</div><div class="note">' + esc(pickNote) + "</div>";
+    '</b><button class="calnav" data-smonth="' + esc(cal.next || "") + '"' + (cal.next ? "" : " disabled") + ' aria-label="Next month">›</button></div><div class="cal">' + cells + '</div><div class="note">' + esc(pickNote) + "</div>" + (trip1() && q.start ? '<div class="actions"><button class="link" data-act="cleardates">Clear dates</button></div>' : "");
   const stepper = (key, label, n, min, max) => '<div class="guest"><span>' + label + '</span><div class="qty"><button class="step" data-g="' + key + '" data-by="-1"' + (n <= min ? " disabled" : "") + ' aria-label="Fewer ' + label.toLowerCase() + '">−</button><span>' + n + '</span><button class="step" data-g="' + key + '" data-by="1"' + (n >= max ? " disabled" : "") + ' aria-label="More ' + label.toLowerCase() + '">+</button></div></div>';
-  const guests = sp === "days" ? "<h4>People</h4>" + stepper("adults", "People", q.adults, 1, pol.maxAdults || 12)
+  const party = trip1() ? "<h4>Guests</h4>" + guestPicker() : sp === "days" ? "<h4>People</h4>" + stepper("adults", "People", q.adults, 1, pol.maxAdults || 12)
     : (sp === "single" ? "<h4>Who&rsquo;s coming</h4>" : "<h4>Guests</h4>") + stepper("adults", "Adults", q.adults, 1, pol.maxAdults || 12) + stepper("children", "Children", q.children, 0, pol.maxChildren || 9) + (homes || sp !== "nights" ? "" : stepper("rooms", "Rooms", q.rooms, 1, pol.maxRooms || 3));
   // Rooms: only once both dates are chosen.
   let rooms = "";
@@ -1689,9 +1697,10 @@ function stayScreen() {
   // night-by-night price open and a way back to every home. One that is not free for these dates leaves the full list.
   const focus = p().homeFocus && asked && !s.problem && state.homePick ? s.rooms.filter((r) => r.id === state.homePick)[0] : null;
   if (asked) {
-    if (s.problem) rooms = '<div class="empty">' + esc(s.problem) + "</div>";
+    if (s.dogsTaken) rooms = dogsBox(s.dogsTaken);
+    else if (s.problem) rooms = '<div class="empty">' + esc(s.problem) + "</div>";
     else if (!s.rooms.length) rooms = '<div class="empty">' + esc(w.none) + "</div>";
-    else rooms = '<div class="list">' + (focus ? [focus] : s.rooms.slice().sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick))).map((r) => {
+    else rooms = '<div class="list">' + (focus ? [focus] : (trip1() ? sortHomes(s.rooms) : s.rooms.slice()).sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick))).map((r) => {
       const label = s.book === "pay" ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
       // 0.105.0: the business's own booking site, opened for this home and these dates; nothing is sent from the card.
       const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(r.bookUrl) + '">' + esc(label) + "</button>" : "")
@@ -1702,11 +1711,11 @@ function stayScreen() {
       const nights = w.breakdown && r.nightly && r.nightly.length > 1 ? "<details" + (focus ? " open" : "") + "><summary>" + esc(w.breakdown) + "</summary>" + r.nightly.map((n) => "<div><span>" + esc(shortDay(n.date)) + "</span><span>" + esc(n.rate) + "</span></div>").join("") + "</details>" : "";
       // 0.106.0 (stayPictures): the home's or room's own picture on top; one that fails to load is taken away.
       const pic = r.image && /^https:\/\//.test(r.image) ? r.image : "";
-      return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
-        (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
+      return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + (trip1() && !focus && s.rooms.length > 1 && r.id === s.rooms[0].id ? '<span class="bfit">Best fit</span>' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
+        (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
     }).join("") + "</div>" + (focus ? '<div class="actions" style="margin-top:10px"><button class="link" data-act="allhomes">See all homes</button></div>' : "");
-    const out = focus ? "" : [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : ""].filter(Boolean).join(" ");
-    rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
+    const out = focus ? "" : [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : "", s.noDogs && s.noDogs.length ? fill("Not listed as taking dogs: {names}.", { names: s.noDogs.join(", ") }) : ""].filter(Boolean).join(" ");
+    rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + (trip1() && !focus && !s.problem && s.rooms.length > 1 ? sortChips() : "") + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
   }
   const how = s.book === "pay" ? "Book & pay opens " + (s.checkout ? s.checkout.label : "the hotel") + "'s secure page; the room is held for 30 minutes while you pay. Card details are never entered here."
     : s.book === "site" ? "Book online opens " + (p().businessName || "the business") + "'s own booking site with your dates. You book and pay there; the price on that site is the price, and nothing is booked or paid here."
@@ -1717,7 +1726,7 @@ function stayScreen() {
   // 0.121.0: the home chosen in All property listings, named above the calendar.
   const picked = (p().homeList || []).filter((h) => h.id === state.homePick)[0];
   const chosen = picked && !focus ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
-  return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + guests + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + (focus ? "" : rooms) + policies + concierge + "</div>";
+  return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + party + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + (focus ? "" : rooms) + policies + concierge + "</div>";
 }
 function availabilityView() {
   const a = state.data.availability || { options: [] };
@@ -1878,7 +1887,7 @@ function estimateBody() {
 }
 function statusView() {
   const s = state.data.status || {};
-  const body = s.missing ? '<div class="sum"><div><b>' + esc(s.ref || "No reference") + "</b><span>No status is published for this reference. The business replies to requests by email.</span></div></div>"
+  const body = s.missing ? '<div class="sum"><div><b>' + esc(s.ref || "No reference") + "</b><span>" + (trip1() && s.ref && s.ref === state.sentRef ? "Your request was sent. No status is published for it yet. The business replies to requests by email." : "No status is published for this reference. The business replies to requests by email.") + "</span></div></div>"
     : '<div class="sum"><div><b>' + esc(s.status) + "</b><span>" + esc(s.ref) + (s.updated ? " · updated " + esc(s.updated) : "") + "</span></div></div>" + (s.note ? '<div class="note">' + esc(s.note) + "</div>" : "");
   // 0.13.0: a payment's state, from the provider via the status tool.
   const pay = s.pay ? '<div style="margin:4px 0 6px">' + (s.pay.paid ? '<span class="paid">\u2713 Paid ' + esc(s.pay.total) + "</span>" : s.pay.waiting ? '<span class="wait">Waiting for payment</span>' : '<span class="wait">Not paid</span>') + "</div>" : "";
@@ -2377,9 +2386,12 @@ const hostName = (d) => (d && d.business) || p().businessName || p().title || "t
 const pickQ = (x, d) => "Tell me more about " + x.name + (x.address ? " (" + x.address + ")" : "") + " near " + hostName(d) + ": what to expect, what to order or do, how busy it gets and anything worth knowing before going. You may use what you know and search the web; tell me which parts are not from " + possOf(hostName(d)) + " own picks.";
 const gfTag = (g) => '<span class="ctag">' + esc({ kids: "Kids", dogs: "Dogs", rainy: "Rainy day", couples: "Couples", groups: "Groups", sunset: "Sunset", free: "Free" }[g] || g) + "</span>";
 function pickBody(x, d, full) {
+  // 0.149.0 (stayTrip): short labels of its own, and only the host's own note is a quote.
+  const trip = x.note !== undefined;
   return (x.image ? '<img class="cimg" src="' + esc(x.image) + '" alt="">' : "") +
-    '<div class="ctags"><span class="ccat">' + esc(x.categoryLabel) + "</span>" + (x.distance ? '<span class="ctag">' + esc(x.distance) + "</span>" : "") + (x.price ? '<span class="ctag">' + esc(x.price) + "</span>" : "") + (x.goodFor || []).map(gfTag).join("") + "</div>" +
-    (x.why ? '<p class="cwhy">“' + esc(x.why) + '”</p>' : "") +
+    '<div class="ctags"><span class="ccat">' + esc(x.categoryLabel) + "</span>" + (x.distance ? '<span class="ctag">' + esc(x.distance) + "</span>" : "") + (x.price ? '<span class="ctag">' + esc(x.price) + "</span>" : "") + (x.goodFor || []).map(gfTag).join("") +
+    (trip ? (x.adultsOnly ? '<span class="ctag">Adults only</span>' : "") + (x.hoursThere ? '<span class="ctag">' + esc(x.hoursThere + " " + tr(x.hoursThere === 1 ? "hour" : "hours")) + "</span>" : "") + (x.tags || []).map((t) => '<span class="ctag">' + esc(t) + "</span>").join("") : "") + "</div>" +
+    (x.why ? (trip ? '<p class="cwhy" style="font-style:normal">' + esc(x.why) + "</p>" : '<p class="cwhy">“' + esc(x.why) + '”</p>') : "") + (trip && x.note ? '<p class="cwhy">“' + esc(x.note) + '”</p>' : "") +
     (full && x.bestTime ? '<div class="qlabel" style="margin-top:10px">Best time</div><div class="bl">' + esc(x.bestTime) + "</div>" : "") +
     (full && x.hours ? '<div class="qlabel" style="margin-top:10px">Hours</div><div class="bl">' + esc(x.hours) + " · check before you go</div>" : "") +
     (full && x.address ? '<div class="qlabel" style="margin-top:10px">Address</div><div class="bl">' + esc(x.address) + "</div>" : "") +
@@ -2525,13 +2537,13 @@ function houseView() {
   return top(o ? o.title : capw(cw().houseGuide)) + homes + find + (body || '<div class="empty">Nothing in the ' + esc(cw().houseGuide) + ' matches. Ask the ' + esc(cw().host) + '.</div>') +
     '<div class="note">' + (d.note ? esc(d.note) : "As written by " + esc(hostName(d)) + ". Door codes and Wi-Fi passwords come from the " + esc(cw().host) + " before you arrive.") + "</div>" + links("");
 }
-const partyFields = () => '<div class="row three">' + field("cadults", "Adults", { type: "number", min: 1, placeholder: "2" }) + field("ckids", "Children", { type: "number", placeholder: "0" }) + field("cdogs", "Dogs", { type: "number", placeholder: "0" }) + "</div>";
-const party = () => clean({ adults: Math.max(1, Math.floor(num("cadults") || 2)), children: Math.floor(num("ckids") || 0) || undefined, dogs: Math.floor(num("cdogs") || 0) || undefined });
+const partyFields = () => trip1() ? guestPicker() : '<div class="row three">' + field("cadults", "Adults", { type: "number", min: 1, placeholder: "2" }) + field("ckids", "Children", { type: "number", placeholder: "0" }) + field("cdogs", "Dogs", { type: "number", placeholder: "0" }) + "</div>";
+const party = () => trip1() ? guests() : clean({ adults: Math.max(1, Math.floor(num("cadults") || 2)), children: Math.floor(num("ckids") || 0) || undefined, dogs: Math.floor(num("cdogs") || 0) || undefined });
 const INTERESTS = [["beaches", "Beaches"], ["food", "Food"], ["nature", "Nature & wildlife"], ["golf", "Golf"], ["tennis", "Tennis"], ["shopping", "Shopping"], ["history", "History"], ["day-trips", "Day trips"], ["family-activities", "Family"], ["relax", "Relax"]];
 function planFormView() {
   const o = opt("plan"), ints = (state.f.cints || "").split(",").filter(Boolean), pace = state.f.cpace || "balanced";
   return '<div class="form">' + top(o ? o.title : "Plan my stay") + '<div class="hint">' + esc((o && o.description) || "") + "</div>" +
-    '<div class="row">' + field("start", "Arrive", { type: "date" }) + field("end", "Leave", { type: "date" }) + '</div><div class="qs">' + whenChips() + "</div>" + partyFields() +
+    '<div class="row">' + field("start", "Arrive", { type: "date" }) + field("end", "Leave", { type: "date" }) + '</div><div class="qs">' + whenChips() + "</div>" + partyFields() + (trip1() && trip1().homes.length ? stayAtField() : "") +
     '<div class="qlabel">What do you enjoy?</div><div class="qs" style="margin-top:0">' + INTERESTS.map((i) => chip(esc(i[1]), "data-cint", i[0], ints.indexOf(i[0]) >= 0)).join("") + "</div>" +
     '<div class="qlabel">Pace</div><div class="qs" style="margin-top:0">' + [["relaxed", "Relaxed"], ["balanced", "Balanced"], ["packed", "Packed"]].map((x) => chip(x[1], "data-cpace", x[0], pace === x[0])).join("") + "</div>" +
     (tripList().length ? '<div class="note">Your ' + tripList().length + " saved picks are planned first.</div>" : "") + errLine() +
@@ -2539,6 +2551,7 @@ function planFormView() {
 }
 function planView() {
   const d = state.data.plan || { days: [], homes: [] };
+  if (trip1() && d.where) return tripPlanView();
   const day = (x) => '<div class="cday"><div class="cdh">' + esc(x.label) + "</div>" + x.items.map((i) =>
     '<div class="cslot"><small>' + esc(i.part) + "</small><div>" + (i.place ? '<b>' + esc(i.place.name) + "</b>" + (i.place.distance ? " <span>" + esc(i.place.distance) + "</span>" : "") + (i.place.why ? '<p>' + esc(i.place.why) + "</p>" : "") : "") + (i.note ? '<p class="cnote">' + esc(i.note) + "</p>" : "") +
       (i.place ? '<div class="acts">' + '<button class="link" data-tsave="' + esc(i.place.name) + '">' + (inTrip(i.place.name) ? "✓ Saved" : "♡ Save") + "</button>" + (i.place.mapsUrl ? '<button class="link" data-href="' + esc(i.place.mapsUrl) + '">Directions</button>' : "") + '<button class="link" data-own="1" data-ask="' + esc(pickQ(i.place, d)) + '">Ask ' + esc(AI()) + "</button></div>" : "") + "</div></div>").join("") +
@@ -2564,6 +2577,7 @@ function matchFormView() {
 }
 function matchView() {
   const d = state.data.match || { homes: [] };
+  if (trip1()) return tripMatchView();
   const rows = (d.homes || []).map((h, i) => '<div class="it' + (h.fits ? "" : " dim") + '"><div class="nm"><b>' + (h.fits && i === 0 ? "★ " : "") + esc(h.name) + "</b><b>" + esc(h.total || "from " + h.nightly) + "</b></div>" +
     (h.description ? '<div class="bl">' + esc(h.description) + "</div>" : "") + '<div class="ctags">' + (h.why || []).map((w) => '<span class="ctag">' + esc(w) + "</span>").join("") + "</div>" +
     (h.fits ? '<div class="acts"><button class="btn go" data-cbook="' + esc(h.id) + '">Check availability & book</button>' + (opt("plan") ? '<button class="btn" data-cgo="plan" data-home="' + esc(h.id) + '">Plan my stay here</button>' : "") + "</div>" : "") + "</div>").join("");
@@ -2591,7 +2605,197 @@ function tripView() {
     '<p class="note">' + esc(possOf(hostName(d))) + " WhatsApp concierge takes it from there, and answers during your stay too. Nothing is sent until you send it.</p></div>" +
     '<div class="actions" style="margin-top:12px">' + (ok ? '<button class="btn wa" data-href="' + esc(d.link) + '">' + icon("whatsapp") + "Continue on WhatsApp</button>" : "") + '<button class="btn" data-view="menu">← Menu</button></div>';
 }
+// ---- 0.149.0 (stayTrip): one stay across Plan my stay, Which home fits, Homes and rates and the request ----
+// The guests (state.party), the dates (state.f.start, state.f.end) and the home (state.f.cstay) are the card's own, kept
+// in its saved state, so every screen and the request say the same. Texts with {…} are the dictionary's; the names go in after.
+const trip1 = () => p().stayTrip || null;
+const fill = (s, o) => Object.keys(o).reduce((t, k) => t.split("{" + k + "}").join(o[k]), tr(s));
+// The words for a home and a host in the card's language; {name} has the English 's, {business} is the name for the other languages.
+const W = () => ({ home: tr(cw().home), homes: tr(cw().homes), Homes: capw(tr(cw().homes)), host: tr(cw().host), name: possOf(hostName({})), business: hostName({}) });
+const guests = () => { const g = state.party || {}; return { adults: Math.max(1, g.adults || 2), children: Math.max(0, g.children || 0), dogs: Math.max(0, g.dogs || 0) }; };
+function setGuests(g) { state.party = { adults: Math.max(1, Math.floor(Number(g.adults) || 2)), children: Math.max(0, Math.floor(Number(g.children) || 0)), dogs: Math.max(0, Math.floor(Number(g.dogs) || 0)) }; state.f.guests = String(state.party.adults + state.party.children); }
+const guestLine = (g, sep) => [g.adults + " " + tr(g.adults === 1 ? "adult" : "adults"), g.children ? g.children + " " + tr(g.children === 1 ? "child" : "children") : "", g.dogs ? g.dogs + " " + tr(g.dogs === 1 ? "dog" : "dogs") : ""].filter(Boolean).join(sep || " · ");
+// A result that says who it is for sets the guests, unless the customer is changing them right now.
+function guestsFrom(g) { if (trip1() && g && g.adults && !stayTimer) { setGuests(g); state.gErr = null; } }
+function guestPicker() {
+  const g = guests(), max = trip1().max || 16, people = g.adults + g.children;
+  const row = (k, label, few, more, min, top) => '<div class="guest"><span>' + label + '</span><div class="qty"><button class="step" type="button" data-gp="' + k + '" data-by="-1"' + (g[k] <= min ? " disabled" : "") + ' aria-label="' + few + '">−</button>' +
+    '<input class="gnum" type="text" inputmode="numeric" maxlength="2" data-gn="' + k + '" value="' + g[k] + '" aria-label="' + label + '"' + (state.gErr && state.gErr.k === k ? ' aria-invalid="true"' : "") + ">" +
+    '<button class="step" type="button" data-gp="' + k + '" data-by="1"' + (g[k] >= top ? " disabled" : "") + ' aria-label="' + more + '">+</button></div></div>' + (state.gErr && state.gErr.k === k ? '<div class="err" role="alert">' + esc(state.gErr.m) + "</div>" : "");
+  return '<div class="gpick">' + row("adults", "Adults", "Fewer adults", "More adults", 1, max - g.children) + row("children", "Children", "Fewer children", "More children", 0, max - g.adults) + row("dogs", "Dogs", "Fewer dogs", "More dogs", 0, 9) +
+    '<div class="note gline">' + esc(guestLine(g)) + "</div>" + (people >= max ? '<div class="note">' + esc(fill("The largest {home} sleeps {n}.", Object.assign(W(), { n: max }))) + "</div>" : "") + "</div>";
+}
+/** A count typed or stepped: kept when it is allowed, else refused with the reason under its own row. */
+function countTo(k, raw) {
+  const g = guests(), n = /^\d{1,2}$/.test(String(raw).trim()) ? Number(raw) : NaN, max = trip1().max || 16;
+  if (k === "adults" && !(n >= 1)) { state.gErr = { k: k, m: tr("At least one adult must be on the booking.") }; return false; }
+  if (!(n >= 0)) { state.gErr = { k: k, m: tr("Enter a number.") }; return false; }
+  const next = Object.assign({}, g); next[k] = n;
+  if (k !== "dogs" && next.adults + next.children > max) { state.gErr = { k: k, m: fill("The largest {home} sleeps {n}.", Object.assign(W(), { n: max })) }; return false; }
+  if (k === "dogs" && n > 9) { state.gErr = { k: k, m: tr("Enter a number up to 9.") }; return false; }
+  state.gErr = null; setGuests(next); save(); return true;
+}
+const homeOf = (id) => ((trip1() || {}).homes || []).filter((h) => h.id === id)[0] || null;
+const sleeps = (h) => { const g = guests(); return !h.capacity || h.capacity >= g.adults + g.children; };
+/** The home the stay is at, when one is chosen that sleeps the group. */
+const stayHome = () => { const h = homeOf(state.f.cstay); return h && sleeps(h) ? h : null; };
+function setHome(id) { state.f.cstay = id; state.f.chome = homeOf(id) ? id : ""; }
+const homeOptions = (cur) => ((trip1() || {}).homes || []).filter(sleeps).map((h) => '<option value="' + esc(h.id) + '"' + (h.id === cur ? " selected" : "") + ">" + esc(h.name) + "</option>").join("");
+function stayAtField() {
+  const h = stayHome(), cur = h ? h.id : state.f.cstay === "help" ? "help" : "none";
+  return '<label><span>Where are you staying?</span><select data-f="cstay"><option value="none"' + (cur === "none" ? " selected" : "") + ">Not decided</option><option value=\"help\"" + (cur === "help" ? " selected" : "") + ">Help me choose</option>" + homeOptions(cur) + "</select></label>";
+}
+const dayOk = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= isoDay(new Date());
+const datesOk = () => dayOk(v("start")) && v("end") > v("start");
+const longDay = (d) => WD[new Date(d + "T00:00:00Z").getUTCDay()] + " " + shortDay(d);
+const nightsOf = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+const spanText = (a, b) => (a.slice(0, 7) === b.slice(0, 7) ? Number(a.slice(8)) + "–" + shortDay(b) : shortDay(a) + " – " + shortDay(b));
+// The homes, in the server's best-fit order or by price. One choice for every list.
+const SORTS = [["fit", "Best fit"], ["low", "Price low to high"], ["high", "Price high to low"]];
+const sortNow = () => (SORTS.some((s) => s[0] === state.f.hsort) ? state.f.hsort : "fit");
+const sortChips = () => '<div class="qs hsort" role="group" aria-label="Sort">' + SORTS.map((s) => chip(s[1], "data-hsort", s[0], sortNow() === s[0])).join("") + "</div>";
+const priceOf = (h) => (h.totalValue != null ? h.totalValue : h.value) || 0;
+const sortHomes = (l) => (sortNow() === "fit" ? l.slice() : l.slice().sort((a, b) => (a.fits === false) - (b.fits === false) || (sortNow() === "low" ? 1 : -1) * (priceOf(a) - priceOf(b))));
+const BLOCKS = { dogs: "Not available: no dogs", "dogs?": "Not available: not listed as taking dogs", dates: "Not available on these dates", size: "Too small for your group" };
+function tripHomes(list, acts) {
+  const best = list.filter((h) => h.fits)[0], all = sortHomes(list), shown = state.moreHomes ? all : all.slice(0, 3);
+  return (list.length > 1 ? sortChips() : "") + '<div class="list">' + shown.map((h) => {
+    const pic = h.image && /^https:\/\//.test(h.image) ? h.image : "";
+    return '<div class="it room' + (pic ? " pic" : "") + (h.fits ? "" : " dim") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") +
+      (best && h.id === best.id ? '<span class="bfit">Best fit</span>' : "") + '<div class="nm"><b>' + esc(h.name) + '</b><span class="pr">' + esc(h.total || h.nightly) + "</span></div>" +
+      '<div class="per">' + esc([h.area, h.total ? h.nights + " " + tr(h.nights === 1 ? "night" : "nights") + " · " + h.nightly + " " + tr("a night on average") : tr("a night")].filter(Boolean).join(" · ")) + "</div>" +
+      (h.reason ? '<div class="bl">' + esc(h.reason) + "</div>" : "") + (h.block ? '<div class="err">' + esc(tr(BLOCKS[h.block] || "")) + "</div>" : "") +
+      (h.fits ? '<div class="acts">' + acts(h) + "</div>" : "") + (pic ? "</div>" : "") + "</div>";
+  }).join("") + "</div>" + (!state.moreHomes && all.length > 3 ? '<div class="actions" style="margin-top:10px"><button class="btn" data-act="morehomes">' + esc(fill("See all {n} {homes}", Object.assign(W(), { n: all.length }))) + "</button></div>" : "");
+}
+const viewBtn = (h) => '<button class="btn go" data-cbook="' + esc(h.id) + '">View &amp; request</button>';
+/** No home takes dogs: said once, with the two ways on. */
+function dogsBox(how, list) {
+  // Not one home fits, for more than one reason: said too, with the reason on each card.
+  if (!how && list && list.length && !list.some((h) => h.fits)) return '<div class="ctrip" role="status"><b>' + esc(fill("None of the {homes} fits all of this.", W())) + "</b><span>" + esc(fill("The reason is on each one. Change your dates or your group, or ask the {host}.", W())) + "</span>" +
+    '<div class="acts">' + (guests().dogs ? '<button class="btn go" data-act="nodogs">' + esc(fill("Show {homes} without pets", W())) + "</button>" : "") + '<button class="btn" data-view="matchform">Change</button></div></div>';
+  if (!how) return "";
+  const w = W();
+  return '<div class="ctrip" role="status"><b>' + esc(fill(how === "no" ? "None of {name} {homes} take dogs." : "None of {name} {homes} is listed as taking dogs.", w)) + "</b><span>" + esc(fill("You can see {homes} without your dog, or ask the {host} about an exception.", w)) + "</span>" +
+    '<div class="acts"><button class="btn go" data-act="nodogs">' + esc(fill("Show {homes} without pets", w)) + '</button><button class="btn" data-act="askdogs">' + esc(fill("Ask the {host}", w)) + "</button></div></div>";
+}
+function runPlan() {
+  const o = opt("plan"), h = stayHome();
+  run(o && o.tool, Object.assign(clean({ start: v("start"), end: v("end"), pace: state.f.cpace || "", home: h ? h.id : "", interests: (state.f.cints || "").split(",").filter(Boolean), picks: tripList().slice() }), guests()), (o && o.example) || "");
+}
+function runMatch(needs) {
+  const o = opt("match");
+  run(o && o.tool, Object.assign(clean({ needs: needs, start: datesOk() ? v("start") : "", end: datesOk() ? v("end") : "" }), guests()), (o && o.example) || "");
+}
+function runStay() {
+  const lk = opt("lookup");
+  run(lk && lk.tool, Object.assign(clean({ rooms: 1, start: datesOk() ? v("start") : "", end: datesOk() ? v("end") : "" }), guests()), (lk && lk.example) || "");
+}
+function tripPlanView() {
+  const d = state.data.plan, w = d.where, h = w.home;
+  const place = (i) => '<b>' + esc(i.place.name) + "</b>" + (i.place.distance ? " <span>" + esc(i.place.distance) + "</span>" : "") + (i.place.why ? "<p>" + esc(i.place.why) + "</p>" : "") + (i.place.note ? "<p>“" + esc(i.place.note) + "”</p>" : "");
+  const day = (x) => '<div class="cday"><div class="cdh">' + esc(x.label) + "</div>" + x.items.map((i) => '<div class="cslot"><small>' + esc(i.part) + "</small><div>" + (i.place ? place(i) : "") + (i.note ? '<p class="cnote">' + esc(i.note) + "</p>" : "") +
+    (i.place ? '<div class="acts"><button class="link" data-tsave="' + esc(i.place.name) + '">' + (inTrip(i.place.name) ? "✓ Saved" : "♡ Save") + "</button>" + (i.place.mapsUrl ? '<button class="link" data-href="' + esc(i.place.mapsUrl) + '">Directions</button>' : "") + '<button class="link" data-own="1" data-ask="' + esc(pickQ(i.place, d)) + '">Ask ' + esc(AI()) + "</button></div>" : "") + "</div></div>").join("") +
+    (x.events || []).map((e) => '<div class="cslot cev"><small>On</small><div><b>' + esc(e.name) + "</b>" + (e.place ? " <span>" + esc(e.place) + "</span>" : "") + (e.url ? ' <button class="link" data-href="' + esc(e.url) + '">Its page</button>' : "") + "</div></div>").join("") + "</div>";
+  const who = guestLine(d.party, ", ");
+  const at = '<div class="form planat"><label><span>Where are you staying?</span><select data-planat><option value="none">Not decided</option>' + homeOptions(h ? h.id : "") + "</select></label></div>";
+  const head = h ? (h.fits ? "" : '<div class="err" role="alert">' + esc(h.name + ": " + tr(BLOCKS[h.block] || "")) + "</div>")
+    : '<div class="ctrip"><b>' + esc(fill(w.measured ? "Pick a {home} to get exact distances" : "Pick a {home} to plan your stay from it", W())) + "</b></div>";
+  const go = h && h.fits ? '<div class="actions" style="margin-top:14px"><button class="primary" data-act="planreq">' + esc(fill(trip1().direct && opt("request") ? "Request {home} for {dates}" : "Book {home} for {dates}", { home: h.name, dates: spanText(d.start, d.end) })) + "</button></div>" : "";
+  return top((h ? fill("Your stay at {home}", { home: h.name }) : tr("Your stay")) + " · " + who) + (d.sample ? '<div class="note">Sample data, not a real business.</div>' : "") + at + head +
+    '<div class="note" style="margin-top:4px">Built from ' + esc(possOf(hostName(d))) + " own picks. Weather and anything else " + esc(AI()) + " adds is its own.</div>" +
+    (h && w.exact ? '<div class="note" style="margin-top:4px">' + esc(fill("Distances from {home} are in a straight line.", { home: h.name })) + "</div>" : "") +
+    (d.days || []).map(day).join("") + (d.truncated ? '<div class="note">The plan shows the first days of your stay.</div>' : "") + go +
+    ((d.rainy || []).length ? '<div class="ctrip"><b>If it rains</b><span>' + d.rainy.map((x) => esc(x.name)).join(", ") + "</span></div>" : "") +
+    ((d.offers || []).length ? '<div class="qlabel" style="margin-top:14px">Guest offers</div>' + d.offers.map((x) => '<div class="coffer"><b>' + esc(x.name) + (x.offerDirect ? " · book-direct perk" : "") + "</b> " + esc(x.offer) + "</div>").join("") : "") +
+    '<h4 class="hfit">' + esc(fill("{Homes} that fit your group", W())) + '</h4><div class="note" style="margin:0 0 8px">' + esc(fill("Prices from published rates; the {host} confirms availability.", W())) + "</div>" +
+    (w.dogsTaken ? dogsBox(w.dogsTaken) : (d.homes || []).length ? tripHomes(d.homes, (x) => viewBtn(x) + (h && h.id === x.id ? "" : '<button class="btn" data-planhome="' + esc(x.id) + '">Plan from here</button>')) : '<div class="empty">No ' + esc(cw().home) + " fits this group on those dates. Try other dates.</div>") +
+    '<div class="actions" style="margin-top:12px"><button class="btn" data-own="1" data-ask="' + esc("Looking at my plan for " + hostName(d) + " (" + d.start + " to " + d.end + "): what is the weather usually like then, and what should we pack? Say which parts are yours and not the " + cw().host + "'s.") + '">Ask ' + esc(AI()) + " about the weather</button>" +
+    ((conc() || {}).whatsapp ? '<button class="btn wa" data-act="ctrip">' + icon("whatsapp") + "Continue on WhatsApp</button>" : "") + '<button class="btn" data-view="planform">Change the plan</button></div>';
+}
+function tripMatchView() {
+  const d = state.data.match;
+  return top(state.choosing ? fill("Choose your {home}", W()) : W().Homes + " · " + guestLine(d.party)) + dogsBox(d.dogsTaken, d.homes) +
+    tripHomes(d.homes || [], (h) => (state.choosing ? '<button class="btn go" data-planhome="' + esc(h.id) + '">Plan from here</button><button class="btn" data-cbook="' + esc(h.id) + '">View &amp; request</button>' : viewBtn(h) + (opt("plan") ? '<button class="btn" data-planhome="' + esc(h.id) + '">Plan my stay here</button>' : ""))) +
+    '<div class="note">From ' + esc(possOf(hostName(d))) + " published details and rates. The availability check confirms the dates and the price.</div>";
+}
+// The request: the stay as chosen, the guest's details with every problem shown at once, and the plan if they share it.
+function planText() {
+  const d = state.data.plan, same = d && d.start === v("start") && d.end === v("end");
+  return (same ? (d.days || []).map((x) => x.label + ": " + x.items.map((i) => i.part + " " + (i.place ? i.place.name : i.note)).join("; ")) : []).concat(tripList().length ? ["Saved picks: " + tripList().join(", ")] : []).join("\n").slice(0, 2900);
+}
+function tripRequestView() {
+  const k = state.pick, home = homeOf(k.id) || {}, g = guests(), fe = state.fe || {}, o = opt("request"), n = nightsOf(v("start"), v("end")), plan = planText();
+  const pic = home.image && /^https:\/\//.test(home.image) ? home.image : "";
+  const box = (key, label, x) => { const q = x || {}; return '<label><span>' + label + (q.optional ? " <small>(optional)</small>" : "") + "</span>" + (q.area ? '<textarea data-f="' + key + '">' + esc(state.f[key] || "") + "</textarea>" : '<input type="' + (q.type || "text") + '" data-f="' + key + '" value="' + esc(state.f[key] || "") + '"' + (q.auto ? ' autocomplete="' + q.auto + '"' : "") + (q.placeholder ? ' placeholder="' + esc(q.placeholder) + '"' : "") + (fe[key] ? ' aria-invalid="true"' : "") + ">") + (fe[key] ? '<div class="err" role="alert">' + esc(fe[key]) + "</div>" : "") + "</label>"; };
+  return '<div class="form">' + top(o ? o.title : "Request") +
+    '<div class="it room rsum' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" data-room-img><div class="rbody">' : "") + '<div class="nm"><b>' + esc(k.name) + '</b><button class="link" type="button" data-cbook="' + esc(k.id) + '">Edit</button></div>' +
+    '<div class="bl">' + esc(longDay(v("start")) + " – " + longDay(v("end")) + " · " + n + " " + tr(n === 1 ? "night" : "nights")) + '</div><div class="bl">' + esc(guestLine(g)) + "</div>" + (k.total ? '<div class="bl"><b>' + esc(k.total) + "</b> " + esc(k.tax || "") + "</div>" : "") + (pic ? "</div>" : "") + "</div>" +
+    box("name", "Full name", { auto: "name" }) + box("email", "Email", { type: "email", auto: "email" }) + box("phone", "Phone or WhatsApp", { type: "tel", auto: "tel", optional: true, placeholder: "+1 555 010 1234" }) + box("arrival", "Arrival time", { optional: true, placeholder: "e.g. 6 pm" }) + box("notes", "Anything else?", { optional: true, area: true }) +
+    (plan ? '<label class="check"><input type="checkbox" data-share' + (state.f.share === "no" ? "" : " checked") + "> <span>" + esc(fill("Share my plan and saved picks with the {host}", W())) + '</span></label><details class="note" style="margin:0"><summary>See what is shared</summary><div style="white-space:pre-line">' + esc(plan) + "</div></details>" : "") +
+    (trailLines().length ? '<div class="sum trail"><div><b>Sent with your request</b>' + trailLines().map((l) => "<span>" + esc(l) + "</span>").join("") + '<button class="link" data-act="notrail">Leave these out</button></div></div>' : "") + errLine() +
+    '<div class="actions">' + primary("Send request", "trsend") + '<button class="btn" data-act="unpick">Back</button></div><div class="note">The business confirms every request itself. Nothing is booked, held or charged here.</div></div>';
+}
+function sendTrip() {
+  const e = {}, ph = v("phone");
+  if (!v("name")) e.name = tr("Add your full name.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) e.email = tr("Add a valid email, such as name@example.com.");
+  if (ph && !/^\+\d[\d\s().-]{6,20}$/.test(ph)) e.phone = tr("Start with the country code, such as +1.");
+  state.fe = e; state.error = "";
+  const bad = Object.keys(e)[0];
+  if (bad) { render(); const el = document.querySelector('#app [data-f="' + bad + '"]'); if (el) el.focus(); return; }
+  const g = guests(), o = opt("request"), plan = state.f.share === "no" ? "" : planText();
+  run(o && o.tool, clean({ option: state.pick.id, start: v("start"), end: v("end"), guests: g.adults + g.children, adults: g.adults, children: g.children, dogs: g.dogs, name: v("name"), email: v("email"), phone: ph, arrival_time: v("arrival"), notes: [v("notes")].concat(trailLines()).filter(Boolean).join("\n").slice(0, 1800), trip_plan: plan }), o ? o.title : "Send my request");
+}
+function tripSentView() {
+  const s = state.data.sent, box = payBox(s), others = box ? (s.links || []).filter((l) => !s.pay || l.href !== s.pay.url) : s.links;
+  state.sentRef = s.reference;
+  return '<div class="sent"><b>' + esc(s.title || "Request sent") + '</b><div class="qty" style="margin:6px 0"><span>Reference</span> <strong>' + esc(s.reference) + '</strong> <button class="btn" data-copy="' + esc(s.reference) + '">' + (state.copied === s.reference ? "✓ Copied" : "Copy") + "</button></div>" + (s.lines || []).map((l) => "<p>" + esc(l) + "</p>").join("") +
+    '<div class="qlabel" style="margin-top:10px">What happens next</div><p>' + esc(s.note) + "</p><p>Keep the reference to check your booking request here.</p></div>" + box +
+    '<div class="actions" style="margin-top:12px">' + (opt("status") ? '<button class="btn go" data-refstatus="' + esc(s.reference) + '">Check booking status</button>' : "") + (s.whatsapp ? '<button class="btn wa" data-href="' + esc(s.whatsapp) + '">' + icon("whatsapp") + "Message on WhatsApp</button>" : "") + linkButtons(others) + contactButton() + '<button class="btn" data-view="menu">← Menu</button></div>';
+}
+function copyText(t) {
+  const old = () => { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); return ok; };
+  const done = (ok) => { if (ok) { state.copied = t; render(); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => done(true), () => done(old())); else done(old());
+}
+function tripHandlers(on, app) {
+  if (!trip1()) return;
+  // On the booking screen the new count is asked for at once; on a form it waits for the form's own button.
+  const changed = () => { if (state.view === "availability") { render(); stayAskSoon(); } else render(); };
+  on("[data-gp]", (b) => { const k = b.dataset.gp; if (countTo(k, guests()[k] + Number(b.dataset.by))) changed(); else render(); });
+  app.querySelectorAll("[data-gn]").forEach((el) => {
+    el.addEventListener("focus", () => el.select());
+    // Drawn again a moment later, so a tap on a button that ends the typing still reaches the button.
+    el.addEventListener("change", () => { const ok = countTo(el.dataset.gn, el.value); if (!ok) el.value = guests()[el.dataset.gn]; setTimeout(() => { if (state.busy) return; if (ok) changed(); else render(); }, 200); });
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+  });
+  app.querySelectorAll("[data-planat]").forEach((el) => el.addEventListener("change", () => { const d = state.data.plan; state.f.start = d.start; state.f.end = d.end; setHome(el.value); runPlan(); }));
+  app.querySelectorAll("[data-share]").forEach((el) => el.addEventListener("change", () => { state.f.share = el.checked ? "yes" : "no"; save(); }));
+  on("[data-planhome]", (b) => { setHome(b.dataset.planhome); state.choosing = false; if (datesOk()) { runPlan(); return; } state.error = ""; state.view = "planform"; render(); });
+  on("[data-hsort]", (b) => { state.f.hsort = b.dataset.hsort; save(); render(); });
+  on('[data-act="morehomes"]', () => { state.moreHomes = true; render(); });
+  on('[data-act="nodogs"]', () => { setGuests(Object.assign(guests(), { dogs: 0 })); save(); if (state.view === "availability") runStay(); else if (state.view === "plan") runPlan(); else runMatch((state.data.match || {}).needs); });
+  on('[data-act="askdogs"]', () => {
+    const i = state.options.findIndex((o) => o.kind === "question"), c = state.options.findIndex((o) => o.kind === "contact");
+    const g = guests();
+    state.f.question = "Can we bring " + (g.dogs === 1 ? "our dog" : "our " + g.dogs + " dogs") + "? We are " + guestLine(g, ", ") + (datesOk() ? ", " + v("start") + " to " + v("end") : "") + ". If that is not published, how do we ask the " + cw().host + " about an exception?";
+    if (i >= 0 || c >= 0) openOption(i >= 0 ? i : c);
+  });
+  on('[data-act="planreq"]', () => {
+    const d = state.data.plan, h = d.where.home;
+    state.f.start = d.start; state.f.end = d.end; setHome(h.id);
+    if (!trip1().direct || !opt("request")) { state.homePick = h.id; runStay(); return; }
+    state.pick = { type: "stay", id: h.id, name: h.name, total: h.total, tax: d.tax }; state.fe = null; state.view = "request"; state.error = ""; render();
+  });
+  on('[data-act="cleardates"]', () => { const q = stayQ(); q.start = ""; q.end = ""; state.sqKeep = ""; state.f.start = ""; state.f.end = ""; state.homePick = ""; state.error = ""; save(); render(); });
+  on('[data-act="stayretry"]', () => stayAsk());
+  on('[data-act="trsend"]', sendTrip);
+  on("[data-copy]", (b) => copyText(b.dataset.copy));
+  on("[data-refstatus]", (b) => { const s = opt("status"); state.f.ref = b.dataset.refstatus; run(s && s.tool, { reference: b.dataset.refstatus }, "What is the status of my request " + b.dataset.refstatus + "?"); });
+}
 function conciergeHandlers(on, app, guard) {
+  tripHandlers(on, app);
   const tool = (k) => ((conc() || {}).tool || {})[k];
   on("[data-tsave]", (b) => toggleTrip(b.dataset.tsave));
   on('[data-act="cclear"]', () => { state.trip = []; save(); render(); });
@@ -2622,22 +2826,33 @@ function conciergeHandlers(on, app, guard) {
   });
   on("[data-cint]", (b) => { const s = (state.f.cints || "").split(",").filter(Boolean), i = s.indexOf(b.dataset.cint); if (i >= 0) s.splice(i, 1); else s.push(b.dataset.cint); state.f.cints = s.join(","); render(); });
   on("[data-cpace]", (b) => { state.f.cpace = b.dataset.cpace; render(); });
-  on("[data-cgo]", (b) => { if (b.dataset.home) state.f.chome = b.dataset.home; state.error = ""; state.view = b.dataset.cgo === "plan" ? "planform" : "matchform"; render(); });
+  on("[data-cgo]", (b) => { if (b.dataset.home) setHome(b.dataset.home); state.error = ""; state.view = b.dataset.cgo === "plan" ? "planform" : "matchform"; render(); });
   on('[data-act="cplan"]', () => guard(() => {
     need(v("start") && v("end") && v("end") > v("start"), "Choose your arrival and departure dates.");
+    if (trip1()) {
+      need(dayOk(v("start")), "Choose dates from today on.");
+      // Help me choose: the homes that fit, best first; the plan is made from the one they pick.
+      state.choosing = state.f.cstay === "help" && Boolean(opt("match"));
+      if (state.choosing) runMatch(""); else { setHome(stayHome() ? state.f.cstay : "none"); runPlan(); }
+      return;
+    }
     const o = opt("plan");
     run(o && o.tool, Object.assign(clean({ start: v("start"), end: v("end"), pace: state.f.cpace || "", home: state.f.chome || "", interests: (state.f.cints || "").split(",").filter(Boolean), picks: tripList().slice() }), party()), (o && o.example) || "");
   }));
   on('[data-act="cmatch"]', () => guard(() => {
     const o = opt("match");
+    state.choosing = false;
+    if (trip1()) { need(!v("start") && !v("end") || datesOk(), "Choose dates from today on, the departure after the arrival."); runMatch(v("cneeds")); return; }
     run(o && o.tool, Object.assign(clean({ needs: v("cneeds"), start: v("start"), end: v("end") }), party()), (o && o.example) || "");
   }));
   on("[data-hbook]", (b) => {
     const lk = opt("lookup"), q = state.sq || {};
     state.homePick = b.dataset.hbook;
+    if (trip1()) { setHome(b.dataset.hbook); runStay(); return; }
     run(lk && lk.tool, clean({ adults: q.adults || 2, children: q.children || 0, rooms: 1, start: q.start && q.end ? q.start : "", end: q.start && q.end ? q.end : "" }), (lk && lk.example) || "");
   });
   on("[data-cbook]", (b) => {
+    if (trip1()) { state.homePick = b.dataset.cbook; setHome(b.dataset.cbook); runStay(); return; }
     const lk = opt("lookup"), d = state.data.plan || state.data.match || {};
     const pa = (d.party || {});
     state.sq = { adults: pa.adults || 2, children: pa.children || 0, rooms: 1, start: d.start || v("start"), end: d.end || v("end") };
@@ -2646,8 +2861,8 @@ function conciergeHandlers(on, app, guard) {
     run(lk && lk.tool, clean({ adults: state.sq.adults, children: state.sq.children, rooms: 1, start: state.sq.start, end: state.sq.end }), (lk && lk.example) || "");
   });
   on('[data-act="ctrip"]', () => {
-    const d = state.data.plan || {}, pa = d.party || {};
-    run(tool("whatsapp"), clean({ start: d.start || v("start"), end: d.end || v("end"), adults: pa.adults, children: pa.children || undefined, dogs: pa.dogs || undefined, home: state.f.chome || "", picks: tripList().slice() }), "I'd like to continue with the " + cw().host + " on WhatsApp.");
+    const d = state.data.plan || {}, pa = trip1() ? guests() : d.party || {};
+    run(tool("whatsapp"), clean({ start: d.start || v("start"), end: d.end || v("end"), adults: pa.adults, children: pa.children || undefined, dogs: pa.dogs || undefined, home: trip1() ? (stayHome() || {}).name || "" : state.f.chome || "", picks: tripList().slice() }), "I'd like to continue with the " + cw().host + " on WhatsApp.");
   });
 }
 
@@ -3294,6 +3509,7 @@ function enquiryView() {
 
 function requestView() {
   const k = state.pick || {};
+  if (trip1() && k.type === "stay") return tripRequestView();
   const request = opt("request");
   const title = request ? request.title : "Request";
   let summary = "", extra = "";
@@ -3320,6 +3536,7 @@ function payBox(s) {
 }
 function sentView() {
   const s = state.data.sent || { lines: [] };
+  if (trip1() && s.reference) return tripSentView();
   const box = payBox(s);
   // A card that draws the pay step drops the same link from the plain buttons.
   const others = box ? (s.links || []).filter((l) => !s.pay || l.href !== s.pay.url) : s.links;
@@ -3597,6 +3814,7 @@ function openOption(i) {
   // 0.42.0: a list of events opens on this month's events.
   if (o.kind === "lookup" && p().events && inCard()) { state.f.ecat = ""; state.f.eq = ""; run(o.tool, {}, o.example); return; }
   // 0.27.0: a hotel's Availability and price opens the booking screen on this month's calendar.
+  if (o.kind === "lookup" && p().stayCal && inCard() && trip1()) { runStay(); return; }
   if (o.kind === "lookup" && p().stayCal && inCard()) { const q = state.sq || {}; run(o.tool, clean({ adults: q.adults || 2, children: q.children || 0, rooms: q.rooms || 1, start: q.start && q.end ? q.start : "", end: q.start && q.end ? q.end : "" }), o.example); return; }
   // 0.15.0: software products. Features, Pricing and Help open with their results; Support opens its form.
   if (o.kind === "features" || o.kind === "guides") { state.f[o.kind === "features" ? "fq" : "gq"] = ""; run(o.tool, {}, o.example); return; }
@@ -4013,7 +4231,7 @@ function render() {
   on("[data-pick-stay]", (b) => {
     // 0.27.0: the request form gets the dates and party chosen on the booking screen.
     if (state.sq && state.sq.start && state.sq.end) { state.f.start = state.sq.start; state.f.end = staySpan() === "single" ? "" : state.sq.end; state.f.guests = String(state.sq.adults + state.sq.children); }
-    state.pick = { type: "stay", id: b.dataset.pickStay, name: b.dataset.name, total: b.dataset.total }; state.view = "request"; state.error = ""; render();
+    state.pick = { type: "stay", id: b.dataset.pickStay, name: b.dataset.name, total: b.dataset.total }; if (trip1()) { setHome(b.dataset.pickStay); state.fe = null; state.pick.tax = (((state.data.availability || {}).stay || {}).policies || {}).tax || ""; } state.view = "request"; state.error = ""; render();
   });
   // ---- 0.27.0: the hotel booking screen ----
   on("[data-sday]", (b) => {
@@ -4259,7 +4477,7 @@ function render() {
   const applyFilter = () => { const w = String(state.f.filter || "").toLowerCase().trim(); app.querySelectorAll(".faq").forEach((el) => { el.style.display = !w || el.dataset.text.indexOf(w) >= 0 ? "" : "none"; }); };
   if (filter) { applyFilter(); filter.addEventListener("input", () => { state.f.filter = filter.value; applyFilter(); }); }
   app.querySelectorAll("[data-f]").forEach((el) => {
-    el.addEventListener("input", () => { state.f[el.dataset.f] = el.value; });
+    el.addEventListener("input", () => { state.f[el.dataset.f] = el.value; if (state.fe && state.fe[el.dataset.f]) { delete state.fe[el.dataset.f]; el.removeAttribute("aria-invalid"); const m = el.parentNode.querySelector(".err"); if (m) m.remove(); } });
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" && el.tagName !== "TEXTAREA") { e.preventDefault(); const b = el.dataset.enter ? app.querySelector('[data-act="' + el.dataset.enter + '"]') : app.querySelector(".primary"); if (b) b.click(); } });
   });
   translateCard(app);

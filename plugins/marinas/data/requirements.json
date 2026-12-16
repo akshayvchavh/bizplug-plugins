@@ -291,6 +291,30 @@
           "type": "text",
           "example": "",
           "help": "Optional, from plugin version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs."
+        },
+        {
+          "key": "neighbourhood",
+          "label": "Neighbourhood",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0 (vacation rentals): the part of town the home is in."
+        },
+        {
+          "key": "lat",
+          "label": "Latitude",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0 (vacation rentals), such as 12.3456: Plan my stay then shows how far each pick with a latitude and longitude is from this home."
+        },
+        {
+          "key": "lng",
+          "label": "Longitude",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0 (vacation rentals), such as -65.4321."
         }
       ],
       "collect": [
@@ -456,7 +480,7 @@
           "required": true,
           "type": "text",
           "example": "groceries",
-          "help": "One of: groceries, eat, drink, beach, outdoors, activities, shopping, culture, wellness, services."
+          "help": "One of: groceries, breakfast (breakfast and coffee), eat, nightlife, beach, outdoors, activities, shopping, culture, wellness, services. The older drink is still read: from plugin version 0.149.0 it becomes breakfast or nightlife, by what the pick says."
         },
         {
           "key": "why",
@@ -464,7 +488,7 @@
           "required": false,
           "type": "text",
           "example": "Do the big shop here when you arrive: a full supermarket with a deli and bakery.",
-          "help": "In your own words, one or two sentences. This is what makes a pick yours."
+          "help": "What it is and who it suits, one or two sentences. From plugin version 0.149.0 it is shown as plain text: put your own words, to be shown as a quote, in host_note."
         },
         {
           "key": "distance",
@@ -488,7 +512,7 @@
           "required": false,
           "type": "text",
           "example": "$$",
-          "help": "Optional: $ to $$$$, or Free."
+          "help": "Optional: Free, or 1 to 4 (shown as $ to $$$$). $ to $$$$ works too."
         },
         {
           "key": "best_time",
@@ -553,6 +577,70 @@
           "type": "text",
           "example": "kids;rainy",
           "help": "Optional, separated by semicolons: kids, dogs, rainy, couples, groups, sunset, free."
+        },
+        {
+          "key": "host_note",
+          "label": "Your note",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0: your own words about it, shown as a quote. Leave empty for no quote."
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0: short labels separated by semicolons, such as Seafood;Ocean view."
+        },
+        {
+          "key": "meal_slots",
+          "label": "Meals",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0: breakfast, lunch, dinner, separated by semicolons. Plan my stay uses the place only for these meals."
+        },
+        {
+          "key": "kid_friendly",
+          "label": "Good with children",
+          "required": false,
+          "type": "boolean",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0: yes when it suits children."
+        },
+        {
+          "key": "adults_only",
+          "label": "Adults only",
+          "required": false,
+          "type": "boolean",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0: yes keeps it out of every plan with children."
+        },
+        {
+          "key": "duration_hours",
+          "label": "Hours there",
+          "required": false,
+          "type": "number",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8."
+        },
+        {
+          "key": "lat",
+          "label": "Latitude",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0, such as 12.3456. With the homes' own latitude and longitude, a plan shows the distance from the home the guest chose."
+        },
+        {
+          "key": "lng",
+          "label": "Longitude",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0, such as -65.4321."
         },
         {
           "key": "offer",

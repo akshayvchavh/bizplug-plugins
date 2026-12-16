@@ -56,6 +56,9 @@ Columns (first row of the file, exactly these names):
 - `maps_url`: Event: directions, url. Optional: a directions link (https). Example: 
 - `image`: Picture, url. Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plugin version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time. Example: 
 - `amenities`: Features, text. Optional, from plugin version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs. Example: 
+- `neighbourhood`: Neighbourhood, text. Optional, from plugin version 0.149.0 (vacation rentals): the part of town the home is in. Example: 
+- `lat`: Latitude, text. Optional, from plugin version 0.149.0 (vacation rentals), such as 12.3456: Plan my stay then shows how far each pick with a latitude and longitude is from this home. Example: 
+- `lng`: Longitude, text. Optional, from plugin version 0.149.0 (vacation rentals), such as -65.4321. Example: 
 
 How to collect it:
 1. Copy each bookable option and its standard published rate from the website or booking engine.
@@ -109,11 +112,11 @@ Your own recommendations near your homes: where to eat, groceries, the beach, th
 
 Columns (first row of the file, exactly these names):
 - `name` (required): Name, text. The place's name, as it is known. Example: Harris Teeter
-- `category` (required): Category, text. One of: groceries, eat, drink, beach, outdoors, activities, shopping, culture, wellness, services. Example: groceries
-- `why`: Why we like it, text. In your own words, one or two sentences. This is what makes a pick yours. Example: Do the big shop here when you arrive: a full supermarket with a deli and bakery.
+- `category` (required): Category, text. One of: groceries, breakfast (breakfast and coffee), eat, nightlife, beach, outdoors, activities, shopping, culture, wellness, services. The older drink is still read: from plugin version 0.149.0 it becomes breakfast or nightlife, by what the pick says. Example: groceries
+- `why`: Why we like it, text. What it is and who it suits, one or two sentences. From plugin version 0.149.0 it is shown as plain text: put your own words, to be shown as a quote, in host_note. Example: Do the big shop here when you arrive: a full supermarket with a deli and bakery.
 - `distance`: How far, text. From your homes, in words. Example: 10 min by car
 - `minutes`: Minutes away, number. The same distance in minutes, to put the nearest first. Example: 10
-- `price`: Price level, text. Optional: $ to $$$$, or Free. Example: $$
+- `price`: Price level, text. Optional: Free, or 1 to 4 (shown as $ to $$$$). $ to $$$$ works too. Example: $$
 - `best_time`: Best time, text. Optional: when to go. Example: Before 10:00, when it is quiet
 - `hours`: Opening hours, text. Optional, as published by the place; guests are told to check before they go. Example: Daily 6:00 to 23:00
 - `address`: Address, text. Optional. Example: 515 Freshfields Dr, Johns Island, SC
@@ -122,6 +125,14 @@ Columns (first row of the file, exactly these names):
 - `book_url`: Book or reserve, url. Optional: the place's own booking page (https). Example: 
 - `image`: Photo, url. Optional: the https address of a PNG, JPEG or WebP picture. Shown from plugin version 0.88.0; before it, only a picture on storage.googleapis.com. Example: 
 - `good_for`: Good for, text. Optional, separated by semicolons: kids, dogs, rainy, couples, groups, sunset, free. Example: kids;rainy
+- `host_note`: Your note, text. Optional, from plugin version 0.149.0: your own words about it, shown as a quote. Leave empty for no quote. Example: 
+- `tags`: Tags, text. Optional, from plugin version 0.149.0: short labels separated by semicolons, such as Seafood;Ocean view. Example: 
+- `meal_slots`: Meals, text. Optional, from plugin version 0.149.0: breakfast, lunch, dinner, separated by semicolons. Plan my stay uses the place only for these meals. Example: 
+- `kid_friendly`: Good with children, boolean. Optional, from plugin version 0.149.0: yes when it suits children. Example: 
+- `adults_only`: Adults only, boolean. Optional, from plugin version 0.149.0: yes keeps it out of every plan with children. Example: 
+- `duration_hours`: Hours there, number. Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8. Example: 
+- `lat`: Latitude, text. Optional, from plugin version 0.149.0, such as 12.3456. With the homes' own latitude and longitude, a plan shows the distance from the home the guest chose. Example: 
+- `lng`: Longitude, text. Optional, from plugin version 0.149.0, such as -65.4321. Example: 
 - `offer`: Partner offer, text. Optional: an offer the place gives your guests, as agreed with it, such as 10% off a kayak tour. Example: 
 - `offer_url`: Offer link, url. Optional: where the guest claims the offer (https). Example: 
 - `offer_direct`: Only for direct bookings, boolean. Optional: yes when the offer is only for guests who booked with you directly. Example: 

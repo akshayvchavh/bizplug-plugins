@@ -1,6 +1,6 @@
 # BizPlug Tour Operators
 
-Version 0.148.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
+Version 0.149.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
 
 - Main function: Tour departures, price per traveller and trips day by day
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tour-operators` (streamable HTTP, no sign-in)
@@ -38,6 +38,7 @@ Version 0.148.0. Tour departures, price per traveller and trips day by day for t
 
 ## Changes
 
+- **0.149.0** (16 December 2026): Vacation rentals: one guest picker, a plan made from the home your guest chose, homes by best fit, and a fuller booking request.
 - **0.148.0** (16 December 2026): Market outlook shows the source's logo and links to each market's page there.
 - **0.147.0** (16 December 2026): Scrolling icons and a presentation on your card's menu: turn your buttons or your partners' logos into a moving row, and upload a PDF to show as slides on the full screen.
 - **0.146.0** (16 December 2026): BizPlug's own microphone test, to see where ChatGPT and Claude let a card hear a customer. Nothing changes in your plugin.
