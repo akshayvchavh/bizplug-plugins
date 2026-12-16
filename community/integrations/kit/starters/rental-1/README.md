@@ -3,7 +3,7 @@
 > **Not connected to Starter Rentals yet.** This folder was made with the adapter kit's `new` command. It is a
 > complete `rental/1` adapter that passes its tests, but it still talks to the kit's imaginary booking system. It
 > serves Starter Rentals once `src/system.ts` calls Starter Rentals's real API. The steps are in the kit's
-> [implementation guide](../../GUIDE.md). Take this note out when that is done.
+> [`rental/1` guide](../../guides/rental-1.md). Take this note out when that is done.
 
 An open-source adapter that serves a business's Starter Rentals branches, things to rent, availability by the hour
 or the day, exact prices and bookings to its BizPlug plug-in, by BizPlug's

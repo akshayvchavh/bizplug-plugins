@@ -3,7 +3,7 @@
 > **Not connected to Starter Jobs yet.** This folder was made with the adapter kit's `new` command. It is a complete
 > `quote/1` adapter that passes its tests, but it still talks to the kit's imaginary field-service system. It serves
 > Starter Jobs once `src/system.ts` calls Starter Jobs's real API. The steps are in the kit's
-> [implementation guide](../../GUIDE.md). Take this note out when that is done.
+> [`quote/1` guide](../../guides/quote-1.md). Take this note out when that is done.
 
 An open-source adapter that serves a home-service business's Starter Jobs services and prices to its BizPlug
 plug-in, gives signed estimates for a described job, and sends the customer's job request to Starter Jobs for the

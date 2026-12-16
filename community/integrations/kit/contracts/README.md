@@ -65,6 +65,11 @@ node kit/bin/new.ts acme --contract appt/1          # a complete adapter for an 
 node kit/bin/conform.ts <base_url> --contract appt/1 --dev --field api_key=...   # check a running adapter
 ```
 
-The whole path, from one command to a pull request, is in the guide:
+Each contract has a guide that goes from that command to a pull request: [`stay/1`](../GUIDE.md),
+[`order/1`](../guides/order-1.md), [`table/1`](../guides/table-1.md), [`appt/1`](../guides/appt-1.md),
+[`quote/1`](../guides/quote-1.md), [`activity/1`](../guides/activity-1.md), [`rental/1`](../guides/rental-1.md),
+[`track/1`](../guides/track-1.md), [`lead/1`](../guides/lead-1.md), and
+[`payment/1` and `identity/1`](../HOWTO-payment-identity.md). They are listed, with what every adapter shares, in
+[guides/README.md](../guides/README.md); the short path is
 [Build an adapter in an afternoon](../GUIDE.md#build-an-adapter-in-an-afternoon). Which systems are worth an adapter
 next, and by which contract: [PLATFORMS.md](../../PLATFORMS.md).

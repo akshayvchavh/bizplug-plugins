@@ -3,7 +3,7 @@
 > **Not connected to Starter Members yet.** This folder was made with the adapter kit's `new` command. It is a
 > complete `track/1` adapter that passes its tests, but it still talks to the kit's imaginary membership system. It
 > serves Starter Members once `src/system.ts` calls Starter Members's real API. The steps are in the kit's
-> [implementation guide](../../GUIDE.md). Take this note out when that is done.
+> [`track/1` guide](../../guides/track-1.md). Take this note out when that is done.
 
 An open-source adapter that serves an organization's Starter Members member directory, membership look-ups and
 requests (a membership application, an enquiry) to its BizPlug plug-in, by BizPlug's

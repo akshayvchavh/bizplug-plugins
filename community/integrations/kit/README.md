@@ -1,6 +1,6 @@
 # BizPlug adapter kit
 
-Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is not about its booking system: BizPlug's request signature, connection tokens, signed offers, booking links, the routes, the error format and a server. The adapters in this folder ([Guesty](../guesty/), [Hospitable](../hospitable/), [Lodgify](../lodgify/)) are built on it, and yours can be too.
+Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is not about its booking system: BizPlug's request signature, connection tokens, signed offers, booking links, the routes, the error format and a server. The adapters in this folder ([Guesty](../vacation-rentals/guesty/), [Hospitable](../vacation-rentals/hospitable/), [Lodgify](../vacation-rentals/lodgify/)) are built on it, and yours can be too.
 
 - **No database.** A connection is not stored anywhere: it travels, sealed, inside its own connection token. So do a quote and a booking link. What little must be remembered fits a key-value store, and one store serves every adapter.
 - **No dependencies and nothing to build.** Node 22.18 or later runs the TypeScript as it is. Clone, then run: there is no `npm install` before the first try.
@@ -27,7 +27,7 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 
 **A system that is an MCP server.** Where the business's system is reached by the Model Context Protocol instead of a REST API (a support desk, a CRM, a parcel tracker), `McpClient` ([src/mcp.ts](src/mcp.ts)) lists and calls its tools over Streamable HTTP, with and without the handshake, and the adapter answers BizPlug by a contract as any other does. Those adapters have a folder of their own, [mcp-servers/](../mcp-servers/README.md), which is not an industry.
 
-**Building an adapter for another booking system?** `node bin/new.ts <id> --contract <contract>` makes one that already passes its tests (in the contract's industry folder; `--industry` picks another), `node bin/conform.ts <base_url> --contract <contract>` checks a running one as BizPlug would, and the [implementation guide](GUIDE.md#build-an-adapter-in-an-afternoon) walks through making it yours. Every contract, what it is for and its reference adapters: [contracts/README.md](contracts/README.md).
+**Building an adapter?** Start at the [list of guides](guides/README.md): one guide for each contract, and one line for each thing you do on the way (connecting, testing, deploying, listing). `node bin/new.ts <id> --contract <contract>` makes an adapter that already passes its tests (in the contract's industry folder; `--industry` picks another), `node bin/conform.ts <base_url> --contract <contract>` checks a running one as BizPlug would, and the contract's guide walks through making it yours: [`stay/1`](GUIDE.md), [`order/1`](guides/order-1.md), [`table/1`](guides/table-1.md), [`appt/1`](guides/appt-1.md), [`quote/1`](guides/quote-1.md), [`activity/1`](guides/activity-1.md), [`rental/1`](guides/rental-1.md), [`track/1`](guides/track-1.md), [`lead/1`](guides/lead-1.md), [`payment/1` and `identity/1`](HOWTO-payment-identity.md). Every contract, what it is for and its reference adapters: [contracts/README.md](contracts/README.md).
 
 ## Try it
 
@@ -71,7 +71,7 @@ npm run demo                               # the new adapter, with BizPlug's par
 npm test                                   # its 19 tests
 ```
 
-The command copies a [starter](starters/) under your booking system's name (`--contract` picks the contract, `stay/1` by default): a complete adapter with its tests, a demo, a draft listing and a README. It answers from a stand-in until you give it the real API, so you start from something that passes. It installs nothing and fetches nothing. The [implementation guide](GUIDE.md) takes it from there: the three files to make yours, what the contract asks of each call, BizPlug's conformance test, deploying and listing.
+The command copies a [starter](starters/) under your booking system's name (`--contract` picks the contract, `stay/1` by default): a complete adapter with its tests, a demo, a draft listing and a README. It answers from a stand-in until you give it the real API, so you start from something that passes. It installs nothing and fetches nothing. The contract's [guide](guides/README.md) takes it from there: the three files to make yours, what the contract asks of each call, the conformance check, deploying and listing.
 
 The shape of every adapter, in short. [`example/adapter.ts`](example/adapter.ts) is a whole one in a single file, for reading; this kit's own tests run against it.
 

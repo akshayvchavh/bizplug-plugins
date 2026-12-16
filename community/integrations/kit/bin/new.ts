@@ -1,6 +1,6 @@
 // A new adapter in one command: a copy of one of the kit's starters (starters/<contract>/), named for your booking
 // system. What you get is a complete adapter for that contract that already passes its tests and the demo against a
-// stand-in; you then replace the stand-in's API with your system's (GUIDE.md: Build an adapter in an afternoon).
+// stand-in; you then replace the stand-in's API with your system's (guides/README.md lists the guide of each contract).
 //
 //   node kit/bin/new.ts <id> [--contract <contract>] [--industry <industry>] [--name "<System>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]
 //
@@ -160,9 +160,9 @@ console.log(`Made ${shown}: ${manifest.what} for ${name}, ${made.length} files. 
   npm run demo     the whole adapter on your machine, BizPlug's part played against it: no account, no install
   npm test         what it promises BizPlug, checked against the stand-in
   npm run demo -- --keep    then, in another terminal, check it as BizPlug will:
-                   node ${address(dest, join(kitDir, "bin", "conform.ts"))} <its address> --contract ${contract} --dev --token <its token> --write
+                   node ${address(dest, join(kitDir, "bin", "conform.ts"))} <its address> --contract ${contract} --dev --insecure-local --field api_key=${id}-key-good --write
 
-Then make these files yours, in this order (${address(process.cwd(), join(kitDir, "GUIDE.md"))} walks through each):
+Then make these files yours, in this order (${address(process.cwd(), join(kitDir, contract === "stay/1" ? "GUIDE.md" : join("guides", `${contract.replace("/", "-")}.md`)))} walks through each):
 
 ${Object.entries(manifest.files).map(([f, what]) => `  ${f.padEnd(width)} ${what.replaceAll("{name}", name)}`).join("\n")}
 

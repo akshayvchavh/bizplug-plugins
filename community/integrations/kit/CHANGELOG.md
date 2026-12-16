@@ -40,6 +40,10 @@ The first version with a number of its own to follow.
 - DRAFT [`lead/1`](contracts/lead-1.md) (`createLeadApp`, `readLead`, `src/lead.ts`, `example/lead.ts`): a person
   who asked for something, handed to the business's own system once per lead id, nothing read back. BizPlug does
   not call it yet. A first adapter over Twenty's own MCP server: [`mcp-servers/twenty/`](../mcp-servers/twenty/README.md).
+- [guides/](guides/README.md): a guide for each contract beside `stay/1`'s (`order/1`, `table/1`, `appt/1`, `quote/1`,
+  `activity/1`, `rental/1`, `track/1`, `lead/1`), each from one command to a pull request, and a page that lists every
+  guide with what every adapter shares (connecting, the store, testing, deploying, listing). Each starter's README
+  names its own contract's guide.
 
 **Changed**
 
@@ -48,6 +52,11 @@ The first version with a number of its own to follow.
 
 - The pages of `order/1`, `appt/1`, `quote/1`, `activity/1`, `rental/1` and `track/1` said "not served"; each now names
   the plug-in version that calls it.
+
+- `bin/new.ts` ends by naming the contract's own guide, and the conformance command it prints connects with the
+  stand-in's key (`--insecure-local --field api_key=<id>-key-good`). It said `--token <its token>`, which the demos of
+  the starters after `stay/1` do not print, and left out `--insecure-local`, which an address on your own machine
+  needs. [GUIDE.md](GUIDE.md#build-an-adapter-in-an-afternoon) says the same now.
 
 **For your adapter:** nothing. No export was removed or changed.
 

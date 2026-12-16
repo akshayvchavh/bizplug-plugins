@@ -3,7 +3,7 @@
 > **Not connected to Starter Calendar yet.** This folder was made with the adapter kit's `new` command. It is a
 > complete `appt/1` adapter that passes its tests, but it still talks to the kit's imaginary scheduling system. It
 > serves Starter Calendar once `src/system.ts` calls Starter Calendar's real API. The steps are in the kit's
-> [implementation guide](../../GUIDE.md). Take this note out when that is done.
+> [`appt/1` guide](../../guides/appt-1.md). Take this note out when that is done.
 
 An open-source adapter that serves a business's Starter Calendar services, real open times and appointments to its
 BizPlug plug-in, by BizPlug's [`appt/1` contract](../../contracts/appt-1.md). That contract is a **DRAFT**: BizPlug
