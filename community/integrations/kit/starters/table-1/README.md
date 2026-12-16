@@ -3,7 +3,7 @@
 > **Not connected to Starter Tables yet.** This folder was made with the adapter kit's `new` command. It is a
 > complete `table/1` adapter that passes its tests, but it still talks to the kit's imaginary reservation system. It
 > serves Starter Tables once `src/system.ts` calls Starter Tables's real API. The steps are in the kit's
-> [implementation guide](../../GUIDE.md). Take this note out when that is done.
+> [`table/1` guide](../../guides/table-1.md). Take this note out when that is done.
 
 An open-source adapter that serves a restaurant's Starter Tables open times to its BizPlug plug-in and sends the
 reservation requests a customer makes in the chat to Starter Tables, by BizPlug's

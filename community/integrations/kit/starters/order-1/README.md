@@ -3,7 +3,7 @@
 > **Not connected to Starter Shop yet.** This folder was made with the adapter kit's `new` command. It is a complete
 > `order/1` adapter that passes its tests, but it still talks to the kit's imaginary shop system. It serves
 > Starter Shop once `src/system.ts` calls Starter Shop's real API. The steps are in the kit's
-> [implementation guide](../../GUIDE.md). Take this note out when that is done.
+> [`order/1` guide](../../guides/order-1.md). Take this note out when that is done.
 
 An open-source adapter that serves a business's Starter Shop catalog (products, sizes and colours, stock, prices) to
 its BizPlug plug-in, prices a customer's basket with a signed quote and places the order, by BizPlug's

@@ -3,7 +3,7 @@
 > **Not connected to Starter Tours yet.** This folder was made with the adapter kit's `new` command. It is a complete
 > `activity/1` adapter that passes its tests, but it still talks to the kit's imaginary booking system. It serves
 > Starter Tours once `src/system.ts` calls Starter Tours's real API. The steps are in the kit's
-> [implementation guide](../../GUIDE.md). Take this note out when that is done.
+> [`activity/1` guide](../../guides/activity-1.md). Take this note out when that is done.
 
 An open-source adapter that serves a tour operator's or attraction's Starter Tours tours, start times and places left
 to its BizPlug plug-in, with signed ticket prices and bookings made in Starter Tours, by BizPlug's

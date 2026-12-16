@@ -2,7 +2,7 @@
 
 This guide takes you from nothing to a [`stay/1`](../../../integrations/stay-1.md) adapter for a booking system (a PMS) that BizPlug does not reach yet. One command makes an adapter that already works. You then make three files yours, and run the checks that stand in for BizPlug.
 
-**Every contract, not only `stay/1`.** Seven more contracts are drafted beside `stay/1` and served by this kit: `order/1` (a menu or catalog and an order), `table/1` (a table), `appt/1` (an appointment), `quote/1` (a priced job), `activity/1` (tickets for a date), `rental/1` (something for a range of time) and `track/1` (records and requests). [contracts/README.md](contracts/README.md) says which fits which business, and each has a starter and a reference adapter. The short path for any of them is the next section; the steps after it walk through `stay/1` in detail, and everything in them about the connection, the signature, offers, the store, the stand-in and deploying is the same for every contract.
+**Every contract, not only `stay/1`.** Seven more contracts are drafted beside `stay/1` and served by this kit: `order/1` (a menu or catalog and an order), `table/1` (a table), `appt/1` (an appointment), `quote/1` (a priced job), `activity/1` (tickets for a date), `rental/1` (something for a range of time) and `track/1` (records and requests). [contracts/README.md](contracts/README.md) says which fits which business, and each has a starter, a reference adapter and a guide of its own: [`order/1`](guides/order-1.md), [`table/1`](guides/table-1.md), [`appt/1`](guides/appt-1.md), [`quote/1`](guides/quote-1.md), [`activity/1`](guides/activity-1.md), [`rental/1`](guides/rental-1.md), [`track/1`](guides/track-1.md) ([every guide](guides/README.md)). The short path for any of them is the next section; the steps after it walk through `stay/1` in detail, and everything in them about the connection, the signature, offers, the store, the stand-in and deploying is the same for every contract.
 
 You need no access to BizPlug to build and test it: no account, no key and no test plug-in. You need no database, and no host before you deploy in step 9. Everything BizPlug does to an adapter is played on your own machine, with real signatures.
 
@@ -61,11 +61,15 @@ development key, and checks every answer against the contract's OpenAPI file: st
 repeating it makes no second one, that a changed offer is refused, its state and its cancellation.
 
 ```bash
-npm run demo -- --keep                                     # serves on 127.0.0.1, prints its address and a token
-node ../../kit/bin/conform.ts http://127.0.0.1:<port> --contract appt/1 --dev --token <the token> --write
+npm run demo -- --keep                                     # serves on 127.0.0.1 and prints its address
+node ../../kit/bin/conform.ts http://127.0.0.1:<port> --contract appt/1 --dev --insecure-local --field api_key=acme-key-good --write
 ```
 
-Against the real system, `npm run dev` and `--field api_key=<a real key>` in place of `--token`: then `--write`
+`acme-key-good` is the key the stand-in knows (`KEY` in `test/helpers.ts`, made from your adapter's id): the runner
+connects with it as a business would. `--insecure-local` allows an address on your own machine, and `--token <token>`
+takes the place of `--field` when you have a connection token already (the `stay/1` demo prints one).
+
+Against the real system, `npm run dev` and `--field api_key=<a real key>`: then `--write`
 makes real bookings, so leave it out or use a test account. `--listing listing/acme.json` also checks the answers
 against your listing, and `--json` prints the checks for CI.
 
@@ -289,7 +293,7 @@ Sign the booking system's own total. `breakdown` and `adjustments` only say what
 
 `kit.offers.draft(conn, stay)` writes the part of an offer that the contract fixes: who signs it, for which listing, from when until when (ten minutes, unless you say otherwise), for which stay, and a new offer id. You add `property`, `availability`, `price`, `rules` and `booking`, and `kit.offers.sign` signs it.
 
-If the booking system gives a quote id of its own that a reservation must name, hand it over as `kit.offers.draft(conn, stay, { keep: quoteId })`. It travels sealed inside the offer id, and `kit.offers.read(conn, body.offer).kept` gives it back at `/v1/book`. No instance has to remember the quote. The [Guesty adapter](../guesty/src/app.ts) books this way.
+If the booking system gives a quote id of its own that a reservation must name, hand it over as `kit.offers.draft(conn, stay, { keep: quoteId })`. It travels sealed inside the offer id, and `kit.offers.read(conn, body.offer).kept` gives it back at `/v1/book`. No instance has to remember the quote. The [Guesty adapter](../vacation-rentals/guesty/src/app.ts) books this way.
 
 A booking link goes through the adapter: `kit.links.mint(conn, target, until)` makes `<base_url>/go/<sealed>`, which forwards a guest to `target` until `until`, and never after the business disconnected. Nobody else can make such a link, so it is not an open redirect. That is why the listing's `booking_hosts` names your adapter's host.
 
@@ -369,7 +373,7 @@ npm run demo -- --keep        # the demo, then it keeps serving and prints a con
 npx @bizplug/cli integration test http://127.0.0.1:<its port> --insecure-local --token <the token> --book
 ```
 
-It calls status, units, the calendar (and a 63-day range that must be refused), a quote, an unknown unit and a wrong token, and checks the signed offer the way BizPlug does: the signature against your key set, the lifetime, the stay, the price, the booking methods. With `--book` it also makes a hold or a request, and releases a hold again. Against the starter's demo, version 0.5.1 of the test answers `All 17 checks passed.` The kit's own runner does the same for every contract, signed with the development key instead of test signatures: `node ../../kit/bin/conform.ts http://127.0.0.1:<its port> --contract stay/1 --dev --token <the token> --write` ([Build an adapter in an afternoon](#build-an-adapter-in-an-afternoon)).
+It calls status, units, the calendar (and a 63-day range that must be refused), a quote, an unknown unit and a wrong token, and checks the signed offer the way BizPlug does: the signature against your key set, the lifetime, the stay, the price, the booking methods. With `--book` it also makes a hold or a request, and releases a hold again. Against the starter's demo, version 0.5.1 of the test answers `All 17 checks passed.` The kit's own runner does the same for every contract, signed with the development key instead of test signatures: `node ../../kit/bin/conform.ts http://127.0.0.1:<its port> --contract stay/1 --dev --insecure-local --token <the token> --write` ([Build an adapter in an afternoon](#build-an-adapter-in-an-afternoon)).
 
 Against the real booking system it is the same command with `npm run dev` and the token `play` printed. `--book` then makes a real hold or request.
 
