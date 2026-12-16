@@ -868,11 +868,11 @@ const TICKET_TAILOR: Addon = {
 export const GUIDED_ADDONS = { eventMeetings: EVENT_MEETINGS, passwordSignIn: PASSWORD_SIGN_IN, clerkSignIn: CLERK_SIGN_IN, stripeCheckout: STRIPE_CHECKOUT, checkoutCom: CHECKOUT_COM, skipcash: SKIPCASH, xendit: XENDIT, slack: SLACK, whatsapp: WHATSAPP, whatsappReady: WHATSAPP_READY, msg2aiAssistant: MSG2AI_ASSISTANT, googleCalendar: CALENDARS[0], teams: TEAMS, hubspot: HUBSPOT, twenty: TWENTY, notion: NOTION, trello: TRELLO, airtable: AIRTABLE, convex: CONVEX, supabase: SUPABASE, obsidian: OBSIDIAN, twilio: TWILIO, vonage: VONAGE, whatsappDirect: WHATSAPP_DIRECT, calendarLimit };
 
 // 0.122.0 (activities.ts): BizPlug's own activities in the card, from the open-source activities kit. The business
-// sets each one up itself on the Look tab (card-activities.ts), with no publish; a team push may still keep a
+// sets each one up itself in its tile on the Integrations tab (card-activities.ts, activity-panel.tsx), with no publish; a team push may still keep a
 // profile's `activities`. Build mine is left out: it builds previews of BizPlug plugins, so it belongs to BizPlug's own.
 const ACTIVITIES_KIT = { label: "How activities work (ACTIVITIES.md)", href: "https://github.com/msg2ai/bizplug-plugins/blob/main/ACTIVITIES.md" };
 const activitySteps = (content: string, extra: string) => [
-  `Open the Look tab of your plugin and, under 9. Activities, tick it, fill in ${content} and press Save.`,
+  `In its tile on the Integrations tab, tick it, fill in ${content} and press Save.`,
   "Within a minute it is an option in your card's menu in ChatGPT and Claude, on test and production, with no publish. Change or switch it off there at any time.",
   extra,
   "It shows from plugin version 0.122.0. If your plugin runs an older version, press Upgrade on its Overview tab.",
@@ -910,27 +910,27 @@ const ACTIVITY_ADDONS: Addon[] = [
     steps: activitySteps("your steps, their links and minutes", "What a customer ticks stays in their card; BizPlug keeps none of it."),
     link: ACTIVITIES_KIT,
   },
-  // 0.143.0 (market-provider.ts): the business picks the markets on the Look tab; a market/1 adapter reads them.
+  // 0.143.0 (market-provider.ts): the business picks the markets in this tile; a market/1 adapter reads them.
   {
     id: "activity-market-outlook", name: "Market outlook", group: "card", status: "included",
     what: "What prediction markets expect on up to four questions you choose, such as the next rate decision or inflation, read from the source when a customer opens it.",
-    needs: ["The markets you want to show, found by a search on the Look tab, and a line on why each matters to your customers."],
+    needs: ["The markets you want to show, found by a search in this tile, and a line on why each matters to your customers."],
     value: "Customers see what a market expects on the question behind their decision, with the source and the time, and can ask you about it.",
     steps: [
-      "Open the Look tab of your plugin and, under 9. Activities, tick Market outlook. Search for a market or paste its address, and add up to four.",
+      "In its tile on the Integrations tab, tick Market outlook. Search for a market or paste its address, and add up to four.",
       "Choose how each one is shown, add your line and a button if you want one, look at the preview and press Save. Within a minute it is an option in your card's menu in ChatGPT and Claude, on test and production, with no publish.",
       "Nothing can be traded from your card, and sports, election, politics and crypto markets are left out. The card says the figures are market prices, not your advice or forecast.",
       "It shows from plugin version 0.143.0. If your plugin runs an older version, press Upgrade on its Overview tab.",
     ],
     link: ACTIVITIES_KIT,
   },
-  // 0.127.0 (card-games.ts): switched on by the business itself on the Look tab; no content needed.
+  // 0.127.0 (card-games.ts): switched on by the business itself in this tile; no content needed.
   {
     id: "activity-games", name: "Games", group: "card", status: "included",
     what: "Short games in your card's menu: Firefly Maze (a maze chase), Cargo Drop (a falling-crates puzzle), Comet Watch (a space shooter), Property Ladder (a home-merging puzzle) and Canyon Glide (a 3D flight through a canyon).",
     value: "Customers have something to play while they wait or browse, without leaving the chat.",
     steps: [
-      "Open the Look tab of your plugin and, under Games, tick the games you want and press Save.",
+      "In the Games tile on the Integrations tab, tick the games you want and press Save.",
       "Within a minute each one is an option in your card's menu in ChatGPT and Claude, on test and production, from plugin version 0.127.0. Upgrade an older plugin first.",
       "A game starts only when a customer presses Play. Nothing is stored or sent: the score stays in the card.",
     ],
