@@ -1,6 +1,6 @@
 # Kalshi adapter (DRAFT reference for `market/1`)
 
-**Status: DRAFT reference; not deployed, not listed.** What [Kalshi](https://kalshi.com)'s prediction markets expect,
+**Status: running at `https://adapters.bizplug.ai/kalshi` since 16 December 2026, and listed; `market/1` is a DRAFT.** What [Kalshi](https://kalshi.com)'s prediction markets expect,
 read only, for the **Market outlook** activity of a BizPlug plug-in, by the
 [`market/1`](../../kit/contracts/market-1.md) DRAFT contract, built on the [adapter kit](../../kit/README.md). It was run
 against Kalshi's live public API on 16 December 2026 (searches, markets, a month of history); the tests run against a
@@ -9,7 +9,7 @@ stand-in with the shapes it answered.
 It reads Kalshi's public market data, which needs no account and no key. **It cannot trade**: there is no such call in
 it, no key to make one with, and no link to a page that has one in anything it answers.
 
-## Before it is listed
+## Still to settle
 
 **Permission to show the data.** Kalshi documents these calls as public, and no terms that allow or forbid showing the
 prices in another product were found (December 2026). Ask Kalshi in writing before a business's customers see them.

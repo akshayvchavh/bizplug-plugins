@@ -1,0 +1,19 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "kalshi",
+  "kind": "open",
+  "name": "Kalshi market outlook (open-source adapter)",
+  "summary": "What Kalshi's prediction markets expect, read only, for the Market outlook activity. No sports, elections, politics or crypto.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "market/1",
+  "systems": ["Kalshi"],
+  "capabilities": ["search", "market", "history"],
+  "base_url": "https://adapters.bizplug.ai/kalshi",
+  "jwks_url": "https://adapters.bizplug.ai/kalshi/.well-known/jwks.json",
+  "connect": { "kind": "none" },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/markets/kalshi",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/markets/kalshi/README.md",
+  "added": "2026-12-16"
+}
