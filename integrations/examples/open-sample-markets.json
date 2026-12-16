@@ -1,0 +1,33 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "sample-markets",
+  "kind": "open",
+  "name": "Sample markets (check)",
+  "summary": "A made-up source of prediction markets, for the checks.",
+  "partner": {
+    "name": "Acme Connect",
+    "url": "https://acme.example",
+    "support_email": "help@acme.example"
+  },
+  "contract": "market/1",
+  "systems": [
+    "Sample Exchange"
+  ],
+  "capabilities": [
+    "search",
+    "market",
+    "history"
+  ],
+  "base_url": "https://markets.acme.example",
+  "jwks_url": "https://markets.acme.example/.well-known/jwks.json",
+  "connect": {
+    "kind": "none"
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/acme/markets",
+  "license": "MIT",
+  "docs_url": "https://acme.example/docs",
+  "added": "2026-12-16"
+}

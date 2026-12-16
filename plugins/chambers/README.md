@@ -1,6 +1,6 @@
 # BizPlug Chambers of Commerce & Business Associations
 
-Version 0.142.0. Chamber information, membership enquiries and member businesses for chambers of commerce & business associations businesses.
+Version 0.143.0. Chamber information, membership enquiries and member businesses for chambers of commerce & business associations businesses.
 
 - Main function: Chamber information, membership enquiries and member businesses
 - MCP server URL: `https://mcp.bizplug.ai/plugin/chambers` (streamable HTTP, no sign-in)
@@ -38,6 +38,7 @@ Version 0.142.0. Chamber information, membership enquiries and member businesses
 
 ## Changes
 
+- **0.143.0** (16 December 2026): A Market outlook activity: your card can show what prediction markets expect on up to 4 questions you choose.
 - **0.142.0** (16 December 2026): The area guide's What's on dates start from today, and an end date before the start date is caught before the search.
 - **0.141.0** (16 December 2026): Check availability & book opens the booking screen on the home your guest chose, with its prices for their dates and the request button in view.
 - **0.140.0** (15 December 2026): Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plug-in again.

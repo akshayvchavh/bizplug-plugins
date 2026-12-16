@@ -910,6 +910,20 @@ const ACTIVITY_ADDONS: Addon[] = [
     steps: activitySteps("your steps, their links and minutes", "What a customer ticks stays in their card; BizPlug keeps none of it."),
     link: ACTIVITIES_KIT,
   },
+  // 0.143.0 (market-provider.ts): the business picks the markets on the Look tab; a market/1 adapter reads them.
+  {
+    id: "activity-market-outlook", name: "Market outlook", group: "card", status: "included",
+    what: "What prediction markets expect on up to four questions you choose, such as the next rate decision or inflation, read from the source when a customer opens it.",
+    needs: ["The markets you want to show, found by a search on the Look tab, and a line on why each matters to your customers."],
+    value: "Customers see what a market expects on the question behind their decision, with the source and the time, and can ask you about it.",
+    steps: [
+      "Open the Look tab of your plug-in and, under 9. Activities, tick Market outlook. Search for a market or paste its address, and add up to four.",
+      "Choose how each one is shown, add your line and a button if you want one, look at the preview and press Save. Within a minute it is an option in your card's menu in ChatGPT and Claude, on test and production, with no publish.",
+      "Nothing can be traded from your card, and sports, election, politics and crypto markets are left out. The card says the figures are market prices, not your advice or forecast.",
+      "It shows from plug-in version 0.143.0. If your plug-in runs an older version, press Upgrade on its Overview tab.",
+    ],
+    link: ACTIVITIES_KIT,
+  },
   // 0.127.0 (card-games.ts): switched on by the business itself on the Look tab; no content needed.
   {
     id: "activity-games", name: "Games", group: "card", status: "included",

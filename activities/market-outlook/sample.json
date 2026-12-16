@@ -1,0 +1,37 @@
+{
+  "business": { "name": "Harborline Mortgage", "subtitle": "A made-up mortgage broker" },
+  "data": {
+    "markets": [
+      { "source": "example", "market": "RATE-27MAR", "title": "Central bank decision in March 2027?", "display": "bars", "why": "Variable mortgage rates follow the central bank's within weeks.", "button": "Talk to a loan officer" },
+      { "source": "example", "market": "RECESSION-27", "title": "Recession in 2027?", "display": "trend" },
+      { "source": "example", "market": "PRICES-27JAN", "title": "Inflation in January 2027?", "display": "spread" },
+      { "source": "example", "market": "GONE-1", "title": "New homes started in January?" }
+    ]
+  },
+  "markets": {
+    "list": [
+      { "id": "RATE-27MAR", "title": "Central bank decision in March 2027?", "subtitle": "On March 17, 2027", "category": "economy", "shape": "one_of", "status": "open", "closes_at": "2027-03-17T17:59:00Z", "volume": 252880, "source": "Example Exchange", "read_at": "2026-12-16T14:05:00Z",
+        "outcomes": [
+          { "id": "CUT", "name": "Cut by 0.25%", "question": "Will the rate be cut by 0.25% in March 2027?", "chance": 0.045 },
+          { "id": "HOLD", "name": "No change", "question": "Will the rate stay the same in March 2027?", "chance": 0.375 },
+          { "id": "UP", "name": "Raise by 0.25%", "question": "Will the rate go up by 0.25% in March 2027?", "chance": 0.565 },
+          { "id": "UP2", "name": "Raise by more", "question": "Will the rate go up by more than 0.25% in March 2027?", "chance": 0.015 }
+        ] },
+      { "id": "RECESSION-27", "title": "Recession in 2027?", "category": "economy", "shape": "yes_no", "status": "open", "closes_at": "2028-01-31T13:25:00Z", "volume": 1337937, "source": "Example Exchange", "read_at": "2026-12-16T14:05:00Z", "outcomes": [{ "id": "RECESSION-27", "name": "Yes", "question": "Will there be a recession in 2027?", "chance": 0.275 }] },
+      { "id": "PRICES-27JAN", "title": "Inflation in January 2027?", "category": "economy", "shape": "range", "status": "open", "closes_at": "2027-02-11T13:29:00Z", "volume": 8098, "source": "Example Exchange", "read_at": "2026-12-16T14:05:00Z",
+        "outcomes": [
+          { "id": "A", "name": "2.8% or below", "question": "Will inflation be 2.8% or below?", "chance": 0.03 },
+          { "id": "B", "name": "2.9%", "question": "Will inflation be 2.9%?", "chance": 0.12 },
+          { "id": "C", "name": "3.0%", "question": "Will inflation be 3.0%?", "chance": 0.31 },
+          { "id": "D", "name": "3.1%", "question": "Will inflation be 3.1%?", "chance": 0.34 },
+          { "id": "E", "name": "3.2%", "question": "Will inflation be 3.2%?", "chance": 0.15 },
+          { "id": "F", "name": "3.3% or above", "question": "Will inflation be 3.3% or above?", "chance": 0.05 }
+        ] }
+    ],
+    "history": { "RECESSION-27": [0.21, 0.22, 0.22, 0.2, 0.19, 0.2, 0.22, 0.24, 0.25, 0.24, 0.26, 0.29, 0.31, 0.3, 0.3, 0.28, 0.27, 0.28, 0.275] }
+  },
+  "walk": [
+    ["get_markets", {}],
+    ["send_market_question", { "name": "Sam Rivera", "email": "sam@example.com", "about": "Central bank decision in March 2027?", "message": "Should I fix my rate now?", "confirmed": true }]
+  ]
+}

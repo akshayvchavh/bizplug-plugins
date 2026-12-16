@@ -16,7 +16,7 @@ export type IntegrationListingRules = {
    * contract defines (default: partner_link, bizplug_checkout, host_confirms). `places` is the capability that makes the
    * booking, order or reservation, which bizplug_checkout and host_confirms need.
    */
-  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[]; places: string; checkout?: string[]; /** A payment contract: no `checkout`; `payment_hosts` instead. */ payment?: boolean }>;
+  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[]; places: string; checkout?: string[]; /** A payment contract: no `checkout`; `payment_hosts` instead. */ payment?: boolean; /** Public data that is only read: no `spans`, no `checkout`, and `connect` is { "kind": "none" }. */ readOnly?: boolean }>;
   /** Ids already taken: listings in either repository, and BizPlug's own integration tiles (`ADDONS` ids in plugin-addons.ts). */
   takenIds: string[];
 };
@@ -35,6 +35,9 @@ export const INTEGRATION_CONTRACTS: IntegrationListingRules["contracts"] = {
   // DRAFT payment contract (kit/contracts/payment-1.md): a payment system behind an adapter. It books nothing, so it
   // has no `checkout`; `payment_hosts` are the hosts its payment pages may be on. Test mode only in BizPlug.
   "payment/1": { spans: ["payments"], capabilities: ["checkout", "refund"], required: ["checkout"], places: "checkout", payment: true },
+  // DRAFT read-only contract (kit/contracts/market-1.md): what prediction markets expect, for the Market outlook activity.
+  // Nothing is sold or booked and no business account is behind it.
+  "market/1": { spans: [], capabilities: ["search", "market", "history"], required: ["search", "market"], places: "", readOnly: true },
 };
 
 /** The checkout methods of a contract that names none (stay/1, order/1). `instant` is only for contracts that list it. */
@@ -126,7 +129,8 @@ export function integrationListingProblems(l: Record<string, unknown>, rules: In
   const systems = list("systems", l.systems, null, 1, 10);
   for (const s of systems) text("systems", s, 40);
   if (contract) {
-    list("spans", l.spans, contract.spans, 1, contract.spans.length);
+    if (!contract.readOnly) list("spans", l.spans, contract.spans, 1, contract.spans.length);
+    else if (l.spans !== undefined) bad("spans", "is not for a read-only contract");
     const caps = list("capabilities", l.capabilities, contract.capabilities, 1, contract.capabilities.length);
     for (const r of contract.required) if (!caps.includes(r)) bad("capabilities", `must include "${r}"`);
   }
@@ -152,7 +156,8 @@ export function integrationListingProblems(l: Record<string, unknown>, rules: In
 
   // Checkout.
   const methods = contract?.checkout ?? CHECKOUT;
-  const checkout = contract?.payment ? [] : list("checkout", l.checkout, methods, 1, methods.length);
+  if (contract?.readOnly && l.checkout !== undefined) bad("checkout", "is not for a read-only contract");
+  const checkout = contract?.payment || contract?.readOnly ? [] : list("checkout", l.checkout, methods, 1, methods.length);
   const places = contract?.places ?? "book";
   if ((checkout.includes("bizplug_checkout") || checkout.includes("host_confirms")) && !caps.includes(places)) bad("checkout", `bizplug_checkout and host_confirms need the "${places}" capability`);
   if (checkout.includes("instant") && !caps.includes(places)) bad("checkout", `instant needs the "${places}" capability`);
@@ -163,7 +168,9 @@ export function integrationListingProblems(l: Record<string, unknown>, rules: In
 
   // Connect.
   const connect = l.connect as Record<string, unknown> | undefined;
-  if (!connect || typeof connect !== "object" || Array.isArray(connect)) bad("connect", 'is required: { "kind": "redirect", "url" } or { "kind": "fields", "fields" }');
+  if (contract?.readOnly) {
+    if (!connect || typeof connect !== "object" || connect.kind !== "none" || Object.keys(connect).length !== 1) bad("connect", 'must be { "kind": "none" }: a read-only contract has no account to connect');
+  } else if (!connect || typeof connect !== "object" || Array.isArray(connect)) bad("connect", 'is required: { "kind": "redirect", "url" } or { "kind": "fields", "fields" }');
   else if (connect.kind === "redirect") {
     for (const k of Object.keys(connect)) if (!["kind", "url"].includes(k)) bad(`connect.${k}`, "is not a redirect field");
     if (!httpsUrl(connect.url)) bad("connect.url", "must be an https URL");

@@ -21,6 +21,7 @@
  * address does the work) or, here, a replay of sample.json's `job`.
  */
 import { randomBytes } from "node:crypto";
+import { marketsAnswer, shownMarket, trendOutcome, type SourceMarket } from "./market";
 import { readHomePage } from "./page-reader";
 
 export type Column = { key: string; label: string; type?: "text" | "longtext" | "number" | "date" | "url" | "choice"; required?: boolean; example?: string; options?: string[] };
@@ -34,7 +35,7 @@ export type Tool = {
   op: string;
   reads?: boolean;
   input?: Field[];
-  /** tally, score, media, data: the data file (without .csv) the tool works on. */
+  /** tally, score, media, market, data: the data file (without .csv) the tool works on. */
   dataset?: string;
   /** tally.read: "after" (totals only once voted, the default) or "always". */
   show?: "after" | "always";
@@ -102,6 +103,8 @@ export type Sample = {
   tallies?: Record<string, number[]>;
   /** What a job returns here, and how long it pretends to take. */
   job?: { ms?: number; result: unknown; fail?: string };
+  /** What the market capability's source answers here: the markets by their id, and one answer's chances, a day apart up to today. */
+  markets?: { list: SourceMarket[]; history?: Record<string, number[]> };
   /** The tool calls, in order, a customer would make: the checker runs them and the pictures are drawn from them. */
   walk: [tool: string, args: Record<string, unknown>][];
 };
@@ -117,6 +120,7 @@ export const CAPABILITIES: Record<string, { ops: Record<string, { reads: boolean
   share: { what: "A page for one result, to pass on: not indexed, gone after 7 days.", ops: { create: { reads: false, needs: ["of"] } } },
   handoff: { what: "Sends a result to the business, once the person has seen it and said yes.", ops: { send: { reads: false, needs: [] } } },
   mail: { what: "Emails the person their own result, from the platform, once they have seen what goes out and said yes.", restricted: true, ops: { send: { reads: false, needs: ["of", "mail"] } } },
+  market: { what: "What prediction markets expect on the questions the business chose, read only. The server reads the source.", restricted: true, ops: { read: { reads: true, needs: ["dataset"] } } },
   claim: { what: "Keeps a result for 7 days under a one-time code the person enters in the platform's portal, signed in, to start from it.", restricted: true, ops: { create: { reads: false, needs: ["of"] }, status: { reads: true, needs: [] } } },
 };
 /** Runners only BizPlug's own activities may name at first. */
@@ -264,6 +268,17 @@ export class Kit {
         const band = [...(tool.bands || [])].sort((a, b) => b.min - a.min).find((b) => score >= b.min);
         const weakest = each.filter((e) => e.value < top).sort((a, b) => a.value - b.value).slice(0, 3).map((e) => e.about);
         return { score, band: band?.label || "", text: band?.text || "", weakest, answered: each.length, of: this.rows(tool).length, summary: `${score} out of 100` + (band ? `: ${band.label}` : "") };
+      }
+
+      // The source's answers come from sample.json here; on BizPlug, from the adapter of the source a row names.
+      case "market.read": {
+        const shown = this.rows(tool).map((row) => {
+          const m = this.sample.markets?.list.find((x) => x.id === row.market) ?? null;
+          const of = m ? trendOutcome(row, m) : undefined;
+          const days = (of && this.sample.markets?.history?.[of]) || [];
+          return shownMarket(row, m, days.map((chance, i) => ({ at: new Date(Date.now() - (days.length - 1 - i) * 86_400_000).toISOString(), chance })));
+        });
+        return marketsAnswer(shown, this.sample.business.name);
       }
 
       case "media.list": {

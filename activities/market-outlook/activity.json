@@ -1,0 +1,66 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "market-outlook",
+  "name": "Market outlook",
+  "summary": "What prediction markets expect on up to 4 questions you choose, read live, with the source and the time. Nothing can be traded.",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "needs": "0.143.0",
+  "uses": ["market", "handoff"],
+  "menu": { "title": "Market outlook", "description": "What prediction markets expect right now.", "ask": "What do the markets expect?" },
+  "data": [
+    {
+      "file": "markets.csv",
+      "title": "Your markets",
+      "why": "The markets your customers see, in this order. No sports, elections or politics.",
+      "maxRows": 4,
+      "columns": [
+        { "key": "source", "label": "Source", "type": "text", "required": true, "example": "kalshi" },
+        { "key": "market", "label": "Market", "type": "text", "required": true, "example": "KXFEDDECISION-27MAR" },
+        { "key": "title", "label": "Question", "type": "text", "example": "Fed decision in Mar 2027?" },
+        { "key": "answer", "label": "One answer only", "type": "text", "example": "KXFEDDECISION-27MAR-H0" },
+        { "key": "display", "label": "How it is shown", "type": "choice", "options": ["number", "trend", "bars", "spread"] },
+        { "key": "why", "label": "Why it matters to your customers", "type": "longtext", "example": "Variable mortgage rates follow the Fed's." },
+        { "key": "button", "label": "Button under the market", "type": "text", "example": "Talk to a loan officer" },
+        { "key": "after", "label": "When the market settles", "type": "choice", "options": ["show 7 days", "remove"] },
+        { "key": "guess", "label": "Ask for a guess first", "type": "choice", "options": ["no", "yes"] }
+      ]
+    }
+  ],
+  "tools": [
+    { "name": "get_markets", "title": "Market outlook", "does": "Return what prediction markets expect right now on the questions this business chose, with the source and when it was read.", "capability": "market", "op": "read", "dataset": "markets", "reads": true },
+    {
+      "name": "send_market_question",
+      "title": "Question about a market",
+      "does": "Send this person's question and contact details to the business, after they have seen what goes out and said yes.",
+      "capability": "handoff",
+      "op": "send",
+      "input": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true },
+        { "key": "about", "label": "About", "type": "text" },
+        { "key": "message", "label": "Your question", "type": "longtext" }
+      ]
+    }
+  ],
+  "start": "markets",
+  "cover": "markets",
+  "screens": [
+    { "id": "markets", "kind": "custom", "load": "get_markets" },
+    {
+      "id": "talk",
+      "kind": "form",
+      "title": "Ask us about it",
+      "text": "We send your question with your details. Nothing is sent until you press Send.",
+      "fields": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true, "placeholder": "you@company.com" },
+        { "key": "about", "label": "About", "type": "text" },
+        { "key": "message", "label": "Your question", "type": "longtext" }
+      ],
+      "submit": "send_market_question",
+      "submitLabel": "Review and send",
+      "then": "sent"
+    },
+    { "id": "sent", "kind": "note", "title": "Sent", "text": "Your question is with {send_market_question.to}. Your reference is {send_market_question.reference}.", "buttons": [{ "label": "Back to the markets", "go": "markets" }] }
+  ]
+}

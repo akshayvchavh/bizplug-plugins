@@ -58,7 +58,7 @@
     "uses": {
       "type": "array",
       "items": {
-        "enum": ["tally", "score", "media", "job", "share", "handoff", "mail", "claim"]
+        "enum": ["tally", "score", "media", "job", "share", "handoff", "mail", "claim", "market"]
       },
       "uniqueItems": true,
       "description": "Every capability the tools name, except data."
@@ -179,7 +179,8 @@
               "share",
               "handoff",
               "mail",
-              "claim"
+              "claim",
+              "market"
             ]
           },
           "op": {
