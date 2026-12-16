@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-chambers",
   "version": "0.143.0",
-  "description": "The chambers of commerce & business associations plug-in from BizPlug. Main function: chamber information, membership enquiries and member businesses. It works from the business's own published profile, covering membership levels and benefits, events, programs, committees, advocacy and member businesses, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The chambers of commerce & business associations plugin from BizPlug. Main function: chamber information, membership enquiries and member businesses. It works from the business's own published profile, covering membership levels and benefits, events, programs, committees, advocacy and member businesses, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Chambers of Commerce & Business Associations",
         "shortDescription": "Chamber information, membership enquiries and member businesses for chambers of commerce & business associations businesses.",
-        "longDescription": "The chambers of commerce & business associations plug-in from BizPlug. Main function: chamber information, membership enquiries and member businesses. It works from the business's own published profile, covering membership levels and benefits, events, programs, committees, advocacy and member businesses, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The chambers of commerce & business associations plugin from BizPlug. Main function: chamber information, membership enquiries and member businesses. It works from the business's own published profile, covering membership levels and benefits, events, programs, committees, advocacy and member businesses, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Chamber information, membership enquiries and member businesses",
           "Who can join, what are the membership levels, and what events are coming up?",
@@ -37,7 +37,7 @@
         "commerce": false,
         "test_cases": [
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
             "shouldTrigger": true
           },
@@ -78,7 +78,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "readOnly": true,
           "inputs": [],
           "required": []

@@ -1,6 +1,6 @@
 # Card themes
 
-A card theme is five colours for a plug-in's card in ChatGPT. A business picks one in the BizPlug portal. [THEMES.md](../THEMES.md) shows every theme with its colours, explains each colour and lists the rules a theme must meet.
+A card theme is five colours for a plugin's card in ChatGPT. A business picks one in the BizPlug portal. [THEMES.md](../THEMES.md) shows every theme with its colours, explains each colour and lists the rules a theme must meet.
 
 ## What is in this folder
 

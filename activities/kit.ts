@@ -340,7 +340,7 @@ export class Kit {
         if (Array.isArray(of?.weakest) && of.weakest.length) fields["Points to work on"] = (of.weakest as string[]).join("; ");
         if (Array.isArray(of?.choices) && typeof of?.voted === "number") fields["Their answer"] = `${of.question} ${(of.choices as string[])[of.voted]}`;
         const summary = Object.entries(fields).map(([label, value]) => ({ label, value: String(value) }));
-        // The rule every BizPlug plug-in follows: nothing is sent until the person has seen it and said yes.
+        // The rule every BizPlug plugin follows: nothing is sent until the person has seen it and said yes.
         if (args.confirmed !== true) return { confirm: true, to: this.sample.business.name, summary };
         const reference = "REQ-" + code(5).toUpperCase();
         this.outbox.push({ at: new Date().toISOString(), reference, activity: this.activity.id, fields });

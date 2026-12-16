@@ -8,7 +8,7 @@
       "id": "business",
       "file": "business.csv",
       "title": "Business details",
-      "why": "What the plug-in says about the business and where customers can reach it.",
+      "why": "What the plugin says about the business and where customers can reach it.",
       "required": true,
       "single": true,
       "maxRows": 1,
@@ -59,7 +59,7 @@
           "required": false,
           "type": "text",
           "example": "Sports Teams & Venues in Charlotte",
-          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plug-in's industry is shown."
+          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."
         },
         {
           "key": "logo",
@@ -67,7 +67,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo.png",
-          "help": "Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT."
+          "help": "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."
         },
         {
           "key": "wordmark",
@@ -75,7 +75,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo-wide.png",
-          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
+          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
         },
         {
           "key": "address",
@@ -136,7 +136,7 @@
       "id": "inventory",
       "file": "inventory.csv",
       "title": "What can be booked (seat sections)",
-      "why": "One row per seat section customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plug-in checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.",
+      "why": "One row per seat section customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.",
       "required": true,
       "maxRows": 500,
       "columns": [
@@ -186,7 +186,7 @@
           "required": false,
           "type": "text",
           "example": "fri:85;sat:85",
-          "help": "Optional: a different rate on some weekdays, as day:rate separated by semicolons (sun, mon, tue, wed, thu, fri, sat). Shown on the booking calendar from plug-in version 0.29.0."
+          "help": "Optional: a different rate on some weekdays, as day:rate separated by semicolons (sun, mon, tue, wed, thu, fri, sat). Shown on the booking calendar from plugin version 0.29.0."
         },
         {
           "key": "per",
@@ -194,7 +194,7 @@
           "required": false,
           "type": "text",
           "example": "",
-          "help": "Optional, from plug-in version 0.41.0, and only where bookings are by the night: leave empty for a room priced per night. Write person or booking for something booked once for the stay, such as an activity or a transfer: the rate is then per person or per booking."
+          "help": "Optional, from plugin version 0.41.0, and only where bookings are by the night: leave empty for a room priced per night. Write person or booking for something booked once for the stay, such as an activity or a transfer: the rate is then per person or per booking."
         },
         {
           "key": "start",
@@ -202,7 +202,7 @@
           "required": false,
           "type": "date",
           "example": "",
-          "help": "Optional, from plug-in version 0.42.0, and only where bookings are for one date: the first day of an event with fixed dates, as YYYY-MM-DD. A list with events is shown as an events calendar, month by month."
+          "help": "Optional, from plugin version 0.42.0, and only where bookings are for one date: the first day of an event with fixed dates, as YYYY-MM-DD. A list with events is shown as an events calendar, month by month."
         },
         {
           "key": "end",
@@ -234,7 +234,7 @@
           "required": false,
           "type": "boolean",
           "example": "",
-          "help": "Optional, from plug-in version 0.44.0: true puts the event in the Featured row above your events calendar. Feature a few, not all."
+          "help": "Optional, from plugin version 0.44.0: true puts the event in the Featured row above your events calendar. Feature a few, not all."
         },
         {
           "key": "free",
@@ -250,7 +250,7 @@
           "required": false,
           "type": "url",
           "example": "",
-          "help": "Optional: the event's own page for tickets or details (https). With one, the plug-in sends people there and takes no request."
+          "help": "Optional: the event's own page for tickets or details (https). With one, the plugin sends people there and takes no request."
         },
         {
           "key": "url_label",
@@ -274,7 +274,7 @@
           "required": false,
           "type": "url",
           "example": "",
-          "help": "Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plug-in version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time."
+          "help": "Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plugin version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time."
         },
         {
           "key": "amenities",
@@ -282,7 +282,7 @@
           "required": false,
           "type": "text",
           "example": "",
-          "help": "Optional, from plug-in version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs."
+          "help": "Optional, from plugin version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs."
         }
       ],
       "collect": [
@@ -295,7 +295,7 @@
       "id": "blocked",
       "file": "blocked-dates.csv",
       "title": "Dates not available",
-      "why": "Dates the plug-in should not offer for an option.",
+      "why": "Dates the plugin should not offer for an option.",
       "required": false,
       "maxRows": 2000,
       "columns": [
@@ -333,7 +333,7 @@
       "id": "rates",
       "file": "rates.csv",
       "title": "Rates by date",
-      "why": "Seasons and holidays with their own rate (from plug-in version 0.29.0). A date range here wins over the weekday rates and the standard rate.",
+      "why": "Seasons and holidays with their own rate (from plugin version 0.29.0). A date range here wins over the weekday rates and the standard rate.",
       "required": false,
       "maxRows": 2000,
       "columns": [
@@ -400,7 +400,7 @@
       "id": "faqs",
       "file": "faqs.csv",
       "title": "Questions and answers",
-      "why": "The plug-in answers customer questions only from these, so it never guesses.",
+      "why": "The plugin answers customer questions only from these, so it never guesses.",
       "required": false,
       "maxRows": 100,
       "columns": [
@@ -430,7 +430,7 @@
       "id": "social",
       "file": "social.csv",
       "title": "Social media",
-      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.",
+      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
       "required": false,
       "maxRows": 60,
       "columns": [

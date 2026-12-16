@@ -1,7 +1,7 @@
-// What each industry plug-in needs from a business before BizPlug can deploy it, as CSV datasets, plus the
+// What each industry plugin needs from a business before BizPlug can deploy it, as CSV datasets, plus the
 // instructions an AI agent (or a person) follows to collect and submit them. Every column maps to a field of
 // BusinessProfile (profile-store.ts), so an accepted upload can become profiles/<industry>/<business>.json.
-// The client portal (/portal) and the plug-in packages (plugins/<slug>/data/, written by build-plugins.ts)
+// The client portal (/portal) and the plugin packages (plugins/<slug>/data/, written by build-plugins.ts)
 // both render from this file. Per-industry differences come from industry-functions.ts (engine, noun, note),
 // plugin-examples.ts (the example row in each template) and INDUSTRY_NOTES below.
 import { capOf, type MemberWords } from "@/lib/member-words";
@@ -31,7 +31,7 @@ export type Dataset = {
   required: boolean;
   /** A required file that is not needed when one of these is given instead (a show needs no venue inventory). */
   unless?: string[];
-  /** 0.71.0: one of the engine's own files, not needed by a plug-in that leaves out all of the industry's own tools (`without`). */
+  /** 0.71.0: one of the engine's own files, not needed by a plugin that leaves out all of the industry's own tools (`without`). */
   engine?: boolean;
   /** One row (business details) or many. */
   single?: boolean;
@@ -53,12 +53,12 @@ export type PluginDataSpec = {
 
 const col = (key: string, label: string, required: boolean, type: ColumnType, example: string, help: string): DataColumn => ({ key, label, required, type, example, help });
 
-// Shared by every plug-in. Examples come from plugin-examples.ts so each industry sees its own kind of business.
+// Shared by every plugin. Examples come from plugin-examples.ts so each industry sees its own kind of business.
 const businessDataset = (name: string, ex?: IndustryExample, software = false, orders = false, trips = false, concierge = false, show = false): Dataset => ({
   id: "business",
   file: "business.csv",
   title: "Business details",
-  why: "What the plug-in says about the business and where customers can reach it.",
+  why: "What the plugin says about the business and where customers can reach it.",
   required: true,
   single: true,
   maxRows: 1,
@@ -68,27 +68,27 @@ const businessDataset = (name: string, ex?: IndustryExample, software = false, o
     col("email", "Public email", true, "email", "hello@example.com", "The address customers may write to."),
     col("phone", "Public phone", false, "text", "+1 704 555 0100", "With country code."),
     col("website", "Website", false, "url", "https://example.com", "Full URL."),
-    col("tagline", "What you are", false, "text", `${name} in Charlotte`, "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plug-in's industry is shown."),
-    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT."),
-    col("wordmark", "Wide logo URL", false, "url", "https://example.com/logo-wide.png", "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."),
+    col("tagline", "What you are", false, "text", `${name} in Charlotte`, "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."),
+    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."),
+    col("wordmark", "Wide logo URL", false, "url", "https://example.com/logo-wide.png", "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."),
     col("address", "Address", false, "text", "123 Main St, Charlotte, NC 28202", "Street address, if customers visit."),
     col("city", "City", false, "text", "Charlotte", ""),
     col("region", "State or country", false, "text", "NC", ""),
     col("hours", "Opening hours", false, "text", "Mon-Fri 09:00-17:00; Sat 10:00-14:00", "As shown to customers."),
     col("currency", "Currency", false, "text", "USD", "ISO code for the prices in the other files."),
-    // Order plug-ins (0.37.0): the fee a delivery order carries.
+    // Order plugins (0.37.0): the fee a delivery order carries.
     // Tour operators and DMCs (0.50.0): how the card lays trips out.
     // Events (0.84.0): the time zone of the agenda's times, for Add to calendar.
-    ...(show ? [col("timezone", "Event time zone", false, "text", "Asia/Qatar", "For a show or conference with an agenda, from plug-in version 0.84.0: the time zone your session times are in, by its IANA name, such as Asia/Qatar, Europe/Lisbon or America/New_York. Add to calendar then puts each session at the right moment in every visitor's calendar. Left empty, or with a name that is not a time zone, the times are placed in the visitor's own calendar time zone.")] : []),
+    ...(show ? [col("timezone", "Event time zone", false, "text", "Asia/Qatar", "For a show or conference with an agenda, from plugin version 0.84.0: the time zone your session times are in, by its IANA name, such as Asia/Qatar, Europe/Lisbon or America/New_York. Add to calendar then puts each session at the right moment in every visitor's calendar. Left empty, or with a name that is not a time zone, the times are placed in the visitor's own calendar time zone.")] : []),
     ...(trips ? [col("trip_layout", "Trip layout", false, "text", "plan", "plan (the default: a photo and the days as a list that opens in place) or cards (the days as a grid of picture cards, each day on its own screen). Travellers can switch in the card.")] : []),
     // Vacation rentals (0.51.0): the host's own name for its local picks.
     ...(concierge ? [col("picks_title", "Name for your local picks", false, "text", "Harrison's Suggestions", "Optional, up to 40 characters. Replaces \"Explore the area\" on your card's menu and picks screen. Leave empty to keep Explore the area.")] : []),
     ...(orders ? [col("delivery_fee", "Delivery fee", false, "number", "5", "Number only, in your currency. Added to every delivery order and its checkout; pickup orders never carry it. Leave empty if delivery is free or you price it yourself.")] : []),
     col("notify_email", "Requests go to", false, "email", "orders@example.com", "The team inbox that should receive requests from ChatGPT (not shown to customers)."),
-    // Software products (plug-in 0.15.0): the product's own pages, for Pricing, Help & guides, Support and Contact.
+    // Software products (plugin 0.15.0): the product's own pages, for Pricing, Help & guides, Support and Contact.
     ...(software
       ? [
-          col("pricing_url", "Pricing page", false, "url", "https://example.com/pricing", "Where your plans and prices are. Pricing links here; a plug-in listed in ChatGPT's directory only links here."),
+          col("pricing_url", "Pricing page", false, "url", "https://example.com/pricing", "Where your plans and prices are. Pricing links here; a plugin listed in ChatGPT's directory only links here."),
           col("support_url", "Support page", false, "url", "https://example.com/support", "Your help centre or support contact page."),
           col("docs_url", "Documentation", false, "url", "https://docs.example.com", "Where your help articles and guides live."),
           col("status_url", "Status page", false, "url", "https://status.example.com", "Your service status page, if you have one."),
@@ -106,7 +106,7 @@ const faqDataset = (ex?: IndustryExample): Dataset => ({
   id: "faqs",
   file: "faqs.csv",
   title: "Questions and answers",
-  why: "The plug-in answers customer questions only from these, so it never guesses.",
+  why: "The plugin answers customer questions only from these, so it never guesses.",
   required: false,
   maxRows: 100,
   columns: [
@@ -130,7 +130,7 @@ const servicesDataset = (ex?: IndustryExample): Dataset => ({
   collect: ["List the services from the website's services or about page, one per row, short names only."],
 });
 
-// Software products (`software` in industry-functions.ts), from plug-in version 0.15.0: what the product does, its
+// Software products (`software` in industry-functions.ts), from plugin version 0.15.0: what the product does, its
 // plans and its help articles, for Features, Pricing and Help & guides (software.ts).
 const featuresDataset: Dataset = {
   id: "features",
@@ -154,7 +154,7 @@ const plansDataset: Dataset = {
   id: "plans",
   file: "plans.csv",
   title: "Plans and prices",
-  why: "What Pricing shows. A plug-in listed in ChatGPT's directory shows none of it and links to the pricing page instead.",
+  why: "What Pricing shows. A plugin listed in ChatGPT's directory shows none of it and links to the pricing page instead.",
   required: false,
   maxRows: 20,
   columns: [
@@ -181,8 +181,8 @@ const guidesDataset: Dataset = {
   collect: ["List the articles from the help centre or documentation: title, link and topic. Public articles only."],
 };
 
-// Events (`show` in industry-functions.ts), from plug-in version 0.18.0: a show or conference's own programme, for the
-// event guide (event-guide.ts). With any of these the plug-in is an event guide and needs no venue inventory.
+// Events (`show` in industry-functions.ts), from plugin version 0.18.0: a show or conference's own programme, for the
+// event guide (event-guide.ts). With any of these the plugin is an event guide and needs no venue inventory.
 const SHOW_FILES = ["sessions", "speakers", "exhibitors", "sponsors"];
 const sessionsDataset: Dataset = {
   id: "sessions",
@@ -235,7 +235,7 @@ const exhibitorsDataset: Dataset = {
     col("phone", "General phone", false, "text", "+974 4000 0000", "The company's switchboard, with country code."),
     col("city", "City", false, "text", "Doha", "Where the company is based."),
     col("stand", "Stand", false, "text", "B12", "Stand or booth number, if published."),
-    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "The company's logo as an https PNG, JPEG or WebP image (not SVG), shown from plug-in version 0.28.0."),
+    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "The company's logo as an https PNG, JPEG or WebP image (not SVG), shown from plugin version 0.28.0."),
     col("about", "About", false, "text", "Stage and stand builder working across the Gulf since 2012.", "Two to four sentences from the company's own website, shown under More about."),
     col("highlights", "Highlights", false, "text", "Custom stands; Modular systems; LED walls", "Main products or services, separated by semicolons."),
     col("linkedin", "LinkedIn", false, "url", "https://www.linkedin.com/company/example", "The company's page on LinkedIn."),
@@ -259,7 +259,7 @@ const sponsorsDataset: Dataset = {
     col("role", "Role", false, "text", "Official banking partner", "As published."),
     col("description", "About", false, "text", "", "One sentence."),
     col("website", "Website", false, "url", "https://example.com", "Full URL."),
-    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "The company's logo as an https PNG, JPEG or WebP image (not SVG), shown from plug-in version 0.28.0."),
+    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "The company's logo as an https PNG, JPEG or WebP image (not SVG), shown from plugin version 0.28.0."),
     col("about", "About", false, "text", "Regional bank serving businesses and households.", "Two to four sentences from the company's own website, shown under More about."),
     col("highlights", "Highlights", false, "text", "Business banking; Trade finance", "Main products or services, separated by semicolons."),
     col("linkedin", "LinkedIn", false, "url", "https://www.linkedin.com/company/example", "The company's page on LinkedIn."),
@@ -273,19 +273,19 @@ export function missingRequired(spec: PluginDataSpec, accepted: (id: string) => 
   const engineOut = leavesOutEngine(spec.industry, without);
   return spec.datasets.filter((d) => d.required && !accepted(d.id) && !(d.unless ?? []).some(accepted) && !(engineOut && d.engine));
 }
-/** Whether a plug-in leaves out every one of its industry's own tools (`without`), so their files are not needed. */
+/** Whether a plugin leaves out every one of its industry's own tools (`without`), so their files are not needed. */
 export function leavesOutEngine(industry: string, without?: readonly string[] | null): boolean {
   const tools = getFunction(industry)?.tools ?? [];
   return Boolean(without?.length) && tools.length > 0 && tools.every((t) => without!.includes(t));
 }
 
 // Coworking and chambers (`members` in industry-functions.ts): the member businesses find_members searches, from
-// plug-in version 0.12.0. Company-level details of members that agreed to be listed; never a named person's.
+// plugin version 0.12.0. Company-level details of members that agreed to be listed; never a named person's.
 const membersDataset: Dataset = {
   id: "members",
   file: "members.csv",
   title: "Member businesses",
-  why: "The member businesses people can find in the plug-in and contact directly. List only members that agreed to be listed.",
+  why: "The member businesses people can find in the plugin and contact directly. List only members that agreed to be listed.",
   required: false,
   maxRows: 500,
   columns: [
@@ -298,17 +298,17 @@ const membersDataset: Dataset = {
     col("phone", "General phone", false, "text", "+1 704 555 0142", "The company's switchboard, with country code. Never a personal mobile number."),
     col("looking_for", "Looking for", false, "text", "Developers to partner with on client websites", "What the member wants to collaborate on or is looking for."),
     col("offers", "Offers", false, "text", "A free 30-minute brand review for other members", "What the member can offer other members or visitors."),
-    col("level", "Membership level", false, "text", "Corporate", "The member's level or tier as you name it, shown as a badge from plug-in version 0.25.0."),
-    col("about", "About", false, "text", "Brand and web design studio working with small businesses since 2015.", "Two to four sentences from the member's own website, shown under More about from plug-in version 0.26.0."),
+    col("level", "Membership level", false, "text", "Corporate", "The member's level or tier as you name it, shown as a badge from plugin version 0.25.0."),
+    col("about", "About", false, "text", "Brand and web design studio working with small businesses since 2015.", "Two to four sentences from the member's own website, shown under More about from plugin version 0.26.0."),
     col("highlights", "Highlights", false, "text", "Brand identity; Websites; Packaging", "A few main services or programmes, separated by semicolons."),
     col("address", "Address", false, "text", "Tornado Tower, West Bay, Doha", "The member's office address, as it publishes it."),
     col("linkedin", "LinkedIn", false, "url", "https://www.linkedin.com/company/example", "The member's company page on LinkedIn."),
-    col("instagram", "Instagram", false, "text", "@example", "The member's Instagram handle or link (plug-in 0.71.0)."),
+    col("instagram", "Instagram", false, "text", "@example", "The member's Instagram handle or link (plugin 0.71.0)."),
     col("sources", "Sources", false, "text", "https://example.com/about", "The member's own pages these details come from, separated by semicolons."),
-    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "The member's own logo as an https PNG, JPEG or WebP image (not SVG). Shown next to its name in the card from plug-in version 0.25.0; without one the card shows its initials."),
+    col("logo", "Logo URL", false, "url", "https://example.com/logo.png", "The member's own logo as an https PNG, JPEG or WebP image (not SVG). Shown next to its name in the card from plugin version 0.25.0; without one the card shows its initials."),
   ],
   collect: [
-    "List only member businesses that agreed to be listed in the plug-in. Ask each one first, and leave out any that did not answer.",
+    "List only member businesses that agreed to be listed in the plugin. Ask each one first, and leave out any that did not answer.",
     "Take each member's details from the member itself or its own website: one sentence on what it does, what it is looking for and what it offers, in its own words.",
     "A logo is optional: the image address of the logo on the member's own website, a PNG, JPEG or WebP file.",
     "Company-level contact details only: a general mailbox and a switchboard number. Never a named person's private email, mobile number or home address; leave the cell empty instead.",
@@ -321,13 +321,13 @@ const membersDataset: Dataset = {
 const wordedMembersDataset = (w: MemberWords): Dataset => ({
   ...membersDataset,
   title: capOf(w.many),
-  why: `The ${w.many} people can find in the plug-in and contact directly. List only those that agreed to be listed.`,
+  why: `The ${w.many} people can find in the plugin and contact directly. List only those that agreed to be listed.`,
   columns: membersDataset.columns.map((c) =>
     c.key === "name" ? col("name", capOf(w.one), true, "text", c.example, `The ${w.one}'s name.`)
     : c.key === "industry" ? col("industry", capOf(w.category), false, "text", c.example, `A short label people can filter by. Use the same label for similar ${w.many}.`)
     : c.key === "location" ? col("location", capOf(w.place), false, "text", "South End, Charlotte", `The ${w.place}, so people can filter by it.`)
     : c),
-  collect: [`List only ${w.many} that agreed to be listed in the plug-in.`, "Shared contact details only, such as a group mailbox. Never a named person's own email, phone number or address; leave the cell empty instead."],
+  collect: [`List only ${w.many} that agreed to be listed in the plugin.`, "Shared contact details only, such as a group mailbox. Never a named person's own email, phone number or address; leave the cell empty instead."],
 });
 
 const chamberMembersDataset: Dataset = {
@@ -338,13 +338,13 @@ const chamberMembersDataset: Dataset = {
     : c),
 };
 
-// Chambers (`infoFirst` in industry-functions.ts), plug-in version 0.25.0 (`showcase`): committees, news and events,
+// Chambers (`infoFirst` in industry-functions.ts), plugin version 0.25.0 (`showcase`): committees, news and events,
 // and the newsletter, each on its own card screen. Only what the chamber publishes on its own site.
 const committeesDataset: Dataset = {
   id: "committees",
   file: "committees.csv",
   title: "Committees",
-  why: "The committees and working groups members can join, shown under Committees in the plug-in.",
+  why: "The committees and working groups members can join, shown under Committees in the plugin.",
   required: false,
   maxRows: 60,
   columns: [
@@ -362,7 +362,7 @@ const newsDataset: Dataset = {
   id: "news",
   file: "news.csv",
   title: "News and events",
-  why: "The latest news and the upcoming and recent events, shown under News & events in the plug-in.",
+  why: "The latest news and the upcoming and recent events, shown under News & events in the plugin.",
   required: false,
   maxRows: 60,
   columns: [
@@ -379,7 +379,7 @@ const newsletterDataset: Dataset = {
   id: "newsletter",
   file: "newsletter.csv",
   title: "Newsletter",
-  why: "The newsletter and where to subscribe, shown under News & events in the plug-in.",
+  why: "The newsletter and where to subscribe, shown under News & events in the plugin.",
   required: false,
   single: true,
   maxRows: 1,
@@ -393,13 +393,13 @@ const newsletterDataset: Dataset = {
   collect: ["Take the newsletter's name, sign-up page and archive from the chamber's own site."],
 };
 
-// Every industry, plug-in version 0.30.0 (`socialFeed`, social-feed.ts): Social media on the card. One file for the
+// Every industry, plugin version 0.30.0 (`socialFeed`, social-feed.ts): Social media on the card. One file for the
 // three kinds of row: where to follow the business, the public feeds read automatically, and posts it pins itself.
 const socialDataset = (ex?: IndustryExample): Dataset => ({
   id: "social",
   file: "social.csv",
   title: "Social media",
-  why: "Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.",
+  why: "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
   required: false,
   maxRows: 60,
   columns: [
@@ -418,20 +418,20 @@ const socialDataset = (ex?: IndustryExample): Dataset => ({
   ],
 });
 
-// Coworking (`visits` in industry-functions.ts): the locations Book a tour and Day pass work from, from plug-in
+// Coworking (`visits` in industry-functions.ts): the locations Book a tour and Day pass work from, from plugin
 // version 0.22.0 (visits.ts). Tours run at a location unless it says no; a day pass is sold only where it says yes.
 const locationsDataset: Dataset = {
   id: "locations",
   file: "locations.csv",
   title: "Locations, tours and day passes",
-  why: "Your locations, with whether you give tours there and when, and whether you sell a day pass there and at what rate. The plug-in offers Book a tour and Day pass only for the locations in this file.",
+  why: "Your locations, with whether you give tours there and when, and whether you sell a day pass there and at what rate. The plugin offers Book a tour and Day pass only for the locations in this file.",
   required: false,
   maxRows: 50,
   columns: [
     col("name", "Location", true, "text", "Uptown Tower", "The location's name, as customers know it. One row per location."),
     col("address", "Address", false, "text", "200 South Tryon Street, Charlotte, NC", "Street address of this location."),
     col("tours", "Tours", false, "boolean", "yes", "yes or no: whether people can ask for a tour of this location. Empty means yes."),
-    col("tour_hours", "Tour hours", false, "text", "Monday to Friday, 09:00 to 16:00", "When tours are given, in your own words. The plug-in shows it as written."),
+    col("tour_hours", "Tour hours", false, "text", "Monday to Friday, 09:00 to 16:00", "When tours are given, in your own words. The plugin shows it as written."),
     col("day_pass", "Day pass", false, "boolean", "yes", "yes or no: whether you sell a day pass at this location. Empty means no."),
     col("day_pass_rate", "Day pass rate", false, "number", "35", "Per person, per day, in the currency of business.csv. Leave empty if you confirm the price yourself."),
     col("day_pass_includes", "Day pass includes", false, "text", "A hot desk from 08:00 to 18:00, Wi-Fi and coffee", "What a day pass includes, in one sentence."),
@@ -439,12 +439,12 @@ const locationsDataset: Dataset = {
   collect: [
     "List each location once, with the name used on the business's own website and its street address.",
     "Ask the owner which locations give tours and when, and write the tour hours as the business states them. Do not guess hours from the opening hours.",
-    "Mark a day pass only where the business sells one, with the published rate per person per day and what it includes. Leave the rate empty when the business has not published one: the plug-in then says the business confirms the price.",
+    "Mark a day pass only where the business sells one, with the published rate per person per day and what it includes. Leave the rate empty when the business has not published one: the plugin then says the business confirms the price.",
     "A request for a tour or a day pass is confirmed by the business; nothing here is a time slot or a paid booking.",
   ],
 };
 
-// Vacation rentals (`concierge` in industry-functions.ts), from plug-in version 0.48.0 (concierge.ts): the host's own
+// Vacation rentals (`concierge` in industry-functions.ts), from plugin version 0.48.0 (concierge.ts): the host's own
 // local picks, area guide, events and house guide. All optional; each menu option shows only once its file is there.
 const placesDataset: Dataset = {
   id: "places",
@@ -466,7 +466,7 @@ const placesDataset: Dataset = {
     col("website", "Website", false, "url", "https://www.harristeeter.com", "Optional, https."),
     col("maps_url", "Directions", false, "url", "", "Optional: a Google Maps or Apple Maps link (https)."),
     col("book_url", "Book or reserve", false, "url", "", "Optional: the place's own booking page (https)."),
-    col("image", "Photo", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture. Shown from plug-in version 0.88.0; before it, only a picture on storage.googleapis.com."),
+    col("image", "Photo", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture. Shown from plugin version 0.88.0; before it, only a picture on storage.googleapis.com."),
     col("good_for", "Good for", false, "text", "kids;rainy", "Optional, separated by semicolons: kids, dogs, rainy, couples, groups, sunset, free."),
     col("offer", "Partner offer", false, "text", "", "Optional: an offer the place gives your guests, as agreed with it, such as 10% off a kayak tour."),
     col("offer_url", "Offer link", false, "url", "", "Optional: where the guest claims the offer (https)."),
@@ -490,7 +490,7 @@ const areaDataset: Dataset = {
     col("title", "Title", true, "text", "Getting here", ""),
     col("text", "Text", true, "text", "Charleston International Airport (CHS) is about 32 miles away; Island Transportation does transfers.", "A short paragraph in your own words."),
     col("map_url", "Map link", false, "url", "", "Optional: a map page (https), such as Google Maps or the area's own map."),
-    col("image", "Picture", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture. Shown from plug-in version 0.88.0; before it, only a picture on storage.googleapis.com."),
+    col("image", "Picture", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture. Shown from plugin version 0.88.0; before it, only a picture on storage.googleapis.com."),
     col("questions", "Questions to ask ChatGPT", false, "text", "", "Optional, separated by semicolons: questions the guest can send to the chat from this topic, where ChatGPT answers from what it knows and the web, not from you."),
   ],
   collect: ["Write what a guest needs before and during the stay, in the host's words. Rules (gate passes, beach rules) as the area publishes them."],
@@ -524,8 +524,8 @@ const houseDataset: Dataset = {
     col("title", "Title", true, "text", "Gas grill", "The appliance or thing."),
     col("text", "How it works", true, "text", "Open the propane valve, press and turn a burner knob to light it.", "Step by step, in your own words."),
     col("homes", "Which homes", false, "text", "", "Optional: home ids from your homes file, separated by semicolons. Empty means every home."),
-    col("image", "Photo", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture. From plug-in version 0.86.0 the entry is shown as a picture card."),
-    col("section_image", "Section photo", false, "url", "", "Optional, from plug-in version 0.86.0: a picture for the heading of this entry's section (https; PNG, JPEG or WebP). The first one given in a section is used."),
+    col("image", "Photo", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture. From plugin version 0.86.0 the entry is shown as a picture card."),
+    col("section_image", "Section photo", false, "url", "", "Optional, from plugin version 0.86.0: a picture for the heading of this entry's section (https; PNG, JPEG or WebP). The first one given in a section is used."),
   ],
   collect: ["Never put door codes, Wi-Fi passwords or alarm codes here: they are sent to the guest privately before arrival."],
 };
@@ -535,7 +535,7 @@ const guestCodesDataset: Dataset = {
   id: "guest_codes",
   file: "guest_codes.csv",
   title: "Booking codes",
-  why: "Your own code for each home or booking: your house guide opens only with it, on the home that guest booked. From plug-in version 0.121.0, publishing makes a code for any home you give none.",
+  why: "Your own code for each home or booking: your house guide opens only with it, on the home that guest booked. From plugin version 0.121.0, publishing makes a code for any home you give none.",
   required: false,
   maxRows: 500,
   columns: [
@@ -573,7 +573,7 @@ const menuCardDataset = (kind: "roomService" | "menu", industry: string): Datase
   collect: ["Take the dishes, their descriptions and their prices from the business's own menu, in its words. Never invent a dish or a price; leave the price empty when the business publishes none."],
 });
 
-// Tour operators and DMCs (`itinerary` in industry-functions.ts), from plug-in version 0.50.0 (itinerary.ts): trips
+// Tour operators and DMCs (`itinerary` in industry-functions.ts), from plugin version 0.50.0 (itinerary.ts): trips
 // day by day. All optional; Itineraries shows once a trip without a code is there, My trip once one with a code is.
 const tripsDataset = (dmc: boolean): Dataset => ({
   id: "trips",
@@ -703,7 +703,7 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
           id: "catalog",
           file: "catalog.csv",
           title: `Catalog (${noun}s)`,
-          why: `What customers can order, with prices. The plug-in only offers ${noun}s in this file.`,
+          why: `What customers can order, with prices. The plugin only offers ${noun}s in this file.`,
           required: true,
           maxRows: 2000,
           columns: [
@@ -716,7 +716,7 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
             col("image", "Photo URL", false, "url", `https://example.com/photos/${it.id}.jpg`, "The business's own photo (https). Leave empty rather than using someone else's image."),
           ],
           collect: [
-            "With a Shopify shop or a Square account, import the list on the plug-in's page in the portal (Or import it from your shop) instead of making the file.",
+            "With a Shopify shop or a Square account, import the list on the plugin's page in the portal (Or import it from your shop) instead of making the file.",
             "Export the product or menu list from the point-of-sale or online shop (Square, Shopify, Toast, Clover and similar all export CSV), or copy it from the website menu.",
             "Map the export's columns to the template: one row per item, price as a plain number.",
             "Only include photos the business owns.",
@@ -731,7 +731,7 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
           id: "inventory",
           file: "inventory.csv",
           title: `What can be booked (${noun}s)`,
-          why: `One row per ${noun} customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plug-in checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.`,
+          why: `One row per ${noun} customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.`,
           required: true,
           maxRows: 500,
           columns: [
@@ -740,19 +740,19 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
             col("rate", "Published rate", true, "number", it.rate, "Per night, day or booking, as the business publishes it."),
             col("capacity", "Capacity", false, "number", it.capacity, "Most guests or people."),
             col("description", "Description", false, "text", it.description, ""),
-            col("day_rates", "Weekday rates", false, "text", "fri:" + it.rate + ";sat:" + it.rate, "Optional: a different rate on some weekdays, as day:rate separated by semicolons (sun, mon, tue, wed, thu, fri, sat). Shown on the booking calendar from plug-in version 0.29.0."),
-            col("per", "Booked once", false, "text", "", "Optional, from plug-in version 0.41.0, and only where bookings are by the night: leave empty for a room priced per night. Write person or booking for something booked once for the stay, such as an activity or a transfer: the rate is then per person or per booking."),
-            col("start", "Event: first day", false, "date", "", "Optional, from plug-in version 0.42.0, and only where bookings are for one date: the first day of an event with fixed dates, as YYYY-MM-DD. A list with events is shown as an events calendar, month by month."),
+            col("day_rates", "Weekday rates", false, "text", "fri:" + it.rate + ";sat:" + it.rate, "Optional: a different rate on some weekdays, as day:rate separated by semicolons (sun, mon, tue, wed, thu, fri, sat). Shown on the booking calendar from plugin version 0.29.0."),
+            col("per", "Booked once", false, "text", "", "Optional, from plugin version 0.41.0, and only where bookings are by the night: leave empty for a room priced per night. Write person or booking for something booked once for the stay, such as an activity or a transfer: the rate is then per person or per booking."),
+            col("start", "Event: first day", false, "date", "", "Optional, from plugin version 0.42.0, and only where bookings are for one date: the first day of an event with fixed dates, as YYYY-MM-DD. A list with events is shown as an events calendar, month by month."),
             col("end", "Event: last day", false, "date", "", "Optional: the event's last day, as YYYY-MM-DD. Leave empty for a one-day event."),
             col("category", "Event: category", false, "text", "", "Optional: the tab the event is filed under, in your own words, such as Football or Workshops."),
             col("place", "Event: place", false, "text", "", "Optional: where the event is held."),
-            col("featured", "Event: featured", false, "boolean", "", "Optional, from plug-in version 0.44.0: true puts the event in the Featured row above your events calendar. Feature a few, not all."),
+            col("featured", "Event: featured", false, "boolean", "", "Optional, from plugin version 0.44.0: true puts the event in the Featured row above your events calendar. Feature a few, not all."),
             col("free", "Event: free entry", false, "boolean", "", "Optional: true when entry is free."),
-            col("url", "Event: its own page", false, "url", "", "Optional: the event's own page for tickets or details (https). With one, the plug-in sends people there and takes no request."),
+            col("url", "Event: its own page", false, "url", "", "Optional: the event's own page for tickets or details (https). With one, the plugin sends people there and takes no request."),
             col("url_label", "Event: what the page is", false, "text", "", "Optional: Tickets or Website."),
             col("maps_url", "Event: directions", false, "url", "", "Optional: a directions link (https)."),
-            col("image", "Picture", false, "url", "", "Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plug-in version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time."),
-            col("amenities", "Features", false, "text", "", "Optional, from plug-in version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs."),
+            col("image", "Picture", false, "url", "", "Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plugin version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time."),
+            col("amenities", "Features", false, "text", "", "Optional, from plugin version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs."),
           ],
           collect: [
             "Copy each bookable option and its standard published rate from the website or booking engine.",
@@ -763,7 +763,7 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
           id: "blocked",
           file: "blocked-dates.csv",
           title: "Dates not available",
-          why: "Dates the plug-in should not offer for an option.",
+          why: "Dates the plugin should not offer for an option.",
           required: false,
           maxRows: 2000,
           columns: [
@@ -777,7 +777,7 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
           id: "rates",
           file: "rates.csv",
           title: "Rates by date",
-          why: "Seasons and holidays with their own rate (from plug-in version 0.29.0). A date range here wins over the weekday rates and the standard rate.",
+          why: "Seasons and holidays with their own rate (from plugin version 0.29.0). A date range here wins over the weekday rates and the standard rate.",
           required: false,
           maxRows: 2000,
           columns: [
@@ -806,11 +806,11 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
             col("duration_min", "Duration (minutes)", false, "number", it.duration_min, ""),
             col("price", "Price", false, "number", it.price, "Leave empty if not published."),
             col("description", "Description", false, "text", it.description, ""),
-            col("image", "Photo", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture of it. From plug-in version 0.89.0 your card shows what can be booked as a list with these photos."),
-            col("facts", "Facts", false, "text", "", "Optional, from plug-in version 0.130.0: short facts shown as a table on its own page, as Label: value with | between them, e.g. Price: $450,000 | Bedrooms: 3 | Bathrooms: 2. The first three also show on its card in the list."),
-            col("photos", "More photos", false, "text", "", "Optional, from plug-in version 0.130.0: the https addresses of more photos of it, with a space between them (up to 24). They show as a gallery on its own page."),
-            col("tour", "Video or virtual tour", false, "url", "", "Optional, from plug-in version 0.130.0: the https address of a video or virtual tour of it. From 0.134.0 it opens in a popup inside the card, where the tour\u2019s site allows that."),
-            col("link", "Its own page", false, "url", "", "Optional, from plug-in version 0.130.0: the https address of its page on your website."),
+            col("image", "Photo", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture of it. From plugin version 0.89.0 your card shows what can be booked as a list with these photos."),
+            col("facts", "Facts", false, "text", "", "Optional, from plugin version 0.130.0: short facts shown as a table on its own page, as Label: value with | between them, e.g. Price: $450,000 | Bedrooms: 3 | Bathrooms: 2. The first three also show on its card in the list."),
+            col("photos", "More photos", false, "text", "", "Optional, from plugin version 0.130.0: the https addresses of more photos of it, with a space between them (up to 24). They show as a gallery on its own page."),
+            col("tour", "Video or virtual tour", false, "url", "", "Optional, from plugin version 0.130.0: the https address of a video or virtual tour of it. From 0.134.0 it opens in a popup inside the card, where the tour\u2019s site allows that."),
+            col("link", "Its own page", false, "url", "", "Optional, from plugin version 0.130.0: the https address of its page on your website."),
           ],
           collect: ["List each appointment, class, tour or call type from the booking page or price list, with its length and published price."],
         },
@@ -837,7 +837,7 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
           id: "prices",
           file: "price-rules.csv",
           title: `Price list (${noun}s)`,
-          why: "The published prices the plug-in builds estimates from. Estimates are never final prices.",
+          why: "The published prices the plugin builds estimates from. Estimates are never final prices.",
           required: true,
           maxRows: 500,
           columns: [
@@ -860,7 +860,7 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
           id: "records",
           file: "records.csv",
           title: "Reference look-ups",
-          why: "Statuses customers can look up by reference number. Keep it current; the plug-in shows what is here.",
+          why: "Statuses customers can look up by reference number. Keep it current; the plugin shows what is here.",
           required: false,
           maxRows: 5000,
           columns: [
@@ -902,7 +902,7 @@ export function collectionDataset(c: CollectionDef): Dataset {
     id: c.key,
     file: `${c.key}.csv`,
     title: c.title,
-    why: `${c.description} One row per ${c.noun}; people search them in the plug-in.`,
+    why: `${c.description} One row per ${c.noun}; people search them in the plugin.`,
     required: false,
     maxRows: 500,
     columns: c.columns.map((x) => col(x.key, x.label, x.key === "name", type(x.type), x.example, help(x))),
@@ -913,7 +913,7 @@ export function collectionDataset(c: CollectionDef): Dataset {
 /**
  * The engine's files of a member list on a calendar industry (a school's clubs). Its inventory (id `inventory`, as
  * stored and published) is the optional calendar of dated events, named calendar.csv, so no one reads it as a shop's
- * stock. Without it the plug-in shows no calendar (plugin-mcp.ts leaves it out of the menu) until the members'
+ * stock. Without it the plugin shows no calendar (plugin-mcp.ts leaves it out of the menu) until the members'
  * editors add events (member-edits.ts). The other engine files say calendar.csv where they point to it.
  */
 function asMemberCalendar(d: Dataset, noun: string, many: string): Dataset {
@@ -923,7 +923,7 @@ function asMemberCalendar(d: Dataset, noun: string, many: string): Dataset {
     ...d,
     file: "calendar.csv",
     title: `Calendar of ${noun}s (optional)`,
-    why: `Only if there is a calendar of ${noun}s: one row per dated ${noun}, with its first day (start), its name and its price (rate; 0 when it is free). It is the calendar customers look up, not a shop or a product list: nothing is sold from it. Leave it out when there is no calendar: the plug-in then shows none, and once named editors of the ${many} add ${noun}s the calendar shows them.`,
+    why: `Only if there is a calendar of ${noun}s: one row per dated ${noun}, with its first day (start), its name and its price (rate; 0 when it is free). It is the calendar customers look up, not a shop or a product list: nothing is sold from it. Leave it out when there is no calendar: the plugin then shows none, and once named editors of the ${many} add ${noun}s the calendar shows them.`,
     required: false,
     collect: [
       `Only if there is a calendar of ${noun}s: copy each dated ${noun} from where it is published (the school's website, a newsletter, a shared calendar).`,
@@ -965,7 +965,7 @@ export function dataSpec(industry: string): PluginDataSpec | null {
       ...(fn.collections ?? []).map(collectionDataset),
       socialDataset(ex),
     ],
-    never: [...BASE_NEVER, ...(INDUSTRY_NOTES[industry] ?? []), ...(fn.note ? [`The plug-in's own rule: ${fn.note}`] : [])],
+    never: [...BASE_NEVER, ...(INDUSTRY_NOTES[industry] ?? []), ...(fn.note ? [`The plugin's own rule: ${fn.note}`] : [])],
   };
 }
 
@@ -980,9 +980,9 @@ export const templateCsv = (d: Dataset) => `${d.columns.map((c) => c.key).join("
 export function agentInstructions(spec: PluginDataSpec): string {
   const portal = `${siteConfig.url}/portal`;
   const out = [
-    `# Collect the data for the ${spec.name} plug-in`,
+    `# Collect the data for the ${spec.name} plugin`,
     "",
-    `You are helping a business prepare the data BizPlug needs to deploy its ${spec.name} ChatGPT plug-in ("${spec.functionTitle}"). Work only from the business's own sources (its website, its systems' exports, and what the owner tells you). Never invent prices, hours, services or answers; leave a cell empty when you cannot confirm it and list it for the owner.`,
+    `You are helping a business prepare the data BizPlug needs to deploy its ${spec.name} ChatGPT plugin ("${spec.functionTitle}"). Work only from the business's own sources (its website, its systems' exports, and what the owner tells you). Never invent prices, hours, services or answers; leave a cell empty when you cannot confirm it and list it for the owner.`,
     "",
     "## Never include",
     ...spec.never.map((n) => `- ${n}`),
@@ -1005,13 +1005,13 @@ export function agentInstructions(spec: PluginDataSpec): string {
   out.push(
     "",
     "## Where the data comes from",
-    "- These files are how a plug-in gets its data. Information kept in another system (a booking tool, a shop, a database) is exported from it into these files; BizPlug keeps a copy and serves that copy.",
-    "- Never ask for, enter or store a password, an API key or a database key for any of the business's systems. If the owner wants its plug-in to read a system directly, tell them to ask the BizPlug team from the Data tab of their plug-in.",
-    ...(spec.datasets.some((d) => d.id === "members") ? ["- On a plug-in with a member list, the business can name people on the Data tab who keep one entry up to date themselves (picture, contact details and, with a calendar, events). That is the business's choice to make in the portal: do not collect those people's email addresses into a file."] : []),
+    "- These files are how a plugin gets its data. Information kept in another system (a booking tool, a shop, a database) is exported from it into these files; BizPlug keeps a copy and serves that copy.",
+    "- Never ask for, enter or store a password, an API key or a database key for any of the business's systems. If the owner wants its plugin to read a system directly, tell them to ask the BizPlug team from the Data tab of their plugin.",
+    ...(spec.datasets.some((d) => d.id === "members") ? ["- On a plugin with a member list, the business can name people on the Data tab who keep one entry up to date themselves (picture, contact details and, with a calendar, events). That is the business's choice to make in the portal: do not collect those people's email addresses into a file."] : []),
     "",
     "## Pictures",
     "- A column that takes a picture (a logo, a photo) takes its https address, never a file.",
-    `- When the business has a picture only as a file, BizPlug stores it and gives its address. In the portal: the plug-in's Look tab, under "7. Your photos". With the BizPlug CLI: \`bizplug photos <plugin> --upload <file>\` (\`npm i -g @bizplug/cli@latest\` first: older versions do not have it). With an API key: \`POST ${siteConfig.url}/api/portal/v1/plugins/<plugin-id>/photos\` with the picture's bytes as the body. PNG, JPEG or WebP, up to 4 MB each. An uploaded picture is public by its address.`,
+    `- When the business has a picture only as a file, BizPlug stores it and gives its address. In the portal: the plugin's Look tab, under "7. Your photos". With the BizPlug CLI: \`bizplug photos <plugin> --upload <file>\` (\`npm i -g @bizplug/cli@latest\` first: older versions do not have it). With an API key: \`POST ${siteConfig.url}/api/portal/v1/plugins/<plugin-id>/photos\` with the picture's bytes as the body. PNG, JPEG or WebP, up to 4 MB each. An uploaded picture is public by its address.`,
     "- Never copy a picture's address from a social network: those addresses stop working after a while. Never put the business's pictures in a GitHub repository or on a free image host to get an address.",
     "- Only pictures the business owns.",
     "",
@@ -1022,14 +1022,14 @@ export function agentInstructions(spec: PluginDataSpec): string {
     "",
     "## Submit",
     `1. The business owner signs in to the BizPlug client portal: ${portal}. Do not sign in on their behalf.`,
-    `2. Open the ${spec.name} plug-in under My plug-ins (add it from the marketplace first).`,
+    `2. Open the ${spec.name} plugin under My plugins (add it from the marketplace first).`,
     "3. Upload each file under its matching dataset. Fix every error the portal lists and upload again.",
     "4. When the required files show as accepted, press Request test deploy. BizPlug deploys to the test server and confirms by email.",
-    "5. After checking the test plug-in in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.",
+    "5. After checking the test plugin in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.",
     "",
     "## Or submit by API",
     `If the owner gives you a BizPlug API key (they create it at ${portal}/api; never ask for their password), submit each file directly instead of uploading it. Keep the key out of chats, logs and URLs.`,
-    `1. List the plug-ins and their ids: \`GET ${siteConfig.url}/api/portal/v1/plugins\` with the header \`Authorization: Bearer <key>\`.`,
+    `1. List the plugins and their ids: \`GET ${siteConfig.url}/api/portal/v1/plugins\` with the header \`Authorization: Bearer <key>\`.`,
     `2. Submit each file: \`PUT ${siteConfig.url}/api/portal/v1/plugins/<plugin-id>/datasets/<file name>\` with \`Content-Type: text/csv\` and the file as the body, or \`Content-Type: application/json\` and \`{"rows": [{...}]}\` keyed by the column names above.`,
     "3. The response says whether the file was accepted and lists every error. Fix them and submit again.",
     "4. Tell the owner when the required files are accepted: they press Request test deploy in the portal themselves.",

@@ -1,6 +1,6 @@
 # Stay contract `stay/1`
 
-**Status: published.** Plug-ins call adapters from version 0.77.0 (flag `stayProvider`), once a business connects one.
+**Status: published.** Plugins call adapters from version 0.77.0 (flag `stayProvider`), once a business connects one.
 
 A partner's **adapter** is a small HTTPS service that answers the calls below for the businesses that connected it.
 It reads the business's own system (a PMS such as Guesty, Hostaway, Opera, Mews) with credentials the business gave
@@ -15,7 +15,7 @@ wins and the file is a bug.
 | Call | Required | Used for |
 | --- | --- | --- |
 | `GET /v1/status` | yes | The **Test** button and the billing state |
-| `GET /v1/units` | yes | The rooms or homes the plug-in offers |
+| `GET /v1/units` | yes | The rooms or homes the plugin offers |
 | `GET /v1/calendar` | yes | The booking calendar: open days, price per day, minimum stay |
 | `POST /v1/quote` | yes | The binding price for one stay, signed |
 | `POST /v1/book`, `POST /v1/book/{id}/confirm`, `DELETE /v1/book/{id}`, `GET /v1/book/{id}` | when the listing has `book` | A hold and its outcome |
@@ -92,7 +92,7 @@ Success is `200` with the body described per call. An error is a non-2xx status 
 | Status | `code` | BizPlug does |
 | --- | --- | --- |
 | 400 | `invalid_request` | Treats the answer as unknown; logs it for the partner |
-| 401 | `unauthorized` | Shows the error on the business's Integrations tile and tells the team; the plug-in falls back (§3.1) |
+| 401 | `unauthorized` | Shows the error on the business's Integrations tile and tells the team; the plugin falls back (§3.1) |
 | 402 | `payment_required` | Shows the business `message` on its Integrations tile and tells the team; the Test button shows `url` from `GET /v1/status`; falls back |
 | 404 | `not_found` | Unit or hold unknown |
 | 409 | `unavailable` | Only on `/v1/book`: the stay was taken since the quote |
@@ -107,7 +107,7 @@ only, public addresses only, **no redirect followed** (the requests carry a toke
 ### 3.1 Failing closed
 
 Anything BizPlug cannot use (timeout, error, bad signature, a quote for other dates) means **no price, no
-availability and no link is quoted from the adapter**. The plug-in falls back to the business's own published
+availability and no link is quoted from the adapter**. The plugin falls back to the business's own published
 inventory if it has one, else offers to ask the host. It never guesses.
 
 ## 4. Units: `GET /v1/units`
@@ -136,7 +136,7 @@ rooms of one type.
 
 One entry per day in the range, in order. `price` is the nightly price for a stay that includes that night, in minor
 units when `minor_unit` is true. Optional per day: `min_nights`, `closed_to_arrival`, `closed_to_departure`.
-Calendar prices are **indicative**: only a quote is binding, and the plug-in says so. BizPlug does not show or
+Calendar prices are **indicative**: only a quote is binding, and the plugin says so. BizPlug does not show or
 enforce `min_nights`, `closed_to_arrival` and `closed_to_departure` yet, so the adapter's quote must: `unavailable`
 for a stay they forbid, and `unknown` when the adapter cannot tell whether they do. BizPlug may cache this answer for
 2 minutes.

@@ -1,5 +1,5 @@
 name: Propose a new industry
-description: A new industry plug-in for BizPlug, generated for every business in that industry
+description: A new industry plugin for BizPlug, generated for every business in that industry
 title: "New industry: "
 labels: ["new industry"]
 body:
@@ -73,7 +73,7 @@ body:
     id: covers
     attributes:
       label: What customers ask about
-      description: The topics the plug-in should answer from the business's own profile.
+      description: The topics the plugin should answer from the business's own profile.
       placeholder: services and prices, opening hours, rentals, repairs
     validations:
       required: true
@@ -92,7 +92,7 @@ body:
     id: rules
     attributes:
       label: Rules
-      description: Anything the plug-in must never do or say in this industry (optional).
+      description: Anything the plugin must never do or say in this industry (optional).
   - type: textarea
     id: who
     attributes:
@@ -110,5 +110,5 @@ body:
       options:
         - label: I checked that this industry is not already in INDUSTRIES.md or the README.
           required: true
-        - label: BizPlug may use this proposal to build and publish an industry plug-in here.
+        - label: BizPlug may use this proposal to build and publish an industry plugin here.
           required: true

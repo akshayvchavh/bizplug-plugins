@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check every contributed plug-in, layout and industry file the pull request adds or changes
+      - name: Check every contributed plugin, layout and industry file the pull request adds or changes
         run: |
           base="origin/${{ github.base_ref }}"
           other=$(git diff --name-only "$base...HEAD" | grep -v '^community/' || true)
@@ -33,7 +33,7 @@ jobs:
           done
           for d in $(git diff --name-only --diff-filter=AM "$base...HEAD" -- 'community/plugins/*' | cut -d/ -f1-3 | sort -u); do
             [ -d "$d" ] || continue
-            echo "Plug-in $d"
+            echo "Plugin $d"
             for f in plugin.json mcp.json README.md; do [ -f "$d/$f" ] || { echo "  missing $f"; fail=1; }; done
             for f in plugin.json mcp.json; do [ -f "$d/$f" ] && { node -e "JSON.parse(require('fs').readFileSync('$d/$f','utf8'))" || { echo "  $f is not valid JSON"; fail=1; }; }; done
             if find "$d" -name '.env*' -o -name '*.pem' -o -name '*.key' | grep -q .; then echo "  remove secret files (.env, .pem, .key)"; fail=1; fi

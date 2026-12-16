@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-events",
   "version": "0.143.0",
-  "description": "The events & conferences plug-in from BizPlug. Main function: venue availability, pricing and date holds. It works from the business's own published profile, covering schedule, venue, ticket and parking questions, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The events & conferences plugin from BizPlug. Main function: venue availability, pricing and date holds. It works from the business's own published profile, covering schedule, venue, ticket and parking questions, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Events & Conferences",
         "shortDescription": "Venue availability, pricing and date holds for events & conferences businesses.",
-        "longDescription": "The events & conferences plug-in from BizPlug. Main function: venue availability, pricing and date holds. It works from the business's own published profile, covering schedule, venue, ticket and parking questions, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The events & conferences plugin from BizPlug. Main function: venue availability, pricing and date holds. It works from the business's own published profile, covering schedule, venue, ticket and parking questions, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Venue availability, pricing and date holds",
           "What time does registration open, and where do I park?",
@@ -37,7 +37,7 @@
         "commerce": false,
         "test_cases": [
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
             "shouldTrigger": true
           },
@@ -73,7 +73,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "readOnly": true,
           "inputs": [],
           "required": []
@@ -383,7 +383,7 @@
           "title": "Tickets",
           "description": "List this business's upcoming events from its own ticketing account (Ticket Tailor or Humanitix), each with its dates, place, ticket types, prices, whether tickets are on sale and, where the business shows it, how many are left, with the event's own ticketing page to buy them; optionally only events matching words. Read-only: it reads nothing about buyers, and tickets are bought and paid for on that page, not here.",
           "readOnly": true,
-          "when": "Only on events plug-ins whose business connected its Ticket Tailor box office, from version 0.54.0.",
+          "when": "Only on events plugins whose business connected its Ticket Tailor box office, from version 0.54.0.",
           "inputs": [
             "business",
             "query"

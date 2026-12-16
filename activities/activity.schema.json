@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/msg2ai/bizplug-plugins/blob/main/activities/activity.schema.json",
   "title": "BizPlug activity",
-  "description": "One activity for a BizPlug plug-in's card: its data files, its tools (each one names a capability BizPlug runs) and its screens. See ACTIVITIES.md. check-activity.ts is the full set of rules; this file is for editor hints.",
+  "description": "One activity for a BizPlug plugin's card: its data files, its tools (each one names a capability BizPlug runs) and its screens. See ACTIVITIES.md. check-activity.ts is the full set of rules; this file is for editor hints.",
   "type": "object",
   "required": [
     "id",
@@ -53,7 +53,7 @@
     "needs": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "The plug-in version the activity needs."
+      "description": "The plugin version the activity needs."
     },
     "uses": {
       "type": "array",
@@ -359,7 +359,7 @@
               "custom",
               "game"
             ],
-            "description": "game (plug-in 0.127.0): the activity's game.js, played in the card. A game needs no tools."
+            "description": "game (plugin 0.127.0): the activity's game.js, played in the card. A game needs no tools."
           },
           "title": {
             "type": "string"

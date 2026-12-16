@@ -68,7 +68,7 @@ jobs:
                 echo "**$name** is live:"
                 echo
                 echo "- Its page: $SITE/industries/$slug"
-                echo "- Its plug-in, for every business in the industry: $MCP/plugin/$slug"
+                echo "- Its plugin, for every business in the industry: $MCP/plugin/$slug"
                 echo "- A sample business to try, which never sends a request: $MCP/plugin/$slug/demo-sample"
                 echo "- Businesses can add it in the portal: $SITE/portal"
                 echo

@@ -49,7 +49,7 @@ function render(ctx) {
   var list = rows
     .map(function (r, i) {
       var on = isDone(r, i);
-      // The step to do now opens the address with the code, until the code has started a plug-in.
+      // The step to do now opens the address with the code, until the code has started a plugin.
       var href = saved && i === next && r.key && !reached.industry && /^https:\/\//.test(saved.start_url || "") ? saved.start_url : r.link || "";
       var link = /^https:\/\//.test(href) ? '<button class="act-step-by-step-open" data-href="' + h(href) + '">Open</button>' : "";
       var tick = auto(r)

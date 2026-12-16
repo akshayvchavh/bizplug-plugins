@@ -1,5 +1,5 @@
 // Pictures: every menu option is a photo tile. The picture is the one the business gave that option on the Look tab
-// (option.image, plug-in 0.85.0); an option without one shows its icon on the card's colours. The Start here option
+// (option.image, plugin 0.85.0); an option without one shows its icon on the card's colours. The Start here option
 // runs across the full width. The banner, when there is one, is shown whole above the name: it may carry its own text.
 function render(ctx) {
   const h = ctx.h;

@@ -1,27 +1,27 @@
-// The industry plug-in card for ChatGPT (Apps SDK UI component), linked from show_menu (plugin-mcp.ts).
+// The industry plugin card for ChatGPT (Apps SDK UI component), linked from show_menu (plugin-mcp.ts).
 // The menu is a grid of buttons; each opens a small form (dates and party size, an item, a reference, a
 // question, or the details of a request).
-//   Up to plug-in version 0.2.0 (plugin.inCard false): submitting a form sends the customer's words to the chat
+//   Up to plugin version 0.2.0 (plugin.inCard false): submitting a form sends the customer's words to the chat
 //   with window.openai.sendFollowUpMessage, and the assistant calls the tool and answers there.
 //   From 0.3.0 (plugin.inCard true), like the guide card: the card runs the tool with window.openai.callTool
 //   and draws the result (a price list with quantities, availability, open times, an estimate, a status), and
-//   a request is sent from the result. Questions always go to the chat. For the industry-wide plug-in the
+//   a request is sent from the result. Questions always go to the chat. For the industry-wide plugin the
 //   card works in the chat until a result names the business.
 //   From 0.4.0 (plugin.nav) the card is also browsed by tapping: quick options on the forms (the business's
 //   own categories and services from plugin.quick, and calendar shortcuts), search and category filters on a
 //   price list, an item or option on its own screen, Back through the screens visited, the business's
-//   published questions and answers (info), and, on the industry-wide plug-in, choosing the business.
-//   From 0.12.0, on a coworking plug-in whose business published its member businesses, the menu has a Members
+//   published questions and answers (info), and, on the industry-wide plugin, choosing the business.
+//   From 0.12.0, on a coworking plugin whose business published its member businesses, the menu has a Members
 //   option (kind "members"): search and filters on the list, a member on its own screen with its published
 //   website, email and phone, and "Find a collaborator". The customer contacts a member themselves.
-//   From 0.15.0, on a software plug-in: Features (search, the plan and guide of each), Pricing (the plans, or only
+//   From 0.15.0, on a software plugin: Features (search, the plan and guide of each), Pricing (the plans, or only
 //   the pricing page), Help & guides (search and topics, each article opens on the product's site) and Support (a
 //   support request with a reference). Options marked hidden are kept for the card's flows but get no button.
-//   From 0.18.0, on an events plug-in whose show or conference published its programme (the event guide): Agenda
+//   From 0.18.0, on an events plugin whose show or conference published its programme (the event guide): Agenda
 //   (day filters, search), Speakers (search, a speaker on their own screen with the sessions they speak in),
 //   Exhibitors & sponsors (search, category filters, a company on its own screen with its website and email) and
 //   Send an enquiry (exhibiting, sponsoring, visiting or speaking, with a reference).
-//   From 0.19.0, on a business's plug-in whose own server declares an account menu (plugin.account, app-tools.ts):
+//   From 0.19.0, on a business's plugin whose own server declares an account menu (plugin.account, app-tools.ts):
 //   a button per entry (kind "account"). A form asks for its fields and runs the business's tool; a list shows
 //   the records a tool returns, each opening on its own screen with its actions; a longer job (a report) is
 //   waited for and then shown; a chat entry (dictating a note) hands over to the chat. A record to work in (a
@@ -30,13 +30,13 @@
 //   From 0.20.0 a record's screen can carry Send by email and Send on WhatsApp (open.send): they open the
 //   customer's own mail app (through the email page) or WhatsApp with a text from the record filled in. The
 //   customer sends it; the card sends nothing.
-//   From 0.22.0, on a coworking plug-in whose business published its locations (plugin.visits): Book a tour and
+//   From 0.22.0, on a coworking plugin whose business published its locations (plugin.visits): Book a tour and
 //   Day pass (kinds "tour" and "daypass"), each a form with the locations that offer it as chips, a day (with the
 //   day shortcuts), and for a tour a time and how many people. Where the business takes these on WhatsApp the
 //   result (view "visit") is a summary, the message to send as text and Continue on WhatsApp, and no name or
 //   email is asked; otherwise the form asks for them and the result is the usual sent request. A look-up of the
 //   locations from the chat (view "visits") lists them with a button into each form.
-//   From 0.48.0, on a vacation rental plug-in (plugin.concierge): Explore the area, Area guide & what's on, House
+//   From 0.48.0, on a vacation rental plugin (plugin.concierge): Explore the area, Area guide & what's on, House
 //   guide, Which home fits, Plan my stay and Continue on WhatsApp (views places, area, house, match, plan, trip). Picks
 //   are saved to My trip (kept in the widget state); on a computer a pick or a topic opens in a panel beside the list.
 //   Questions about a pick, a topic or the weather go to the chat. Check availability & book opens the booking screen.
@@ -57,7 +57,7 @@ import { LAYOUT_PACKAGES, type LayoutPackage } from "@/lib/layouts.generated";
 import { ACTIVITY_RUNTIME_CSS, ACTIVITY_RUNTIME_JS, BUILT_ACTIVITIES, GAME_KIT_JS } from "@/lib/activities.generated";
 
 export const PLUGIN_WIDGET_MIME = "text/html+skybridge";
-/** The same card for an MCP Apps host (Claude), from plug-in version 0.23.0. */
+/** The same card for an MCP Apps host (Claude), from plugin version 0.23.0. */
 export const PLUGIN_APP_MIME = "text/html;profile=mcp-app";
 
 const ICONS: Record<string, string> = {
@@ -601,7 +601,7 @@ const ICONS = __ICONS__;
 const MARK = __MARK__;
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const icon = (k) => '<svg viewBox="0 0 24 24">' + (ICONS[k] || ICONS.lookup) + "</svg>";
-// The host the card talks to. In ChatGPT that is window.openai. In an MCP Apps host (Claude, from plug-in version
+// The host the card talks to. In ChatGPT that is window.openai. In an MCP Apps host (Claude, from plugin version
 // 0.21.0) there is none, and "mcp" below stands in for it with the same calls, sent to the host as JSON-RPC
 // messages (ui/initialize first; see the end of this script).
 let mcp = null;
@@ -661,7 +661,7 @@ function logSeen(n) { if (!p().askedNotes || !n || (state.seen || []).indexOf(n)
 const trailLines = () => (!p().askedNotes || state.noTrail ? [] : [(state.seen || []).length ? "Looked at: " + state.seen.join("; ") : "", (state.qlog || []).length ? "Asked in the card: " + state.qlog.join(" | ") : ""].filter(Boolean));
 // The card runs tools itself from version 0.3.0, once it knows which business it is working for.
 const inCard = () => Boolean(p().inCard && oa() && oa().callTool && (p().bound || state.business));
-// Always named when known, also on a business's own plug-in (which ignores it): ChatGPT checks a card's calls against the tool list it
+// Always named when known, also on a business's own plugin (which ignores it): ChatGPT checks a card's calls against the tool list it
 // kept when the connector was added, and lists kept before 0.59.0's fix still require business on my_registration and find_tickets.
 const biz = () => { const b = state.business || (p().bound && p().slug) || ""; return b ? { business: b } : {}; };
 // From 0.4.0 the card is browsed by tapping (see the top of this file).
@@ -785,10 +785,10 @@ function ask(prompt) {
 }
 // ---- 0.49.0: questions for the assistant itself, picture-in-picture and full screen (plugin.askMore) ----
 // "Ask ChatGPT about it" buttons (data-own) send a question the assistant answers from what it knows and the web. The
-// note at the end asks it not to open this card again for it (it used to call the plug-in and redraw the card instead
+// note at the end asks it not to open this card again for it (it used to call the plugin and redraw the card instead
 // of answering). The card stays on its screen, and on a computer it asks the host to float the card
 // (picture-in-picture) so it stays in view while the answer arrives in the chat. The host decides; a refusal is ignored.
-const OWN_NOTE = "(Please answer here in the chat from what you know and the web; no need to open the plug-in again for this.)";
+const OWN_NOTE = "(Please answer here in the chat from what you know and the web; no need to open the plugin again for this.)";
 const curMode = () => (window.openai && window.openai.displayMode) || state.mode || (state.full ? "fullscreen" : "inline");
 function displayMode(mode) {
   try {
@@ -878,7 +878,7 @@ function openLink(href) {
 }
 // 0.67.0: a tool that sends the customer's details takes a required confirmed. The card's first call is the preview,
 // so it says confirmed: false itself: a host that checks the arguments against the tool's schema (ChatGPT does) refuses
-// a call without it before it reaches BizPlug. Sent where the plug-in has the step and the call carries an email (what
+// a call without it before it reaches BizPlug. Sent where the plugin has the step and the call carries an email (what
 // the server's rule goes by); for any other tool that asks for it, the refused call is made once more with it.
 async function callFirst(tool, a) {
   if (p().confirmSend && a.confirmed === undefined && a.email !== undefined) a.confirmed = false;
@@ -1082,7 +1082,7 @@ function goBack() {
   if (h) { state.view = h.v; state.open = h.open; state.sel = h.sel; } else state.view = "menu";
   state.error = ""; render();
 }
-// The industry-wide plug-in serves every business of its industry: here the customer chooses one, and the
+// The industry-wide plugin serves every business of its industry: here the customer chooses one, and the
 // card then works for it (results, requests) instead of handing each step to the chat.
 function picker() {
   if (p().bound || !nav() || !(p().inCard && oa() && oa().callTool)) return "";
@@ -1314,7 +1314,7 @@ function header() {
   // 0.21.0: the business's own picture above the menu, from BizPlug's site (card-banner.ts); removed if it fails to load (render).
   // In full screen the menu stays on the left while a screen is open on the right, so the banner stays with it.
   const banner = d.banner && (state.view === "menu" || splitOn()) ? '<img class="banner" src="' + esc(d.banner) + '" alt="' + esc(d.title || "") + '">' : "";
-  return banner + '<div class="glow"></div><div class="head">' + mark + '<div><div class="t">' + esc(d.title || "Plug-in") + '</div><div class="s">' + esc(d.subtitle) + "</div></div></div>";
+  return banner + '<div class="glow"></div><div class="head">' + mark + '<div><div class="t">' + esc(d.title || "Plugin") + '</div><div class="s">' + esc(d.subtitle) + "</div></div></div>";
 }
 // 0.75.0: the business's notices under its name (card-notices.ts), each closed with its ✕ and kept closed in this chat.
 function noticeBar() {
@@ -1433,7 +1433,7 @@ function menuView() {
   return pick + find + '<div class="grid">' + opts.map((o, i) =>
     '<button class="tile' + (i === 0 ? " hero" : "") + (i > 0 && opts.length % 2 === 0 && i === opts.length - 1 ? " wide" : "") + '" data-open="' + state.options.indexOf(o) + '" data-mtext="' + esc((o.title + " " + o.description).toLowerCase()) + '"><span class="ic">' + icon(o.icon || o.kind) + "</span><span>" +
     '<div class="tt">' + esc(o.title) + (i === 0 ? '<span class="badge">Start here</span>' : "") + '</div><div class="dd">' + esc(o.description) + "</div></span></button>").join("") + "</div>" +
-    (p().bound || pick ? "" : '<div class="note">This plug-in serves every business in its industry: the assistant will ask which business you mean.</div>') +
+    (p().bound || pick ? "" : '<div class="note">This plugin serves every business in its industry: the assistant will ask which business you mean.</div>') +
     actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
 }
 // 0.92.0 (customFormsFirst): on a request screen, the forms the business built here (plugin.customForms, marked
@@ -2047,7 +2047,7 @@ function socialView() {
   return top(o ? o.title : "Social media") + '<div class="soc' + (all.some(videoOf) ? " vids" : "") + '">' + follow + filters + feat + rail + "</div>" +
     '<div class="note">From ' + esc(d.business || "the business") + "&rsquo;s own accounts. " + (all.some(videoOf) ? "A YouTube video plays here when you tap it; every other post opens on its network." : "Each post opens on its network.") + "</div>" + links("social");
 }
-// 0.35.0: the video a post is, when the plug-in named one: an id of exactly 11 characters, nothing else.
+// 0.35.0: the video a post is, when the plugin named one: an id of exactly 11 characters, nothing else.
 const videoOf = (x) => (x && x.video && /^[A-Za-z0-9_-]{11}$/.test(String(x.video.id || "")) ? x.video : null);
 const socDate = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(x.date || ""); return m ? Number(m[3]) + " " + MON[Number(m[2]) - 1] + " " + m[1] : ""; };
 const socBody = (x, cls) => '<div class="' + (cls || "bd") + '"><div class="kd">' + esc(x.name) + (videoOf(x) && x.video.short ? " Short" : "") + (socDate(x) ? " · " + esc(socDate(x)) : "") + "</div>" + (x.title ? "<b>" + esc(x.title) + "</b>" : "") + (x.text && x.text !== x.title ? "<p>" + esc(x.text) + "</p>" : "") + "</div>";
@@ -4164,7 +4164,7 @@ function render() {
   if (h !== state.toldH) { state.toldH = h; try { oa() && oa().notifyIntrinsicHeight && oa().notifyIntrinsicHeight(h); } catch (e) {} }
 }
 
-// 0.110.0 (eventsFirst): a plug-in that lists events opens on that list: once, when the card first shows its menu.
+// 0.110.0 (eventsFirst): a plugin that lists events opens on that list: once, when the card first shows its menu.
 // 0.112.0 (eventsMenu): the upcoming events on the menu itself, under its options: loaded once, the menu stays.
 function menuEventsLoad() {
   const l = opt("lookup");
@@ -4277,7 +4277,7 @@ document.addEventListener("securitypolicyviolation", (e) => {
 render();
 // An MCP Apps host sends the tool's result only after this handshake. ChatGPT serves the card with window.openai.
 if (!window.openai && window.parent !== window) {
-  request("ui/initialize", { appInfo: { name: "BizPlug plug-in card", version: "1.0.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" }).then((init) => {
+  request("ui/initialize", { appInfo: { name: "BizPlug plugin card", version: "1.0.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" }).then((init) => {
     mcp = mcpHost(init);
     post({ method: "ui/notifications/initialized" });
     render();
@@ -4315,7 +4315,7 @@ export const pluginWidgetHtml = () => PLUGIN_HTML;
  * and when the layouts in use change (withLayouts); `let`, so importers read the current one.
  */
 export let PLUGIN_WIDGET_URI = uriOf(PLUGIN_HTML);
-/** Any plug-in card URI ever published; ChatGPT keeps old URIs for hours and they read the current card. */
+/** Any plugin card URI ever published; ChatGPT keeps old URIs for hours and they read the current card. */
 export const isPluginWidgetUri = (uri: unknown): uri is string => typeof uri === "string" && /^ui:\/\/bizplug\/plugin-[0-9a-z]+\.html$/.test(uri);
 
 /**
@@ -4342,7 +4342,7 @@ const uniquePackages = (packages: LayoutPackage[]) => packages.filter((l, i) => 
 
 let oneOff: { key: string; html: string } | null = null;
 /**
- * The card with these packages, without changing the card plug-ins serve: for /preview/card, which draws a layout
+ * The card with these packages, without changing the card plugins serve: for /preview/card, which draws a layout
  * that may not be in the card yet because nobody selected it. The last one built is kept.
  */
 export function cardHtmlWith(packages: LayoutPackage[]): string {
@@ -4359,8 +4359,8 @@ export const isPluginAppUri = (uri: unknown): uri is string => typeof uri === "s
  */
 export const VIDEO_FRAME_ORIGIN = "https://www.youtube-nocookie.com";
 /**
- * The card's address. A plug-in that may play videos (`frames`) reads the same card under its own address, because
- * a host keeps a card's permissions with its address: a plug-in that starts to play videos must be read again.
+ * The card's address. A plugin that may play videos (`frames`) reads the same card under its own address, because
+ * a host keeps a card's permissions with its address: a plugin that starts to play videos must be read again.
  */
 /**
  * 0.134.0: what a card may frame. `true` is YouTube's player alone (0.35.0); a list is every origin, which may hold
@@ -4386,7 +4386,7 @@ export const pluginCardToolMeta = (app = false, frames: Frames = false) => ({
   "openai/toolInvocation/invoked": "Menu ready",
 });
 
-/** tools/list _meta for a tool whose result the card draws (plug-in version 0.3.0 and later). */
+/** tools/list _meta for a tool whose result the card draws (plugin version 0.3.0 and later). */
 export const pluginResultToolMeta = (invoking: string, invoked: string, app = false, frames: Frames = false) => ({ ...pluginCardToolMeta(app, frames), "openai/toolInvocation/invoking": invoking, "openai/toolInvocation/invoked": invoked });
 /** tools/list _meta for a tool the card may call but whose result stays in the chat. */
 export const pluginCallableToolMeta = { "openai/widgetAccessible": true };
@@ -4408,7 +4408,7 @@ export const pluginWidgetMeta = (frames: Frames = false) => ({
   // 0.49.0: the card may float (picture-in-picture) while the assistant answers, or open full screen.
   "openai/ui": { availableDisplayModes: ["inline", "pip", "fullscreen"] },
   "openai/widgetDescription":
-    "An interactive card for a business plug-in: a menu with one button per thing the customer can do, short forms for their input, and the results (a price list, availability, open times, an estimate, a status, a sent request). The card already shows the menu or the result: do not repeat it in full; add one short next step at most.",
+    "An interactive card for a business plugin: a menu with one button per thing the customer can do, short forms for their input, and the results (a price list, availability, open times, an estimate, a status, a sent request). The card already shows the menu or the result: do not repeat it in full; add one short next step at most.",
   "openai/widgetCSP": { connect_domains: [], resource_domains: IMAGE_ORIGINS, ...(frameOrigins(frames).length ? { frame_domains: frameOrigins(frames) } : {}), redirect_domains: ["https://wa.me", "https://api.whatsapp.com", new URL(siteConfig.url).origin, "https://checkout.stripe.com"] },
 });
 /** resources/read _meta for an MCP Apps host: a border, no network, images from IMAGE_ORIGINS only, as in ChatGPT. */

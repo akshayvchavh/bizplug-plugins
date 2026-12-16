@@ -8,7 +8,7 @@
       "id": "business",
       "file": "business.csv",
       "title": "Business details",
-      "why": "What the plug-in says about the business and where customers can reach it.",
+      "why": "What the plugin says about the business and where customers can reach it.",
       "required": true,
       "single": true,
       "maxRows": 1,
@@ -59,7 +59,7 @@
           "required": false,
           "type": "text",
           "example": "Coffee Shops & Cafes in Charlotte",
-          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plug-in's industry is shown."
+          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."
         },
         {
           "key": "logo",
@@ -67,7 +67,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo.png",
-          "help": "Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT."
+          "help": "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."
         },
         {
           "key": "wordmark",
@@ -75,7 +75,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo-wide.png",
-          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
+          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
         },
         {
           "key": "address",
@@ -144,7 +144,7 @@
       "id": "catalog",
       "file": "catalog.csv",
       "title": "Catalog (drink or snacks)",
-      "why": "What customers can order, with prices. The plug-in only offers drink or snacks in this file.",
+      "why": "What customers can order, with prices. The plugin only offers drink or snacks in this file.",
       "required": true,
       "maxRows": 2000,
       "columns": [
@@ -206,7 +206,7 @@
         }
       ],
       "collect": [
-        "With a Shopify shop or a Square account, import the list on the plug-in's page in the portal (Or import it from your shop) instead of making the file.",
+        "With a Shopify shop or a Square account, import the list on the plugin's page in the portal (Or import it from your shop) instead of making the file.",
         "Export the product or menu list from the point-of-sale or online shop (Square, Shopify, Toast, Clover and similar all export CSV), or copy it from the website menu.",
         "Map the export's columns to the template: one row per item, price as a plain number.",
         "Only include photos the business owns."
@@ -238,7 +238,7 @@
       "id": "faqs",
       "file": "faqs.csv",
       "title": "Questions and answers",
-      "why": "The plug-in answers customer questions only from these, so it never guesses.",
+      "why": "The plugin answers customer questions only from these, so it never guesses.",
       "required": false,
       "maxRows": 100,
       "columns": [
@@ -321,7 +321,7 @@
       "id": "social",
       "file": "social.csv",
       "title": "Social media",
-      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.",
+      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
       "required": false,
       "maxRows": 60,
       "columns": [

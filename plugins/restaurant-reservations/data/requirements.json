@@ -8,7 +8,7 @@
       "id": "business",
       "file": "business.csv",
       "title": "Business details",
-      "why": "What the plug-in says about the business and where customers can reach it.",
+      "why": "What the plugin says about the business and where customers can reach it.",
       "required": true,
       "single": true,
       "maxRows": 1,
@@ -59,7 +59,7 @@
           "required": false,
           "type": "text",
           "example": "Restaurant Reservations in Charlotte",
-          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plug-in's industry is shown."
+          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."
         },
         {
           "key": "logo",
@@ -67,7 +67,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo.png",
-          "help": "Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT."
+          "help": "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."
         },
         {
           "key": "wordmark",
@@ -75,7 +75,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo-wide.png",
-          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
+          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
         },
         {
           "key": "address",
@@ -186,7 +186,7 @@
           "required": false,
           "type": "url",
           "example": "",
-          "help": "Optional: the https address of a PNG, JPEG or WebP picture of it. From plug-in version 0.89.0 your card shows what can be booked as a list with these photos."
+          "help": "Optional: the https address of a PNG, JPEG or WebP picture of it. From plugin version 0.89.0 your card shows what can be booked as a list with these photos."
         },
         {
           "key": "facts",
@@ -194,7 +194,7 @@
           "required": false,
           "type": "text",
           "example": "",
-          "help": "Optional, from plug-in version 0.130.0: short facts shown as a table on its own page, as Label: value with | between them, e.g. Price: $450,000 | Bedrooms: 3 | Bathrooms: 2. The first three also show on its card in the list."
+          "help": "Optional, from plugin version 0.130.0: short facts shown as a table on its own page, as Label: value with | between them, e.g. Price: $450,000 | Bedrooms: 3 | Bathrooms: 2. The first three also show on its card in the list."
         },
         {
           "key": "photos",
@@ -202,7 +202,7 @@
           "required": false,
           "type": "text",
           "example": "",
-          "help": "Optional, from plug-in version 0.130.0: the https addresses of more photos of it, with a space between them (up to 24). They show as a gallery on its own page."
+          "help": "Optional, from plugin version 0.130.0: the https addresses of more photos of it, with a space between them (up to 24). They show as a gallery on its own page."
         },
         {
           "key": "tour",
@@ -210,7 +210,7 @@
           "required": false,
           "type": "url",
           "example": "",
-          "help": "Optional, from plug-in version 0.130.0: the https address of a video or virtual tour of it. From 0.134.0 it opens in a popup inside the card, where the tour’s site allows that."
+          "help": "Optional, from plugin version 0.130.0: the https address of a video or virtual tour of it. From 0.134.0 it opens in a popup inside the card, where the tour’s site allows that."
         },
         {
           "key": "link",
@@ -218,7 +218,7 @@
           "required": false,
           "type": "url",
           "example": "",
-          "help": "Optional, from plug-in version 0.130.0: the https address of its page on your website."
+          "help": "Optional, from plugin version 0.130.0: the https address of its page on your website."
         }
       ],
       "collect": [
@@ -289,7 +289,7 @@
       "id": "faqs",
       "file": "faqs.csv",
       "title": "Questions and answers",
-      "why": "The plug-in answers customer questions only from these, so it never guesses.",
+      "why": "The plugin answers customer questions only from these, so it never guesses.",
       "required": false,
       "maxRows": 100,
       "columns": [
@@ -319,7 +319,7 @@
       "id": "social",
       "file": "social.csv",
       "title": "Social media",
-      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.",
+      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
       "required": false,
       "maxRows": 60,
       "columns": [
@@ -384,6 +384,6 @@
     "Passwords, API keys or other secrets.",
     "Card numbers, bank details or government ID numbers.",
     "Customers' personal data (names, phone numbers, addresses, health or financial details).",
-    "The plug-in's own rule: Never confirm a table: the restaurant confirms every reservation. Never take a deposit or card details in the chat."
+    "The plugin's own rule: Never confirm a table: the restaurant confirms every reservation. Never take a deposit or card details in the chat."
   ]
 }

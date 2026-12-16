@@ -1,6 +1,6 @@
 // Cargo Drop: crates are lowered into a ship's hold. Slide and turn each load so it lands snugly; a row filled from
 // wall to wall is unloaded and the crates above settle. Loads come as a pair, a row of three, a corner, a square or a
-// cross. The hold is 9 crates wide and 15 deep. BizPlug's own game for the activities kit (plug-in 0.127.0).
+// cross. The hold is 9 crates wide and 15 deep. BizPlug's own game for the activities kit (plugin 0.127.0).
 function game(ctx) {
   var C = 16; // one crate, in the game's units
   var COLS = 9;

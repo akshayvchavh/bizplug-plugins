@@ -263,7 +263,7 @@ export function extract(html: string, pageUrl: URL): { business: PageBusiness; s
 export type PageContent = { faqs: { q: string; a: string }[]; services: string[]; pages: string[] };
 export const CONTENT_LIMITS = { pages: 5, faqs: 30, services: 30, question: 300, answer: 1500, service: 120 };
 
-/** Words in a link's address or text that point to a page worth reading for a plug-in's content. */
+/** Words in a link's address or text that point to a page worth reading for a plugin's content. */
 const WORTH = /\b(faq|faqs|questions|services?|what-we-do|what we do|offer|offerings|treatments|practice-areas|practice areas|solutions|hours|opening|contact|about)\b/i;
 
 /**

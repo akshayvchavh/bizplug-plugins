@@ -8,7 +8,7 @@
       "id": "business",
       "file": "business.csv",
       "title": "Business details",
-      "why": "What the plug-in says about the business and where customers can reach it.",
+      "why": "What the plugin says about the business and where customers can reach it.",
       "required": true,
       "single": true,
       "maxRows": 1,
@@ -59,7 +59,7 @@
           "required": false,
           "type": "text",
           "example": "Plumbing in Charlotte",
-          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plug-in's industry is shown."
+          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."
         },
         {
           "key": "logo",
@@ -67,7 +67,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo.png",
-          "help": "Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT."
+          "help": "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."
         },
         {
           "key": "wordmark",
@@ -75,7 +75,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo-wide.png",
-          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
+          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
         },
         {
           "key": "address",
@@ -136,7 +136,7 @@
       "id": "prices",
       "file": "price-rules.csv",
       "title": "Price list (plumbing jobs)",
-      "why": "The published prices the plug-in builds estimates from. Estimates are never final prices.",
+      "why": "The published prices the plugin builds estimates from. Estimates are never final prices.",
       "required": true,
       "maxRows": 500,
       "columns": [
@@ -227,7 +227,7 @@
       "id": "faqs",
       "file": "faqs.csv",
       "title": "Questions and answers",
-      "why": "The plug-in answers customer questions only from these, so it never guesses.",
+      "why": "The plugin answers customer questions only from these, so it never guesses.",
       "required": false,
       "maxRows": 100,
       "columns": [
@@ -257,7 +257,7 @@
       "id": "social",
       "file": "social.csv",
       "title": "Social media",
-      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.",
+      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
       "required": false,
       "maxRows": 60,
       "columns": [

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-startup-ecosystem-hubs",
   "version": "0.143.0",
-  "description": "The startup ecosystem hubs plug-in from BizPlug. Main function: programs, events and resources for founders. It works from the business's own published profile, covering the hub's programs for founders, upcoming events, guides and reports, the partner organizations, funders and investors in its ecosystem, and how to reach the team, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the hub has published about its programs, events, resources and partners. Never promise a place in a program, an introduction to an investor, funding or a grant, and never give investment advice. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The startup ecosystem hubs plugin from BizPlug. Main function: programs, events and resources for founders. It works from the business's own published profile, covering the hub's programs for founders, upcoming events, guides and reports, the partner organizations, funders and investors in its ecosystem, and how to reach the team, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the hub has published about its programs, events, resources and partners. Never promise a place in a program, an introduction to an investor, funding or a grant, and never give investment advice. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Startup Ecosystem Hubs",
         "shortDescription": "Programs, events and resources for founders for startup ecosystem hubs businesses.",
-        "longDescription": "The startup ecosystem hubs plug-in from BizPlug. Main function: programs, events and resources for founders. It works from the business's own published profile, covering the hub's programs for founders, upcoming events, guides and reports, the partner organizations, funders and investors in its ecosystem, and how to reach the team, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the hub has published about its programs, events, resources and partners. Never promise a place in a program, an introduction to an investor, funding or a grant, and never give investment advice. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The startup ecosystem hubs plugin from BizPlug. Main function: programs, events and resources for founders. It works from the business's own published profile, covering the hub's programs for founders, upcoming events, guides and reports, the partner organizations, funders and investors in its ecosystem, and how to reach the team, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Share only what the hub has published about its programs, events, resources and partners. Never promise a place in a program, an introduction to an investor, funding or a grant, and never give investment advice. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Programs, events and resources for founders",
           "Which programs and events can help me validate my startup idea?",
@@ -37,7 +37,7 @@
         "commerce": false,
         "test_cases": [
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
             "shouldTrigger": true
           },
@@ -78,7 +78,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "readOnly": true,
           "inputs": [],
           "required": []

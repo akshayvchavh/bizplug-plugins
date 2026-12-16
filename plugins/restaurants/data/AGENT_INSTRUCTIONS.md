@@ -1,6 +1,6 @@
-# Collect the data for the Restaurants & Food Service plug-in
+# Collect the data for the Restaurants & Food Service plugin
 
-You are helping a business prepare the data BizPlug needs to deploy its Restaurants & Food Service ChatGPT plug-in ("Order ahead and takeaway"). Work only from the business's own sources (its website, its systems' exports, and what the owner tells you). Never invent prices, hours, services or answers; leave a cell empty when you cannot confirm it and list it for the owner.
+You are helping a business prepare the data BizPlug needs to deploy its Restaurants & Food Service ChatGPT plugin ("Order ahead and takeaway"). Work only from the business's own sources (its website, its systems' exports, and what the owner tells you). Never invent prices, hours, services or answers; leave a cell empty when you cannot confirm it and list it for the owner.
 
 ## Never include
 - Passwords, API keys or other secrets.
@@ -10,7 +10,7 @@ You are helping a business prepare the data BizPlug needs to deploy its Restaura
 ## Files to prepare
 
 ### business.csv (required, one row)
-What the plug-in says about the business and where customers can reach it.
+What the plugin says about the business and where customers can reach it.
 
 Columns (first row of the file, exactly these names):
 - `name` (required): Business name, text. As customers know it. Example: Magnolia Kitchen
@@ -18,9 +18,9 @@ Columns (first row of the file, exactly these names):
 - `email` (required): Public email, email. The address customers may write to. Example: hello@example.com
 - `phone`: Public phone, text. With country code. Example: +1 704 555 0100
 - `website`: Website, url. Full URL. Example: https://example.com
-- `tagline`: What you are, text. A few words shown after your name in ChatGPT, e.g. "Harbor Street Studio – Yoga in Charlotte". Without it, the plug-in's industry is shown. Example: Restaurants & Food Service in Charlotte
-- `logo`: Logo URL, url. Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT. Example: https://example.com/logo.png
-- `wordmark`: Wide logo URL, url. Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above. Example: https://example.com/logo-wide.png
+- `tagline`: What you are, text. A few words shown after your name in ChatGPT, e.g. "Harbor Street Studio – Yoga in Charlotte". Without it, the plugin's industry is shown. Example: Restaurants & Food Service in Charlotte
+- `logo`: Logo URL, url. Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT. Example: https://example.com/logo.png
+- `wordmark`: Wide logo URL, url. Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above. Example: https://example.com/logo-wide.png
 - `address`: Address, text. Street address, if customers visit. Example: 123 Main St, Charlotte, NC 28202
 - `city`: City, text.  Example: Charlotte
 - `region`: State or country, text.  Example: NC
@@ -35,7 +35,7 @@ How to collect it:
 3. Ask the owner which inbox should receive requests from ChatGPT and put it in notify_email.
 
 ### catalog.csv (required, up to 2000 rows)
-What customers can order, with prices. The plug-in only offers menu items in this file.
+What customers can order, with prices. The plugin only offers menu items in this file.
 
 Columns (first row of the file, exactly these names):
 - `id` (required): Item id, text. Short, unique, lowercase with hyphens. Never reuse an id for a different item. Example: chicken-sandwich
@@ -47,7 +47,7 @@ Columns (first row of the file, exactly these names):
 - `image`: Photo URL, url. The business's own photo (https). Leave empty rather than using someone else's image. Example: https://example.com/photos/chicken-sandwich.jpg
 
 How to collect it:
-1. With a Shopify shop or a Square account, import the list on the plug-in's page in the portal (Or import it from your shop) instead of making the file.
+1. With a Shopify shop or a Square account, import the list on the plugin's page in the portal (Or import it from your shop) instead of making the file.
 2. Export the product or menu list from the point-of-sale or online shop (Square, Shopify, Toast, Clover and similar all export CSV), or copy it from the website menu.
 3. Map the export's columns to the template: one row per item, price as a plain number.
 4. Only include photos the business owns.
@@ -62,7 +62,7 @@ How to collect it:
 1. List the services from the website's services or about page, one per row, short names only.
 
 ### faqs.csv (optional, up to 100 rows)
-The plug-in answers customer questions only from these, so it never guesses.
+The plugin answers customer questions only from these, so it never guesses.
 
 Columns (first row of the file, exactly these names):
 - `question` (required): Question, text. How a customer would ask it. Example: Do you have vegetarian dishes?
@@ -86,7 +86,7 @@ How to collect it:
 1. Take the dishes, their descriptions and their prices from the business's own menu, in its words. Never invent a dish or a price; leave the price empty when the business publishes none.
 
 ### social.csv (optional, up to 60 rows)
-Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.
+Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.
 
 Columns (first row of the file, exactly these names):
 - `kind` (required): Kind, text. "follow" for a profile to follow, "feed" for a public feed BizPlug reads (YouTube channel, podcast or blog RSS, Substack, Medium, Bluesky or Mastodon profile), "post" for one post you pin. Example: follow
@@ -103,12 +103,12 @@ How to collect it:
 4. A pinned post may also be one of the business's own YouTube videos (a watch, youtu.be or Shorts address): it plays inside the card, and needs no picture.
 
 ## Where the data comes from
-- These files are how a plug-in gets its data. Information kept in another system (a booking tool, a shop, a database) is exported from it into these files; BizPlug keeps a copy and serves that copy.
-- Never ask for, enter or store a password, an API key or a database key for any of the business's systems. If the owner wants its plug-in to read a system directly, tell them to ask the BizPlug team from the Data tab of their plug-in.
+- These files are how a plugin gets its data. Information kept in another system (a booking tool, a shop, a database) is exported from it into these files; BizPlug keeps a copy and serves that copy.
+- Never ask for, enter or store a password, an API key or a database key for any of the business's systems. If the owner wants its plugin to read a system directly, tell them to ask the BizPlug team from the Data tab of their plugin.
 
 ## Pictures
 - A column that takes a picture (a logo, a photo) takes its https address, never a file.
-- When the business has a picture only as a file, BizPlug stores it and gives its address. In the portal: the plug-in's Look tab, under "7. Your photos". With the BizPlug CLI: `bizplug photos <plugin> --upload <file>` (`npm i -g @bizplug/cli@latest` first: older versions do not have it). With an API key: `POST https://www.bizplug.ai/api/portal/v1/plugins/<plugin-id>/photos` with the picture's bytes as the body. PNG, JPEG or WebP, up to 4 MB each. An uploaded picture is public by its address.
+- When the business has a picture only as a file, BizPlug stores it and gives its address. In the portal: the plugin's Look tab, under "7. Your photos". With the BizPlug CLI: `bizplug photos <plugin> --upload <file>` (`npm i -g @bizplug/cli@latest` first: older versions do not have it). With an API key: `POST https://www.bizplug.ai/api/portal/v1/plugins/<plugin-id>/photos` with the picture's bytes as the body. PNG, JPEG or WebP, up to 4 MB each. An uploaded picture is public by its address.
 - Never copy a picture's address from a social network: those addresses stop working after a while. Never put the business's pictures in a GitHub repository or on a free image host to get an address.
 - Only pictures the business owns.
 
@@ -119,14 +119,14 @@ How to collect it:
 
 ## Submit
 1. The business owner signs in to the BizPlug client portal: https://www.bizplug.ai/portal. Do not sign in on their behalf.
-2. Open the Restaurants & Food Service plug-in under My plug-ins (add it from the marketplace first).
+2. Open the Restaurants & Food Service plugin under My plugins (add it from the marketplace first).
 3. Upload each file under its matching dataset. Fix every error the portal lists and upload again.
 4. When the required files show as accepted, press Request test deploy. BizPlug deploys to the test server and confirms by email.
-5. After checking the test plug-in in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.
+5. After checking the test plugin in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.
 
 ## Or submit by API
 If the owner gives you a BizPlug API key (they create it at https://www.bizplug.ai/portal/api; never ask for their password), submit each file directly instead of uploading it. Keep the key out of chats, logs and URLs.
-1. List the plug-ins and their ids: `GET https://www.bizplug.ai/api/portal/v1/plugins` with the header `Authorization: Bearer <key>`.
+1. List the plugins and their ids: `GET https://www.bizplug.ai/api/portal/v1/plugins` with the header `Authorization: Bearer <key>`.
 2. Submit each file: `PUT https://www.bizplug.ai/api/portal/v1/plugins/<plugin-id>/datasets/<file name>` with `Content-Type: text/csv` and the file as the body, or `Content-Type: application/json` and `{"rows": [{...}]}` keyed by the column names above.
 3. The response says whether the file was accepted and lists every error. Fix them and submit again.
 4. Tell the owner when the required files are accepted: they press Request test deploy in the portal themselves.

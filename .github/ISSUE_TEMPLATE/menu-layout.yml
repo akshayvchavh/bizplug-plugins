@@ -1,5 +1,5 @@
 name: Propose a menu layout
-description: Propose a menu layout for BizPlug plug-in cards
+description: Propose a menu layout for BizPlug plugin cards
 title: "Menu layout: <name>"
 labels: ["menu-layout"]
 body:

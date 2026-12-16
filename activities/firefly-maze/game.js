@@ -1,6 +1,6 @@
 // Firefly Maze: guide a firefly through a hedge garden at night, collecting every dew drop while beetles roam the
 // paths. A lantern makes the beetles pale and slow for a few seconds, and a pale beetle can be caught. Clear the
-// garden to go on to a faster night. BizPlug's own game for the activities kit (plug-in 0.127.0).
+// garden to go on to a faster night. BizPlug's own game for the activities kit (plugin 0.127.0).
 function game(ctx) {
   var T = 12; // one tile, in the game's units
   var MAP = [

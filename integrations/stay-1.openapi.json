@@ -3,7 +3,7 @@
   "info": {
     "title": "BizPlug stay contract",
     "version": "stay/1",
-    "summary": "What a partner's adapter answers so a BizPlug plug-in can offer a host's units, calendar, signed quotes and bookings.",
+    "summary": "What a partner's adapter answers so a BizPlug plugin can offer a host's units, calendar, signed quotes and bookings.",
     "description": "Normative text: docs/stay-contract.md. Every request carries Authorization (the connection token, except on /v1/connect and /v1/connect/token), BizPlug-Signature (\u00a72.2) and BizPlug-Contract: stay/1.",
     "license": {
       "name": "CC0-1.0",

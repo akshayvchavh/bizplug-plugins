@@ -1,4 +1,4 @@
-// The major business function each industry plug-in performs, in the spirit of the
+// The major business function each industry plugin performs, in the spirit of the
 // per-industry WhatsApp templates. Each row picks one of five engines (src/lib/engines.ts)
 // and gives the tool names a model will see.
 //   order : browse a catalog, place a pickup/delivery order, check its status
@@ -39,14 +39,14 @@ export type IndustryFunction = {
   perGuest?: boolean; // stay only: price is per guest, not per unit
   note?: string; // extra rule shown to the model
   members?: boolean; // the business may publish its member businesses: find_members and members.csv (plugins.ts, plugin-data.ts)
-  infoFirst?: boolean; // the menu starts with "Ask a question": the plug-in mainly explains the business (chambers)
+  infoFirst?: boolean; // the menu starts with "Ask a question": the plugin mainly explains the business (chambers)
   software?: boolean; // a software product: from 0.15.0 the menu is Features, Pricing, Help & guides, Support, Book a demo (plugins.ts, software.ts)
   visits?: boolean; // the business may publish its locations with tours and day passes: from 0.22.0 get_visit_options, book_tour and request_day_pass, and locations.csv (plugins.ts, plugin-data.ts, visits.ts)
   concierge?: boolean | "guides"; // vacation rentals: from 0.48.0 the concierge (local picks, area guide and events, house guide, Which home fits, Plan my stay, Continue on WhatsApp; concierge.ts) and places.csv, area.csv, events.csv, house.csv. "guides" (hotels, from 0.65.0 with `nouns`): only the guides (local picks, area guide, the hotel guide), never Which home fits, Plan my stay or Continue on WhatsApp
   itinerary?: "tour" | "dmc"; // tour operators and DMCs: from 0.50.0 trips day by day (Itineraries, My trip by code, a DMC proposal's price breakdown; itinerary.ts) and trips.csv, trip_days.csv, trip_items.csv, trip_prices.csv
   /** 0.62.0 (`collections`): searchable lists the industry defines in its file, each a data file, a read-only tool, a menu option and a card screen (collections.ts). Contributed industries only. */
   collections?: CollectionDef[];
-  /** 0.63.0 (`industryWords`): the industry's own titles for menu options by kind; a plug-in on an older version keeps the engine's (plugin-mcp.ts). Contributed industries only. */
+  /** 0.63.0 (`industryWords`): the industry's own titles for menu options by kind; a plugin on an older version keeps the engine's (plugin-mcp.ts). Contributed industries only. */
   menuTitles?: Record<string, string>;
   /** 0.63.0 (`industryWords`): more rules for the assistant, in the server's instructions. Contributed industries only. */
   rules?: string[];
@@ -66,7 +66,7 @@ export type IndustryFunction = {
   reservations?: boolean;
   /**
    * 0.78.0 (`industryTexts`): the industry's own words for its three engine tools ([look-up, request, status]) and
-   * their menu options, and for what get_business_info covers. Plug-ins on an older version keep the engine's
+   * their menu options, and for what get_business_info covers. Plugins on an older version keep the engine's
    * (plugins.ts keeps them as `before`, plugin-mcp.ts `textsFor` serves them). 0.79.0 (`moreIndustryTexts`, `more`)
    * gives every other built-in industry its own words the same way; a track look-up keeps the engine's description,
    * which plugin-mcp.ts `referenceDescription` rewrites.
@@ -104,7 +104,7 @@ export type IndustryTexts = {
   /** The version flag that brings these words: 0.78.0 (`industryTexts`, the first five industries) unless set. */
   flag?: "industryTexts" | "moreIndustryTexts";
 };
-/** The version flag a plug-in needs to get its industry's own words (plugin-mcp.ts `textsFor`, plugin-versions.ts APPLIES). */
+/** The version flag a plugin needs to get its industry's own words (plugin-mcp.ts `textsFor`, plugin-versions.ts APPLIES). */
 export const textsFlag = (fn: IndustryFunction | undefined) => (fn?.texts ? (fn.texts.flag ?? "industryTexts") : undefined);
 /** 0.79.0 (`moreIndustryTexts`): every other built-in industry in its own words. */
 const more = (t: IndustryTexts): IndustryTexts => ({ ...t, flag: "moreIndustryTexts" });
@@ -218,7 +218,7 @@ export const industryFunctions: IndustryFunction[] = [
   r("pharmacy", "track", "Store services and callback requests", ["lookup_refill_status", "request_callback", "get_callback_status"], "callback request", { note: NO_ADVICE + " Never collect medication names or prescription numbers in chat; the pharmacy gets those by phone.", texts: more({ request: "a callback request", titles: ["Refill status", "Request a callback", "Callback status"], tools: [null, "Send a new callback request to the pharmacy. Use only once the customer has given the details and agrees to send it.", "Look up the status of a callback request by its reference."], menu: ["Look up a reference the pharmacy gave you.", "Ask the pharmacy to call you back.", "Check a callback request with its reference."], examples: [null, "Please ask the pharmacy to call me back", "What's the status of my callback request?"] }) }),
 ];
 
-// Industries contributed in the public plug-in repository (contributed-industries.ts); a built-in row wins.
+// Industries contributed in the public plugin repository (contributed-industries.ts); a built-in row wins.
 for (const c of contributions) if (!industryFunctions.some((f) => f.slug === c.slug)) industryFunctions.push(functionOf(c));
 
 export const functionBySlug = new Map(industryFunctions.map((f) => [f.slug, f]));

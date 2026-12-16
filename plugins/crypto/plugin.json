@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-crypto",
   "version": "0.143.0",
-  "description": "The crypto & fintech plug-in from BizPlug. Main function: fee estimate and onboarding request. It works from the business's own published profile, covering supported assets, fees and getting started, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Information and scheduling only: never give financial, investment, tax or legal advice, and never ask for account numbers or ID numbers. Never discuss price predictions. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The crypto & fintech plugin from BizPlug. Main function: fee estimate and onboarding request. It works from the business's own published profile, covering supported assets, fees and getting started, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Information and scheduling only: never give financial, investment, tax or legal advice, and never ask for account numbers or ID numbers. Never discuss price predictions. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Crypto & Fintech",
         "shortDescription": "Fee estimate and onboarding request for crypto & fintech businesses.",
-        "longDescription": "The crypto & fintech plug-in from BizPlug. Main function: fee estimate and onboarding request. It works from the business's own published profile, covering supported assets, fees and getting started, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Information and scheduling only: never give financial, investment, tax or legal advice, and never ask for account numbers or ID numbers. Never discuss price predictions. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The crypto & fintech plugin from BizPlug. Main function: fee estimate and onboarding request. It works from the business's own published profile, covering supported assets, fees and getting started, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Information and scheduling only: never give financial, investment, tax or legal advice, and never ask for account numbers or ID numbers. Never discuss price predictions. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Fee estimate and onboarding request",
           "Which assets do you support, and how do I get started?",
@@ -37,7 +37,7 @@
         "commerce": false,
         "test_cases": [
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
             "shouldTrigger": true
           },
@@ -73,7 +73,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "readOnly": true,
           "inputs": [],
           "required": []

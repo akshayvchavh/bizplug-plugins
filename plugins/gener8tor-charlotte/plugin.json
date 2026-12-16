@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-gener8tor-charlotte",
   "version": "0.143.0",
-  "description": "Search the 19 startups from gener8tor's gBETA Charlotte and gBETA Charlotte Health cohorts (2025-2026) by thesis, sector and cohort, read each startup's description, rank a shortlist against your thesis and priorities, and reach the founders directly through their published email, WhatsApp, LinkedIn or website. Built for investors. Data comes from gener8tor's public portfolio (name, cohort, description, city, website or LinkedIn); industries are BizPlug's classification of each description. The plug-in never gives investment advice and never invents funding, traction, valuation or team facts. gener8tor's gALPHA Charlotte participants are not published, so they are not included. BizPlug is built by msg2ai, one of the listed startups, and is not affiliated with gener8tor.",
+  "description": "Search the 19 startups from gener8tor's gBETA Charlotte and gBETA Charlotte Health cohorts (2025-2026) by thesis, sector and cohort, read each startup's description, rank a shortlist against your thesis and priorities, and reach the founders directly through their published email, WhatsApp, LinkedIn or website. Built for investors. Data comes from gener8tor's public portfolio (name, cohort, description, city, website or LinkedIn); industries are BizPlug's classification of each description. The plugin never gives investment advice and never invents funding, traction, valuation or team facts. gener8tor's gALPHA Charlotte participants are not published, so they are not included. BizPlug is built by msg2ai, one of the listed startups, and is not affiliated with gener8tor.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -14,11 +14,11 @@
       "interface": {
         "displayName": "gener8tor Charlotte Startups for Investors",
         "shortDescription": "Find the gBETA Charlotte startups that match your investment thesis.",
-        "longDescription": "Search the 19 startups from gener8tor's gBETA Charlotte and gBETA Charlotte Health cohorts (2025-2026) by thesis, sector and cohort, read each startup's description, rank a shortlist against your thesis and priorities, and reach the founders directly through their published email, WhatsApp, LinkedIn or website. Built for investors. Data comes from gener8tor's public portfolio (name, cohort, description, city, website or LinkedIn); industries are BizPlug's classification of each description. The plug-in never gives investment advice and never invents funding, traction, valuation or team facts. gener8tor's gALPHA Charlotte participants are not published, so they are not included. BizPlug is built by msg2ai, one of the listed startups, and is not affiliated with gener8tor.",
+        "longDescription": "Search the 19 startups from gener8tor's gBETA Charlotte and gBETA Charlotte Health cohorts (2025-2026) by thesis, sector and cohort, read each startup's description, rank a shortlist against your thesis and priorities, and reach the founders directly through their published email, WhatsApp, LinkedIn or website. Built for investors. Data comes from gener8tor's public portfolio (name, cohort, description, city, website or LinkedIn); industries are BizPlug's classification of each description. The plugin never gives investment advice and never invents funding, traction, valuation or team facts. gener8tor's gALPHA Charlotte participants are not published, so they are not included. BizPlug is built by msg2ai, one of the listed startups, and is not affiliated with gener8tor.",
         "defaultPrompt": [
           "My thesis is B2B SaaS that automates back-office work. Rank the startups I should meet",
           "Show me the healthtech startups from gBETA Charlotte Health",
-          "What can this plug-in do?",
+          "What can this plugin do?",
           "Help me contact this startup's founders"
         ],
         "category": "Business",
@@ -50,7 +50,7 @@
             "shouldTrigger": true
           },
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu and shows its options exactly as returned, starting with ranking by investment thesis and ending with Contact BizPlug; does not describe intros as BizPlug introductions.",
             "shouldTrigger": true
           },

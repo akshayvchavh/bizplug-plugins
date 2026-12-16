@@ -1,10 +1,10 @@
 # Tools
 
-Every tool a BizPlug plug-in can offer, with its inputs. It is generated from the plug-in server's own code with the rest of this repository (plug-in version 0.143.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
+Every tool a BizPlug plugin can offer, with its inputs. It is generated from the plugin server's own code with the rest of this repository (plugin version 0.143.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
 
-## How a plug-in is called
+## How a plugin is called
 
-A plug-in is an MCP server over streamable HTTP, with JSON-RPC 2.0 and no sign-in:
+A plugin is an MCP server over streamable HTTP, with JSON-RPC 2.0 and no sign-in:
 
 - `https://mcp.bizplug.ai/plugin/<industry>` serves every business in an industry. Each tool takes a `business` input: the business's slug.
 - `https://mcp.bizplug.ai/plugin/<industry>/<business>` serves one business. Its tools take the same inputs without `business`.
@@ -34,13 +34,13 @@ curl -s https://mcp.bizplug.ai/plugin/beauty-ecommerce/demo-beauty-shop \
 
 Each result has `content` (text written for the assistant) and, for most tools, `structuredContent` (the same answer as data, which the card in ChatGPT draws). A tool that fails answers with `isError: true` and says why.
 
-## Tools every plug-in has
+## Tools every plugin has
 
 ### `show_menu` (Menu)
 
 Read-only.
 
-How the plug-in's instructions tell the assistant to use it: Call it when the customer asks what this can do, asks for a menu or options, or opens without a question. ChatGPT shows the menu as a card with a button and a short form for each option. Where there is no card, show the options exactly as returned (same titles, same order).
+How the plugin's instructions tell the assistant to use it: Call it when the customer asks what this can do, asks for a menu or options, or opens without a question. ChatGPT shows the menu as a card with a button and a short form for each option. Where there is no card, show the options exactly as returned (same titles, same order).
 
 No inputs.
 
@@ -48,7 +48,7 @@ No inputs.
 
 Read-only.
 
-How the plug-in's instructions tell the assistant to use it: If the profile does not cover the question, say so and use get_contact.
+How the plugin's instructions tell the assistant to use it: If the profile does not cover the question, say so and use get_contact.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ No inputs.
 
 Read-only. Only when the business linked forms of its own.
 
-How the plug-in's instructions tell the assistant to use it: Use it when the customer wants to apply, register, sign up, give feedback or do what one of the forms is for.
+How the plugin's instructions tell the assistant to use it: Use it when the customer wants to apply, register, sign up, give feedback or do what one of the forms is for.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ How the plug-in's instructions tell the assistant to use it: Use it when the cus
 
 Sends something to the business: once sent, it cannot be taken back. Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the customer asked for the survey and gave their own number.
+How the plugin's instructions tell the assistant to use it: Use only once the customer asked for the survey and gave their own number.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ Read-only.
 
 Sends something to the business: once sent, it cannot be taken back.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the customer has confirmed the dishes.
+How the plugin's instructions tell the assistant to use it: Use only once the customer has confirmed the dishes.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -194,7 +194,7 @@ Read-only.
 
 Sends something to the business: once sent, it cannot be taken back.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the guest has chosen a room.
+How the plugin's instructions tell the assistant to use it: Use only once the guest has chosen a room.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -251,7 +251,7 @@ The inputs below are Healthcare & Clinics's. Every appt industry takes the same 
 
 Read-only.
 
-How the plug-in's instructions tell the assistant to use it: Scheduling and information only: never give medical, mental-health or clinical advice, and never ask for symptoms or records.
+How the plugin's instructions tell the assistant to use it: Scheduling and information only: never give medical, mental-health or clinical advice, and never ask for symptoms or records.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -262,7 +262,7 @@ How the plug-in's instructions tell the assistant to use it: Scheduling and info
 
 Sends something to the business: once sent, it cannot be taken back.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the patient has picked a time. Scheduling and information only: never give medical, mental-health or clinical advice, and never ask for symptoms or records.
+How the plugin's instructions tell the assistant to use it: Use only once the patient has picked a time. Scheduling and information only: never give medical, mental-health or clinical advice, and never ask for symptoms or records.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -341,7 +341,7 @@ Read-only.
 
 Sends something to the business: once sent, it cannot be taken back.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the customer agrees to send it.
+How the plugin's instructions tell the assistant to use it: Use only once the customer agrees to send it.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -399,7 +399,7 @@ Read-only.
 
 Sends something to the business: once sent, it cannot be taken back.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the resident has given the details and agrees to send it.
+How the plugin's instructions tell the assistant to use it: Use only once the resident has given the details and agrees to send it.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -454,7 +454,7 @@ Read-only. Only when the business published its menu to read (menu.csv), from ve
 
 Read-only. Only on restaurants whose published menu has a few dishes in more than one course, from version 0.97.0. Industries: Restaurants & Food Service.
 
-How the plug-in's instructions tell the assistant to use it: Use it when the customer asks what to eat for a number of people, a budget per person, a diet or things to avoid. Call it again with exclude_dishes (or include_dishes, or courses) to change a course.
+How the plugin's instructions tell the assistant to use it: Use it when the customer asks what to eat for a number of people, a budget per person, a diet or things to avoid. Call it again with exclude_dishes (or include_dishes, or courses) to change a course.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -474,7 +474,7 @@ How the plug-in's instructions tell the assistant to use it: Use it when the cus
 
 Read-only. Only when the business's own website gives signed offers by the Vacation Rental Protocol, and the BizPlug team has set up its domain. Industries: Hospitality & Hotels, Casinos & Gaming, Vacation Rentals, Marinas & Boat Slips, Tourism Bureaus & Destinations.
 
-How the plug-in's instructions tell the assistant to use it: An offer that cannot be checked is returned as unknown and nothing from it may be quoted. Use it when the customer gives dates and a guest count and asks whether the home is free, what it costs or how to book.
+How the plugin's instructions tell the assistant to use it: An offer that cannot be checked is returned as unknown and nothing from it may be quoted. Use it when the customer gives dates and a guest count and asks whether the home is free, what it costs or how to book.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -486,7 +486,7 @@ How the plug-in's instructions tell the assistant to use it: An offer that canno
 
 Read-only. Only when the host published a house guide (house.csv). From version 0.104.0, where the host also published booking codes (guest_codes.csv), it opens only with a guest's code, on the home they booked. Industries: Hospitality & Hotels, Vacation Rentals, Marinas & Boat Slips.
 
-How the plug-in's instructions tell the assistant to use it: Never guess hours or rules the hotel has not published.
+How the plugin's instructions tell the assistant to use it: Never guess hours or rules the hotel has not published.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -543,7 +543,7 @@ Read-only. Only for a show or conference that published its programme (sessions.
 
 Read-only. Only for a show or conference that published its programme and has not ended, from version 0.84.0. Keyword matching on what the event published; it sends nothing. Industries: Events & Conferences.
 
-How the plug-in's instructions tell the assistant to use it: Never invent facts about the person, and ask one or two short questions first if you know nothing.
+How the plugin's instructions tell the assistant to use it: Never invent facts about the person, and ask one or two short questions first if you know nothing.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -555,7 +555,7 @@ How the plug-in's instructions tell the assistant to use it: Never invent facts 
 
 Sends something to the business: once sent, it cannot be taken back. Only where the event connected its msg2ai account under Integrations, from version 0.84.0, and only for an exhibitor listed with a phone number that carries its country code. The request is saved in the event's msg2ai account, which messages both sides on WhatsApp, after the customer agreed and confirmed; not in agent mode. Industries: Events & Conferences, Financial Services & Banking, Wealth & Investing.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the person chose the exhibitor and gave their own number.
+How the plugin's instructions tell the assistant to use it: Use only once the person chose the exhibitor and gave their own number.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -601,7 +601,7 @@ Sends something to the business: once sent, it cannot be taken back. Only where 
 
 Sends something to the business: once sent, it cannot be taken back. Only for a show or conference that published its programme (sessions.csv and the others); it then replaces the venue's three tools. Industries: Events & Conferences.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the customer has given the details and agrees to send it.
+How the plugin's instructions tell the assistant to use it: Use only once the customer has given the details and agrees to send it.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -614,9 +614,9 @@ How the plug-in's instructions tell the assistant to use it: Use only once the c
 
 ### `find_tickets` (Tickets)
 
-Read-only. Only on events plug-ins whose business connected its Ticket Tailor box office, from version 0.54.0. Industries: Events & Conferences.
+Read-only. Only on events plugins whose business connected its Ticket Tailor box office, from version 0.54.0. Industries: Events & Conferences.
 
-How the plug-in's instructions tell the assistant to use it: Use it when the customer asks about tickets, prices, dates or how to buy.
+How the plugin's instructions tell the assistant to use it: Use it when the customer asks about tickets, prices, dates or how to buy.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -624,7 +624,7 @@ How the plug-in's instructions tell the assistant to use it: Use it when the cus
 
 ### `match_home` (Which home fits)
 
-Read-only. Only on vacation rental plug-ins from version 0.48.0. Industries: Vacation Rentals, Marinas & Boat Slips.
+Read-only. Only on vacation rental plugins from version 0.48.0. Industries: Vacation Rentals, Marinas & Boat Slips.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -637,7 +637,7 @@ Read-only. Only on vacation rental plug-ins from version 0.48.0. Industries: Vac
 
 ### `plan_stay` (Plan my stay)
 
-Read-only. Only on vacation rental plug-ins from version 0.48.0. Industries: Vacation Rentals, Marinas & Boat Slips.
+Read-only. Only on vacation rental plugins from version 0.48.0. Industries: Vacation Rentals, Marinas & Boat Slips.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -655,7 +655,7 @@ Read-only. Only on vacation rental plug-ins from version 0.48.0. Industries: Vac
 
 Read-only. Only when the host has a WhatsApp concierge or number. Industries: Vacation Rentals, Marinas & Boat Slips.
 
-How the plug-in's instructions tell the assistant to use it: Use it when the guest wants to continue with the host on WhatsApp.
+How the plugin's instructions tell the assistant to use it: Use it when the guest wants to continue with the host on WhatsApp.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -672,7 +672,7 @@ How the plug-in's instructions tell the assistant to use it: Use it when the gue
 
 Read-only. Only when the business published itineraries without a code (trips.csv), from version 0.50.0. Industries: Tour Operators, Destination Management Companies.
 
-How the plug-in's instructions tell the assistant to use it: Use it when the customer asks what trips there are.
+How the plugin's instructions tell the assistant to use it: Use it when the customer asks what trips there are.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -682,7 +682,7 @@ How the plug-in's instructions tell the assistant to use it: Use it when the cus
 
 Read-only. Only when the business published itineraries without a code (trips.csv), from version 0.50.0. Industries: Tour Operators, Destination Management Companies.
 
-How the plug-in's instructions tell the assistant to use it: A traveller's own trip is not found here: use open_my_trip with their code.
+How the plugin's instructions tell the assistant to use it: A traveller's own trip is not found here: use open_my_trip with their code.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -693,7 +693,7 @@ How the plug-in's instructions tell the assistant to use it: A traveller's own t
 
 Read-only. Only when the business published trips with a code (trips.csv), from version 0.50.0. Industries: Tour Operators, Destination Management Companies.
 
-How the plug-in's instructions tell the assistant to use it: Pass the code exactly as the traveller typed it. Never guess, suggest or repeat a code.
+How the plugin's instructions tell the assistant to use it: Pass the code exactly as the traveller typed it. Never guess, suggest or repeat a code.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -704,7 +704,7 @@ How the plug-in's instructions tell the assistant to use it: Pass the code exact
 
 Read-only. Only when the business published its member businesses (members.csv). Industries: Coworking & Offices, Chambers of Commerce & Business Associations, Startup Directories, School Clubs, Startup Ecosystem Hubs.
 
-How the plug-in's instructions tell the assistant to use it: Share only what the business lists for a member.
+How the plugin's instructions tell the assistant to use it: Share only what the business lists for a member.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -716,7 +716,7 @@ How the plug-in's instructions tell the assistant to use it: Share only what the
 
 Read-only. Only when the business published its member businesses (members.csv). Industries: Coworking & Offices, Chambers of Commerce & Business Associations, Startup Directories, School Clubs, Startup Ecosystem Hubs.
 
-How the plug-in's instructions tell the assistant to use it: Use it when the person wants to contact a member they found with find_members.
+How the plugin's instructions tell the assistant to use it: Use it when the person wants to contact a member they found with find_members.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -730,7 +730,7 @@ How the plug-in's instructions tell the assistant to use it: Use it when the per
 
 Read-only. Only when the business published its locations (locations.csv). Industries: Coworking & Offices.
 
-How the plug-in's instructions tell the assistant to use it: Use it for any question about tours, day passes or their prices.
+How the plugin's instructions tell the assistant to use it: Use it for any question about tours, day passes or their prices.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -740,7 +740,7 @@ How the plug-in's instructions tell the assistant to use it: Use it for any ques
 
 Sends something to the business: once sent, it cannot be taken back. Only when the business published its locations (locations.csv). Industries: Coworking & Offices.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the customer has chosen the location and the day and wants to go ahead. Never invent a location or tour hours.
+How the plugin's instructions tell the assistant to use it: Use only once the customer has chosen the location and the day and wants to go ahead. Never invent a location or tour hours.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -757,7 +757,7 @@ How the plug-in's instructions tell the assistant to use it: Use only once the c
 
 Sends something to the business: once sent, it cannot be taken back. Only when the business published its locations (locations.csv). Industries: Coworking & Offices.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the customer has chosen the location and the day and wants to go ahead. Never invent a price or a location.
+How the plugin's instructions tell the assistant to use it: Use only once the customer has chosen the location and the day and wants to go ahead. Never invent a price or a location.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -781,7 +781,7 @@ Read-only. Industries: SaaS & Software.
 
 Read-only. Industries: SaaS & Software.
 
-How the plug-in's instructions tell the assistant to use it: Never quote a price that is not returned, and never start a subscription or an upgrade.
+How the plugin's instructions tell the assistant to use it: Never quote a price that is not returned, and never start a subscription or an upgrade.
 
 No inputs.
 
@@ -798,7 +798,7 @@ Read-only. Industries: SaaS & Software.
 
 Sends something to the business: once sent, it cannot be taken back. Industries: SaaS & Software.
 
-How the plug-in's instructions tell the assistant to use it: Use only once the customer has given the details and agrees to send it.
+How the plugin's instructions tell the assistant to use it: Use only once the customer has given the details and agrees to send it.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
@@ -893,6 +893,6 @@ Read-only. Only when the business published its startups (startups.csv). Industr
 
 ## For a new industry
 
-A new industry reuses its engine's three tools with names of its own, so it has exactly the inputs of that engine above, plus the tools every plug-in has. To add one, see [INDUSTRIES.md](INDUSTRIES.md#add-a-new-industry).
+A new industry reuses its engine's three tools with names of its own, so it has exactly the inputs of that engine above, plus the tools every plugin has. To add one, see [INDUSTRIES.md](INDUSTRIES.md#add-a-new-industry).
 
 Questions: info@bizplug.ai.

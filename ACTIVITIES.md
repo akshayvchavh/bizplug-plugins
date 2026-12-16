@@ -1,10 +1,10 @@
 # Activities
 
-A BizPlug plug-in shows a card in ChatGPT and Claude. An **activity** is something a customer does in that card beyond reading and asking: answer a poll and see what everyone else said, take a short check and get a score, watch a clip, or have something built while a timer runs.
+A BizPlug plugin shows a card in ChatGPT and Claude. An **activity** is something a customer does in that card beyond reading and asking: answer a poll and see what everyone else said, take a short check and get a score, watch a clip, or have something built while a timer runs.
 
 Activities are open source. An activity is a folder of plain files: no server, no hosting, no keys. This page is how to build one and try it on your own computer.
 
-> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins show BizPlug's own activities (the examples below) from plug-in version 0.122.0, which their `needs` names; Build mine, with its email, from 0.123.0; the games from 0.127.0. Contributed activities and the `webhook` runner do not run on hosted plug-ins yet.
+> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plugins show BizPlug's own activities (the examples below) from plugin version 0.122.0, which their `needs` names; Build mine, with its email, from 0.123.0; the games from 0.127.0. Contributed activities and the `webhook` runner do not run on hosted plugins yet.
 
 ## The examples
 
@@ -13,15 +13,15 @@ Activities are open source. An activity is a folder of plain files: no server, n
 | [Quick poll](activities/quick-poll/)             | Answers one question, sees the result as bars, and can send the answer to the business.                                | tally, handoff        | none       | [computer](activities/quick-poll/preview-desktop.png), [phone](activities/quick-poll/preview-mobile.png)             |
 | [Readiness check](activities/readiness-check/)   | Rates a few statements, gets a score out of 100 with a band and where to start, and can share it or send it.           | score, share, handoff | none       | [computer](activities/readiness-check/preview-desktop.png), [phone](activities/readiness-check/preview-mobile.png)   |
 | [Watch and listen](activities/watch-and-listen/) | Picks a clip from a shelf and plays it in the card, with chapters. Video, audio or YouTube. Nothing plays until a tap. | media                 | one screen | [computer](activities/watch-and-listen/preview-desktop.png), [phone](activities/watch-and-listen/preview-mobile.png) |
-| [Build mine](activities/build-mine/)             | Gives a website address, watches a preview of their own card being built against a clock, can get the next steps by email, and a code that starts their plug-in in the portal.                           | job, share, mail, claim | two screens | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
+| [Build mine](activities/build-mine/)             | Gives a website address, watches a preview of their own card being built against a clock, can get the next steps by email, and a code that starts their plugin in the portal.                           | job, share, mail, claim | two screens | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
 | [Step by step](activities/step-by-step/)         | Ticks off the business's steps, each with what to do, a link and its minutes, and sees how many are left.             | data                  | one screen | [computer](activities/step-by-step/preview-desktop.png), [phone](activities/step-by-step/preview-mobile.png)         |
-| [Go live in 3 minutes](activities/three-minute/) | Gives a website address and watches the clock while the site is read, the plug-in is started in the portal with its services and questions, put on its test address and checked in ChatGPT. | job, claim | one screen | [computer](activities/three-minute/preview-desktop.png), [phone](activities/three-minute/preview-mobile.png) |
+| [Go live in 3 minutes](activities/three-minute/) | Gives a website address and watches the clock while the site is read, the plugin is started in the portal with its services and questions, put on its test address and checked in ChatGPT. | job, claim | one screen | [computer](activities/three-minute/preview-desktop.png), [phone](activities/three-minute/preview-mobile.png) |
 | [Market outlook](activities/market-outlook/) | Sees what prediction markets expect on the questions the business chose, with the source and the time, can guess first, and can ask the business about it. Nothing can be traded. | market, handoff | one screen | [computer](activities/market-outlook/preview-desktop.png), [phone](activities/market-outlook/preview-mobile.png) |
 | [Firefly Maze](activities/firefly-maze/)         | Plays a maze chase: collects the dew in a hedge garden while beetles roam, and catches them while a lantern makes them pale. | none | a game | [computer](activities/firefly-maze/preview-desktop.png), [phone](activities/firefly-maze/preview-mobile.png) |
 | [Cargo Drop](activities/cargo-drop/)             | Plays a falling-crates puzzle: slides and turns each load into a ship's hold, and unloads every full row.              | none | a game | [computer](activities/cargo-drop/preview-desktop.png), [phone](activities/cargo-drop/preview-mobile.png) |
 | [Comet Watch](activities/comet-watch/)           | Plays a space shooter: slides an observatory's telescope and breaks up a drifting field of space rocks.              | none | a game | [computer](activities/comet-watch/preview-desktop.png), [phone](activities/comet-watch/preview-mobile.png) |
 | [Property Ladder](activities/property-ladder/) | Plays a home-merging puzzle: trades homes up from a tent to a skyscraper and sells them to buyers. By AbdulBakr, synced from GamezPlug. | none | a game | [computer](activities/property-ladder/preview-desktop.png), [phone](activities/property-ladder/preview-mobile.png) |
-| [Canyon Glide](activities/canyon-glide/) | Plays a 3D flight: steers through 45 rings in a canyon, with tighter cyan rings for triple points. Synced from GamezPlug; uses its game kit (plug-in 0.139.0). | none | a game | [computer](activities/canyon-glide/preview-desktop.png), [phone](activities/canyon-glide/preview-mobile.png) |
+| [Canyon Glide](activities/canyon-glide/) | Plays a 3D flight: steers through 45 rings in a canyon, with tighter cyan rings for triple points. Synced from GamezPlug; uses its game kit (plugin 0.139.0). | none | a game | [computer](activities/canyon-glide/preview-desktop.png), [phone](activities/canyon-glide/preview-mobile.png) |
 
 Try one:
 
@@ -45,7 +45,7 @@ BizPlug runs the server. Your activity never brings server code. It names **capa
 | `share`    | `create`               | A page for one result, to pass on. Not indexed, gone after 7 days.                 |
 | `handoff`  | `send`                 | Sends a result to the business, once the person has seen it and said yes.          |
 | `mail`     | `send`                 | Emails the person their own result, once they have seen it and said yes. BizPlug's own activities only, for now. |
-| `claim`    | `create`, `status`     | Keeps a result for 7 days under a one-time code the person enters in the BizPlug portal, signed in, and tells how far the plug-in started from it has come. BizPlug's own activities only, for now. |
+| `claim`    | `create`, `status`     | Keeps a result for 7 days under a one-time code the person enters in the BizPlug portal, signed in, and tells how far the plugin started from it has come. BizPlug's own activities only, for now. |
 | `market`   | `read`                 | What prediction markets expect on the questions the business chose, read only, from a source that speaks the `market/1` contract (`community/integrations/kit/contracts/market-1.md`). No sports, elections or politics. BizPlug's own activities only, for now. |
 
 A `job` is done by a **runner**. `webhook` is yours: BizPlug posts `{ activity, job, input }` to an https address the business sets, and what your address answers is the job's result. `page-reader` (the one behind Build mine, in [activities/page-reader.ts](activities/page-reader.ts)) is for BizPlug's own activities for now. With `pages` (1 to 5) it also reads that many pages the home page links to about services, questions, hours or contact, and returns what they state under `content` (`faqs`, `services`, `pages`), by rules only (`linkedPages`, `extractContent`).
@@ -66,7 +66,7 @@ Start from [activities/\_template/](activities/_template/): copy it, rename the 
 
 ### 1. Data files
 
-Each entry in `data` is a CSV the business fills in on its plug-in's page: `file`, a `title` and `why` in plain words, `maxRows`, and `columns` (`key`, `label`, `type`, `required`, `example`). Types are `text`, `longtext`, `number`, `date`, `url` and `choice`. At most 2 files of 10 columns. No column may hold a password, a card, bank or ID number.
+Each entry in `data` is a CSV the business fills in on its plugin's page: `file`, a `title` and `why` in plain words, `maxRows`, and `columns` (`key`, `label`, `type`, `required`, `example`). Types are `text`, `longtext`, `number`, `date`, `url` and `choice`. At most 2 files of 10 columns. No column may hold a password, a card, bank or ID number.
 
 ### 2. Tools
 
@@ -105,7 +105,7 @@ At most 6. Most activities need no code: pick a ready-made `kind` and say which 
 | `steps-timer` | A running clock and the job's steps, ticked off as they finish.     | `start`, `status`, `then`, `fail`, `every`                         |
 | `note`        | A title, a text and buttons.                                        | `text`                                                             |
 | `custom`      | Your own HTML.                                                      | `screen.js`                                                        |
-| `game`        | A game, with Play, the score and buttons for a phone.               | `game.js` (from plug-in version 0.127.0)                           |
+| `game`        | A game, with Play, the score and buttons for a phone.               | `game.js` (from plugin version 0.127.0)                           |
 
 Every screen can have `title`, `text`, `buttons` (at most 4) and `"chime": true` for one short sound when it opens after a tap. A button has a `label` and one of `go` (a screen), `call` (a tool, with `then`), `href` (an https address) or `ask` (a question for the chat). Texts can hold values from a tool's latest result in braces: `{send_poll_answer.reference}`.
 
@@ -183,7 +183,7 @@ function game(ctx) {
 - The state needs `score` (a number) and `over` (true when the game ends). An optional `status` (such as `"Wave 2 · ♥♥"`) shows above the game.
 - `draw(state)` returns at most 4,000 shapes: `["rect", x, y, w, h, colour, radius?]`, `["circle", x, y, r, colour]`, `["poly", colour, x1, y1, x2, y2, ...]`, `["line", x1, y1, x2, y2, colour, width]` and `["text", x, y, text, colour, size, align?]`. A colour is a hex colour (`#ffcf5a`, `#ffcf5a80`) or one of the card's colours by name (`fg`, `muted`, `a1`, `a2`, `bg`, `ink`, `card`, `card2`, `line`).
 - `width` is 64 to 480 and `height` 64 to 640. `ctx.mode` is `"dark"` or `"light"`.
-- From plug-in 0.139.0, `ctx.kit` is GamezPlug's game kit ([game-kit.js](activities/game-kit.js), MIT): pure helpers for collisions (`overlap`, `circleBox`), timers (`timer`, `tick`, `secondsLeft`), shapes (`shape.rect`, `shape.bar`, …), effects (`fx.pop`, `fx.burst`, `fx.flash`, `fx.shake`, `fx.draw`) and 3D (`d3.render`, `d3.mix`, …). The card applies screen shake (not with reduced motion) and plays no sounds (`sfx`). A game that uses the kit sets `"needs": "0.139.0"` in activity.json.
+- From plugin 0.139.0, `ctx.kit` is GamezPlug's game kit ([game-kit.js](activities/game-kit.js), MIT): pure helpers for collisions (`overlap`, `circleBox`), timers (`timer`, `tick`, `secondsLeft`), shapes (`shape.rect`, `shape.bar`, …), effects (`fx.pop`, `fx.burst`, `fx.flash`, `fx.shake`, `fx.draw`) and 3D (`d3.render`, `d3.mix`, …). The card applies screen shake (not with reduced motion) and plays no sounds (`sfx`). A game that uses the kit sets `"needs": "0.139.0"` in activity.json.
 
 The game starts only when the person presses Play, pauses when the chat is out of view, and shows the score and the best score of this card when it ends. Nothing is stored or sent. The checker plays a minute of your game with made-up key presses, starting again after each game over: it must not stop, take more than 5 seconds, or draw anything but the shapes above.
 

@@ -1,6 +1,6 @@
 # Card themes
 
-A BizPlug plug-in shows its menu, forms and results in ChatGPT as a **card**. A card theme sets the card's colours, and may decorate it with bands, stickers and motion. A business picks one in the BizPlug portal when it adds a plug-in, or later on its plug-in's page; without one, the card uses the standard look (soft grey on dark navy), or the business's own colours. A theme changes only the colours, never what the plug-in does, so it works on every plug-in version. The industry-wide plug-ins keep BizPlug's own colours.
+A BizPlug plugin shows its menu, forms and results in ChatGPT as a **card**. A card theme sets the card's colours, and may decorate it with bands, stickers and motion. A business picks one in the BizPlug portal when it adds a plugin, or later on its plugin's page; without one, the card uses the standard look (soft grey on dark navy), or the business's own colours. A theme changes only the colours, never what the plugin does, so it works on every plugin version. The industry-wide plugins keep BizPlug's own colours.
 
 This page is generated with the rest of the repository, so please do not edit it by hand. The theme files in `themes/` are the exception: that is where a new theme is added (below).
 
@@ -33,7 +33,7 @@ This page is generated with the rest of the repository, so please do not edit it
 | [Urban Living](themes/urban-living.json) | `urban-living` | 1.0.0 | Magenta to rose on charcoal plum, the colours of the Urban Living Festival's site, with a London sunset band. For hospitality and real estate events. | Bart Cant - Rethink Labs | `#f0508f` → `#ff8fb8` on `#17121a` | Header, divider and footer bands, glass tiles, mesh background |
 | [USA](themes/usa.json) | `usa` | 1.0.0 | Soft red to sky blue on deep navy, after the flag of the United States. For businesses and tourism bureaus there. | Bart Cant - Rethink Labs | `#fca5a5` → `#93c5fd` on `#0a1a3a` | Header, divider and footer bands, 3 stickers, animated |
 
-Each theme is in `themes/<id>.json`. The built-in ones are also in [`source/card-themes.ts`](source/card-themes.ts); the others were added here by pull request, and the BizPlug portal and plug-in server read them from this repository's `main` branch.
+Each theme is in `themes/<id>.json`. The built-in ones are also in [`source/card-themes.ts`](source/card-themes.ts); the others were added here by pull request, and the BizPlug portal and plugin server read them from this repository's `main` branch.
 
 ## What a theme is
 
@@ -122,10 +122,10 @@ Theme files are the one part of this repository you change directly: add your th
 3. See it on the real card: `npx tsx themes/preview.ts themes/<id>.json` writes the sample businesses' cards in your colours, in dark and light mode, and prints where. Open them in a browser at about 680 and 390 px wide and take a screenshot.
 4. Open a pull request that adds only that file, with your screenshot. The **Check card themes** workflow runs the same check on it.
 5. The BizPlug team looks at it on real cards, in dark and light mode, and may suggest changes in the pull request.
-6. Once it is merged into `main`, the theme is listed in the [BizPlug marketplace](https://www.bizplug.ai/marketplace) within about fifteen minutes and is in the theme list of every business's plug-in, with no release needed, and it is listed on this page after the next update. Removing the file removes it from the portal: a business that picked it gets its standard look again.
+6. Once it is merged into `main`, the theme is listed in the [BizPlug marketplace](https://www.bizplug.ai/marketplace) within about fifteen minutes and is in the theme list of every business's plugin, with no release needed, and it is listed on this page after the next update. Removing the file removes it from the portal: a business that picked it gets its standard look again.
 
 Not on GitHub, or prefer not to open a pull request? Use the [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml) form instead, with the JSON and the check's output, and the team adds the file for you.
 
-Everything else in this repository is generated from the BizPlug website, so a theme's pull request changes nothing outside `themes/<id>.json`. Plug-ins and menu layouts are contributed by pull request too, in `community/`: see [Contribute](README.md#contribute-plug-ins-themes-and-layouts).
+Everything else in this repository is generated from the BizPlug website, so a theme's pull request changes nothing outside `themes/<id>.json`. Plugins and menu layouts are contributed by pull request too, in `community/`: see [Contribute](README.md#contribute-plugins-themes-layouts-and-industries).
 
 Questions: info@bizplug.ai.

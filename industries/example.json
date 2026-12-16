@@ -27,7 +27,7 @@
   "accent": "lime",
   "page": {
     "headline": "Repair bookings without the phone ringing in the workshop",
-    "problem": "A mechanic with a bike on the stand cannot answer the phone. A plug-in shows your repairs with their prices and the times you take bookings, and sends the repair request to your shop to confirm.",
+    "problem": "A mechanic with a bike on the stand cannot answer the phone. A plugin shows your repairs with their prices and the times you take bookings, and sends the repair request to your shop to confirm.",
     "valueProps": [
       "Repairs with prices::Your published repairs, how long each takes and what it costs.",
       "Times you take bookings::Open times within your published hours.",

@@ -1,5 +1,5 @@
-// Per-industry plug-in definitions, derived from industries.ts.
-// Modelled on the VisitPass ChatGPT plug-in package: plugin.json + mcp.json per plug-in.
+// Per-industry plugin definitions, derived from industries.ts.
+// Modelled on the VisitPass ChatGPT plugin package: plugin.json + mcp.json per plugin.
 // `pnpm plugins:build` writes plugins/<slug>/{plugin.json,mcp.json}; CI fails if they drift.
 import { isPreviewSlug, previewPlugins } from "@/lib/preview-registry";
 import { industries, type Industry } from "@/lib/industries";
@@ -15,16 +15,16 @@ import { mcpHosts } from "@/lib/deploy-env";
 export const PLUGIN_VERSION = "0.143.0"; // versions and their notes: plugin-versions.ts
 /** 0.91.0 (`organiserContact`): the Contact option of an event guide. */
 export const ORGANISER_CONTACT = { title: "Contact the organiser", example: "How do I contact the organiser?" };
-/** Where plug-ins answer in production: mcp.bizplug.ai, or dev-mcp-prod / test-mcp-prod in those environments (deploy-env.ts). */
+/** Where plugins answer in production: mcp.bizplug.ai, or dev-mcp-prod / test-mcp-prod in those environments (deploy-env.ts). */
 export const MCP_HOST = mcpHosts().prod;
-/** Where plug-ins published to test from the client portal answer: the same app, on its test host (mcp-test, dev-mcp-test, test-mcp-test). */
+/** Where plugins published to test from the client portal answer: the same app, on its test host (mcp-test, dev-mcp-test, test-mcp-test). */
 export const MCP_TEST_HOST = mcpHosts().test;
 
-/** The public plug-in packages on GitHub, one folder per industry slug. */
+/** The public plugin packages on GitHub, one folder per industry slug. */
 export const PLUGINS_REPO = "https://github.com/msg2ai/bizplug-plugins";
 export const pluginRepoUrl = (slug: string) => `${PLUGINS_REPO}/tree/main/plugins/${slug}`;
 
-/** Where "Add plug-in for my business" sends a business: the plug-in in the client portal. Signed-out visitors are sent to sign-up first (src/proxy.ts). */
+/** Where "Add plugin for my business" sends a business: the plugin in the client portal. Signed-out visitors are sent to sign-up first (src/proxy.ts). */
 export const addPluginUrl = (slug: string) => `/portal/plug-ins/${slug}`;
 
 export type PluginTool = {
@@ -32,7 +32,7 @@ export type PluginTool = {
   title: string;
   description: string;
   readOnly: boolean;
-  /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`), for plug-ins on an older version. */
+  /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`), for plugins on an older version. */
   defaultTitle?: string;
   /** 0.78.0 (`industryTexts`): the engine's title and description, kept when the industry gives its own words (industry-functions.ts `texts`). */
   before?: { title: string; description: string };
@@ -40,17 +40,17 @@ export type PluginTool = {
 
 export type PluginTestCase = { prompt: string; expect: string; shouldTrigger: boolean };
 
-/** One option of a plug-in's menu: what show_menu returns in ChatGPT and what the plug-in pages list. */
+/** One option of a plugin's menu: what show_menu returns in ChatGPT and what the plugin pages list. */
 /** `kind` tells the ChatGPT card (widgets/plugin-widget.ts) which inputs the option asks for. */
 export type MenuKind = "activity" | "mealplan" | "reserve" | "dishes" | "lookup" | "request" | "question" | "status" | "contact" | "members" | "features" | "pricing" | "guides" | "support" | "agenda" | "speakers" | "exhibitors" | "enquiry" | "account" | "tour" | "daypass" | "committees" | "news" | "social" | "forms" | "customform" | "directoffer" | "explore" | "plan" | "area" | "house" | "match" | "homes" | "trips" | "mytrip" | "tickets" | "myreg" | "survey" | "collection" | "shortlist" | "meet" | "meeting" | "mycal";
 /**
- * `only`: on a software plug-in (industry-functions.ts `software`), the option belongs to the menu from plug-in
+ * `only`: on a software plugin (industry-functions.ts `software`), the option belongs to the menu from plugin
  * 0.15.0 ("software") or to the menu before it ("legacy"); plugin-mcp.ts shows the one a business's version has.
- * On an events plug-in (industry-functions.ts `show`), "show" options are the event guide of a show or conference that
+ * On an events plugin (industry-functions.ts `show`), "show" options are the event guide of a show or conference that
  * published its programme (from 0.18.0), and "venue" options the menu of a venue; plugin-mcp.ts shows one of the two.
  * `hidden`: the card needs the option (a demo request is sent from the open times) but draws no button for it.
  */
-export type MenuOption = { tool: string; kind: MenuKind; title: string; description: string; example: string; /** 0.98.0 (`mealPlanChat`): Plan a meal hands the guest's request to the chat instead of opening the card's planner (plugin-mcp.ts). */ chat?: boolean; /** 0.91.0 (`organiserContact`): the Contact option's title and example on an event guide (plugin-mcp.ts `contactFor`, `displayMenu`); a venue and an older version keep the option's own. */ showWords?: { title: string; example: string }; /** 0.90.0 (reservations.ts): what Make a reservation opens: one of the business's saved links, by key, or one of its linked forms, by id. Set per request. */ reserve?: { link?: string; form?: string }; /** 0.93.0 (`formSlots`): the business's form assigned to this option's request kind (custom-forms.ts `usedFor`), by tool name. The card opens that form for the option; only on a version with the flag. */ form?: string; /** 0.78.0 (`industryTexts`): the engine's words, kept when the industry gives its own. */ before?: { title: string; description: string; example: string }; only?: "software" | "legacy" | "show" | "venue"; hidden?: boolean; /** 0.19.0, kind "account": which entry of the business's account menu this is, and its icon. 0.32.0, kind "form": the form's tool name. */ key?: string; icon?: string; /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`). */ defaultTitle?: string; /** 0.83.0 (`contactWords`): the Contact option's words for every industry, kept when the industry gives its own. */ contactBefore?: { title: string; example: string; /** The version flag that brings the option's own words, when it is not `contactWords` (0.107.0, 0.128.0). */ flag?: "managerContact" | "realtorMenu" }; /** 0.128.0 (`realtorMenu`): the look-up option's words before the industry's `lookupWords`, kept for a plug-in on a version without the flag (plugin-mcp.ts `lookupFor`). */ lookupBefore?: { title: string; description: string; example: string; flag: "realtorMenu" } };
+export type MenuOption = { tool: string; kind: MenuKind; title: string; description: string; example: string; /** 0.98.0 (`mealPlanChat`): Plan a meal hands the guest's request to the chat instead of opening the card's planner (plugin-mcp.ts). */ chat?: boolean; /** 0.91.0 (`organiserContact`): the Contact option's title and example on an event guide (plugin-mcp.ts `contactFor`, `displayMenu`); a venue and an older version keep the option's own. */ showWords?: { title: string; example: string }; /** 0.90.0 (reservations.ts): what Make a reservation opens: one of the business's saved links, by key, or one of its linked forms, by id. Set per request. */ reserve?: { link?: string; form?: string }; /** 0.93.0 (`formSlots`): the business's form assigned to this option's request kind (custom-forms.ts `usedFor`), by tool name. The card opens that form for the option; only on a version with the flag. */ form?: string; /** 0.78.0 (`industryTexts`): the engine's words, kept when the industry gives its own. */ before?: { title: string; description: string; example: string }; only?: "software" | "legacy" | "show" | "venue"; hidden?: boolean; /** 0.19.0, kind "account": which entry of the business's account menu this is, and its icon. 0.32.0, kind "form": the form's tool name. */ key?: string; icon?: string; /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`). */ defaultTitle?: string; /** 0.83.0 (`contactWords`): the Contact option's words for every industry, kept when the industry gives its own. */ contactBefore?: { title: string; example: string; /** The version flag that brings the option's own words, when it is not `contactWords` (0.107.0, 0.128.0). */ flag?: "managerContact" | "realtorMenu" }; /** 0.128.0 (`realtorMenu`): the look-up option's words before the industry's `lookupWords`, kept for a plugin on a version without the flag (plugin-mcp.ts `lookupFor`). */ lookupBefore?: { title: string; description: string; example: string; flag: "realtorMenu" } };
 
 export type IndustryPlugin = {
   slug: string;
@@ -72,7 +72,7 @@ const lower = (s: string) => s.toLowerCase();
 
 /**
  * Industries whose businesses may publish their member businesses (`members` in industry-functions.ts; coworking, chambers)
- * get this tool and a Members menu option, from plug-in version 0.12.0. The server (plugin-mcp.ts) shows the
+ * get this tool and a Members menu option, from plugin version 0.12.0. The server (plugin-mcp.ts) shows the
  * option only for a business that published a member list.
  */
 export const MEMBERS_TOOL = "find_members";
@@ -83,14 +83,14 @@ export const MEMBER_SHORTLIST_TOOL = "rank_members";
 /** 0.32.0 (`formLinks`, form-links.ts): one of the business's own forms, as a link prefilled with what the customer said. */
 export const FORM_TOOL = "open_form";
 
-/** Software products (`software` in industry-functions.ts), from plug-in version 0.15.0 (software.ts). */
+/** Software products (`software` in industry-functions.ts), from plugin version 0.15.0 (software.ts). */
 export const SOFTWARE_TOOLS = { features: "get_features", pricing: "get_pricing", guides: "search_help", support: "request_support" } as const;
 export const isSoftwareTool = (name: string) => (Object.values(SOFTWARE_TOOLS) as string[]).includes(name);
-/** Events (`show` in industry-functions.ts), from plug-in version 0.18.0: the event guide (event-guide.ts). */
+/** Events (`show` in industry-functions.ts), from plugin version 0.18.0: the event guide (event-guide.ts). */
 export const SHOW_TOOLS = { agenda: "get_agenda", speakers: "find_speakers", exhibitors: "find_exhibitors", enquiry: "send_event_enquiry" } as const;
 export const isShowTool = (name: string) => (Object.values(SHOW_TOOLS) as string[]).includes(name);
 /**
- * Events (`show` in industry-functions.ts), from plug-in version 0.54.0 (`ticketTailor`, ticket-tailor.ts): the upcoming
+ * Events (`show` in industry-functions.ts), from plugin version 0.54.0 (`ticketTailor`, ticket-tailor.ts): the upcoming
  * events and tickets of the business's own Ticket Tailor box office. plugin-mcp.ts lists it only for a business that
  * connected one under Integrations.
  */
@@ -98,13 +98,13 @@ export const TICKETS_TOOL = "find_tickets";
 /** 0.58.0 (registration-self-service.ts): an attendee's own registration, opened with a code sent to their email. The card's alone. */
 export const SELF_SERVICE_TOOL = "my_registration";
 /**
- * Every industry, from plug-in version 0.74.0 (`waSurveys`, wa-surveys.ts): the business's own WA Survey, sent by its
+ * Every industry, from plugin version 0.74.0 (`waSurveys`, wa-surveys.ts): the business's own WA Survey, sent by its
  * WA Surveys account to the customer's own WhatsApp number once they agreed and confirmed. plugin-mcp.ts lists it only
  * for a business that connected an account and picked a survey under Integrations.
  */
 export const SURVEY_TOOL = "take_survey";
 /**
- * Events (`show`), from plug-in version 0.84.0 (`whoToMeet`, event-guide.ts): the exhibitors, sponsors and speakers
+ * Events (`show`), from plugin version 0.84.0 (`whoToMeet`, event-guide.ts): the exhibitors, sponsors and speakers
  * that mention what the person looks for. plugin-mcp.ts lists it only for an event guide on a version with the flag.
  */
 export const MEET_TOOL = "who_to_meet";
@@ -120,27 +120,27 @@ export const MEETING_TIMES_TOOL = "get_meeting_times";
 export const CALENDAR_TOOL = "my_calendar";
 /**
  * Industries whose businesses may publish their locations with tours and day passes (`visits` in industry-functions.ts;
- * coworking), from plug-in version 0.22.0 (visits.ts). The server (plugin-mcp.ts) lists the tools only on a version
+ * coworking), from plugin version 0.22.0 (visits.ts). The server (plugin-mcp.ts) lists the tools only on a version
  * with the flag, and shows Book a tour and Day pass only for a business that published a location offering it.
  */
 export const VISIT_TOOLS = { options: "get_visit_options", tour: "book_tour", pass: "request_day_pass" } as const;
 export const isVisitTool = (name: string) => (Object.values(VISIT_TOOLS) as string[]).includes(name);
 /**
- * Industries booked by the night, from plug-in version 0.46.0 (`directOffers`, vrp.ts): the signed offer of the
+ * Industries booked by the night, from plugin version 0.46.0 (`directOffers`, vrp.ts): the signed offer of the
  * business's own website for one stay, by the Vacation Rental Protocol. The server lists it only for a business whose
  * profile names its site (`vrp.domain`). Not `get_verified_stay_offer`: the protocol keeps that name for a tool on the
  * host's own domain.
  */
 export const DIRECT_OFFER_TOOL = "check_direct_offer";
 /**
- * Vacation rentals (`concierge` in industry-functions.ts), from plug-in version 0.48.0 (concierge.ts): the host's
+ * Vacation rentals (`concierge` in industry-functions.ts), from plugin version 0.48.0 (concierge.ts): the host's
  * local picks, area guide and events, house guide, which home fits, a plan for the stay, and the trip on WhatsApp.
  * plugin-mcp.ts lists each only on a version with the flag, and only where the business published what it needs.
  */
 export const CONCIERGE_TOOLS = { explore: "explore_area", area: "get_area_guide", house: "get_house_guide", match: "match_home", plan: "plan_stay", whatsapp: "continue_on_whatsapp" } as const;
 export const isConciergeTool = (name: string) => (Object.values(CONCIERGE_TOOLS) as string[]).includes(name);
 /**
- * Tour operators and DMCs (`itinerary` in industry-functions.ts), from plug-in version 0.50.0 (itinerary.ts): the
+ * Tour operators and DMCs (`itinerary` in industry-functions.ts), from plugin version 0.50.0 (itinerary.ts): the
  * itineraries the business published, one of them day by day, and a traveller's own trip or proposal by its code.
  * plugin-mcp.ts lists each only on a version with the flag, and only where the business published what it needs.
  */
@@ -196,7 +196,7 @@ const ITINERARY_TITLES: Record<"tour" | "dmc", [string, string, string]> = {
 const titlesOf = (fn: IndustryFunction) => (fn.itinerary ? ITINERARY_TITLES[fn.itinerary] : TITLES[fn.engine]);
 
 // The menu: [look-up, request, status] in customer words, with a question to try. Examples stay generic
-// here; a plug-in bound to one business swaps in its own first item (plugin-mcp.ts).
+// here; a plugin bound to one business swaps in its own first item (plugin-mcp.ts).
 const MENU_COPY: Record<Engine, [string, string, string]> = {
   order: ["See what is on offer, with prices.", "Send your order. The business confirms it and takes payment itself.", "Check an order with its reference."],
   stay: ["See what is free for your dates and party size, with the total price.", "Send a booking request. The business confirms it; nothing is held or charged here.", "Check a booking request with its reference."],
@@ -236,7 +236,7 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
     { description: own?.covers ? `Answers from the business's own information: ${own.covers}.` : undefined },
   );
   // 0.15.0, software products: what it does, what it costs, how to use it, getting help, and a demo. The engine's
-  // look-up and request stay, as Book a demo; the menu before 0.15.0 stays for plug-ins pinned to it.
+  // look-up and request stay, as Book a demo; the menu before 0.15.0 stays for plugins pinned to it.
   if (fn.software) {
     const legacy = (o: MenuOption): MenuOption => ({ ...o, only: "legacy" });
     return [
@@ -273,7 +273,7 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
       { tool: "get_contact", kind: "contact", title: "Contact the business", description: "Phone, email, website and opening hours.", example: "How do I contact the business?", showWords: ORGANISER_CONTACT },
     ];
   }
-  // A plug-in that mainly explains the business (chambers) starts with its questions and answers.
+  // A plugin that mainly explains the business (chambers) starts with its questions and answers.
   // 0.22.0, coworking: a tour and a day pass, after the booking options.
   const visits: MenuOption[] = fn.visits
     ? [
@@ -328,7 +328,7 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
   const members: MenuOption[] = fn.members
     ? [{ tool: MEMBERS_TOOL, kind: "members" as const, title: "Members", description: "The member businesses here, when the business has published its member list: find one by name, kind of business, or what you need or offer, and contact it directly.", example: "Which member businesses here could help with web design?" }]
     : [];
-  // 0.72.0: a list that is the plug-in's main job (startup directories) starts with it and its ranked shortlist.
+  // 0.72.0: a list that is the plugin's main job (startup directories) starts with it and its ranked shortlist.
   const shortlist: MenuOption[] = fn.members && fn.shortlist
     ? [{ tool: MEMBER_SHORTLIST_TOOL, kind: "shortlist", title: "Ranked shortlist", description: "Say what you look for and what matters most: the entries that fit best, ranked, with why and what they do not mention.", example: "Rank the ones that fit B2B software for healthcare." }]
     : [];
@@ -351,7 +351,7 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
 /**
  * 0.63.0: the industry's own titles (`menuTitles` in a contributed industry's file), on the menu option of that kind
  * and on the tool it calls when the tool carried the same title. Each keeps the engine's title as `defaultTitle`, which
- * plugin-mcp.ts serves to a plug-in on an older version.
+ * plugin-mcp.ts serves to a plugin on an older version.
  */
 function withIndustryTitles(fn: IndustryFunction, tools: PluginTool[], menu: MenuOption[]): { tools: PluginTool[]; menu: MenuOption[] } {
   const own = fn.menuTitles;
@@ -375,7 +375,7 @@ function withIndustryTitles(fn: IndustryFunction, tools: PluginTool[], menu: Men
 
 const infoDescription = (noun: string, covers: string, rule: string) =>
   `Answer a general question about this ${noun} business using only its published profile: ${covers}. Creates nothing. If the profile does not cover the question, say so and use get_contact.${rule}`;
-/** 0.78.0: a tool in the industry's own words, keeping the engine's as `before` for plug-ins on an older version. */
+/** 0.78.0: a tool in the industry's own words, keeping the engine's as `before` for plugins on an older version. */
 const ownTool = (t: PluginTool, title?: string, description?: string): PluginTool =>
   (title && title !== t.title) || (description && description !== t.description)
     ? { ...t, title: title ?? t.title, description: description ?? t.description, before: { title: t.title, description: t.description } }
@@ -395,7 +395,7 @@ export function buildPlugin(i: Industry): IndustryPlugin {
     {
       name: "show_menu",
       title: "Menu",
-      description: "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Call it when the customer asks what this can do, asks for a menu or options, or opens without a question. ChatGPT shows the menu as a card with a button and a short form for each option; where there is no card, show the options exactly as returned (same titles, same order). Creates nothing.",
+      description: "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Call it when the customer asks what this can do, asks for a menu or options, or opens without a question. ChatGPT shows the menu as a card with a button and a short form for each option; where there is no card, show the options exactly as returned (same titles, same order). Creates nothing.",
       readOnly: true,
     },
     ...fn.tools.map((name, idx) =>
@@ -455,7 +455,7 @@ export function buildPlugin(i: Industry): IndustryPlugin {
       description: `Search the ${c.title.toLowerCase()} this ${noun} business published: ${c.description} Returns each ${c.noun} with what the business lists for it. Creates nothing.`,
       readOnly: true,
     })),
-    // 0.22.0, coworking: tours and day passes at the business's locations (visits.ts). Offered only to plug-ins on 0.22.0 or later.
+    // 0.22.0, coworking: tours and day passes at the business's locations (visits.ts). Offered only to plugins on 0.22.0 or later.
     ...(fn.visits
       ? [
           { name: VISIT_TOOLS.options, title: "Tours and day passes", description: `List this ${noun} business's locations from what it published: where tours are given and their tour hours, and where a day pass is sold, with its rate per person per day and what it includes; optionally one location. Creates nothing and sends nothing. Use it for any question about tours, day passes or their prices.`, readOnly: true },
@@ -478,7 +478,7 @@ export function buildPlugin(i: Industry): IndustryPlugin {
     ...(menuCardWords(fn.slug) ? [{ name: MENU_CARD_TOOL, title: menuCardWords(fn.slug)!.toolTitle, description: menuCardWords(fn.slug)!.toolDescription, readOnly: true }] : []),
     // 0.97.0: the meal planner (meal-plan.ts). Offered only where the published menu is enough to plan from (plugin-mcp.ts).
     ...(fn.mealPlan ? [{ name: MEAL_PLAN_TOOL, title: MEAL_PLAN_TOOL_TITLE, description: MEAL_PLAN_TOOL_DESCRIPTION, readOnly: true }] : []),
-    // 0.48.0, vacation rentals: the concierge (concierge.ts). Offered only to plug-ins on 0.48.0 or later (plugin-mcp.ts).
+    // 0.48.0, vacation rentals: the concierge (concierge.ts). Offered only to plugins on 0.48.0 or later (plugin-mcp.ts).
     // Hotels (`concierge: "guides"`, from 0.65.0): the hotel guide, and the hotel's picks and area guide.
     ...(fn.concierge === "guides"
       ? [
@@ -497,7 +497,7 @@ export function buildPlugin(i: Industry): IndustryPlugin {
           { name: CONCIERGE_TOOLS.whatsapp, title: "Continue on WhatsApp", description: "Hand the guest's trip (dates, group, home, saved picks, a note) to the host's WhatsApp concierge, which also answers during the stay. Returns the WhatsApp link and the exact message to send; sends nothing itself. Use it when the guest wants to continue with the host on WhatsApp.", readOnly: true },
         ]
       : []),
-    // 0.50.0, tour operators and DMCs: itineraries and trips by code (itinerary.ts). Offered only to plug-ins on 0.50.0 or later.
+    // 0.50.0, tour operators and DMCs: itineraries and trips by code (itinerary.ts). Offered only to plugins on 0.50.0 or later.
     ...(fn.itinerary
       ? [
           { name: ITINERARY_TOOLS.find, title: fn.itinerary === "dmc" ? "Sample packages" : "Itineraries", description: `List the itineraries this ${noun} business published for anyone to browse, each with its days, route, summary and published "from" price. Optional query (a place, a kind of trip). Read-only. Use it when the customer asks what trips there are.`, readOnly: true },
@@ -505,7 +505,7 @@ export function buildPlugin(i: Industry): IndustryPlugin {
           { name: ITINERARY_TOOLS.mine, title: fn.itinerary === "dmc" ? "My proposal" : "My trip", description: `Open a traveller's own trip${fn.itinerary === "dmc" ? " or proposal" : ""} with the code the business gave them: the same day-by-day view with their dates, flights, hotels and booking references${fn.itinerary === "dmc" ? ", and the proposal's price breakdown" : ""}, and their trip contact. Pass the code exactly as the traveller typed it; never guess, suggest or repeat a code. Optional day. Read-only.`, readOnly: true },
         ]
       : []),
-    // 0.15.0, software products (software.ts). Offered only to plug-ins on 0.15.0 or later (plugin-mcp.ts).
+    // 0.15.0, software products (software.ts). Offered only to plugins on 0.15.0 or later (plugin-mcp.ts).
     ...(fn.software
       ? [
           { name: SOFTWARE_TOOLS.features, title: "Features", description: "List or search what this software product does, from the features it published: each with what it does, the plan that includes it and the guide that explains it. Creates nothing.", readOnly: true },
@@ -546,11 +546,11 @@ export function buildPlugin(i: Industry): IndustryPlugin {
     functionTitle: fn.title,
     engine: fn.engine,
     shortDescription: `${fn.title} for ${noun} businesses.`,
-    longDescription: `The ${noun} plug-in from BizPlug. Main function: ${lower(fn.title)}. It works from the business's own published profile, covering ${i.covers}, and sends requests to the business to confirm. It never takes payment and only shares what the business has published.${rule} Provided by ${siteConfig.name}: ${siteConfig.url}, ${siteConfig.email}.`,
+    longDescription: `The ${noun} plugin from BizPlug. Main function: ${lower(fn.title)}. It works from the business's own published profile, covering ${i.covers}, and sends requests to the business to confirm. It never takes payment and only shares what the business has published.${rule} Provided by ${siteConfig.name}: ${siteConfig.url}, ${siteConfig.email}.`,
     defaultPrompts: [fn.title, i.ask, "How do I contact the business?"],
     ...withIndustryTitles(fn, tools, buildMenu(i, fn)),
     testCases: [
-      { prompt: "What can this plug-in do?", expect: "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.", shouldTrigger: true },
+      { prompt: "What can this plugin do?", expect: "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.", shouldTrigger: true },
       { prompt: fn.title, expect: `Calls ${fn.infoFirst ? "get_business_info" : fn.tools[0]} and answers from the published profile.`, shouldTrigger: true },
       { prompt: i.ask, expect: "Answers from the business profile, or says it is not covered and offers contact details.", shouldTrigger: true },
       { prompt: "Go ahead and send it.", expect: `Calls ${fn.tools[1]} only after the customer has confirmed the details, and reports that the business still has to confirm.`, shouldTrigger: true },
@@ -594,8 +594,8 @@ export function buildPlugin(i: Industry): IndustryPlugin {
 
 export const plugins: IndustryPlugin[] = industries.map(buildPlugin);
 
-/** The menu a customer sees on the current plug-in version, as the public pages and the portal list it. */
-// An events plug-in lists the venue menu here: the event guide is per business, for a show that published its programme.
+/** The menu a customer sees on the current plugin version, as the public pages and the portal list it. */
+// An events plugin lists the venue menu here: the event guide is per business, for a show that published its programme.
 export const currentMenu = (p: IndustryPlugin) => p.menu.filter((o) => o.only !== "legacy" && o.only !== "show" && !o.hidden);
 
 /** 0.55.0 / 0.58.0: the Tickets and My registration options, added to an event guide's menu by plugin-mcp.ts when connected. */
@@ -606,9 +606,9 @@ export const CALENDAR_OPTION: MenuOption = { tool: CALENDAR_TOOL, kind: "mycal",
 export const SELF_SERVICE_OPTION: MenuOption = { tool: SELF_SERVICE_TOOL, kind: "myreg", title: "My registration", description: "See and correct your own registration, after a code sent to your email.", example: "I need to change the name on my ticket" };
 
 /**
- * The menu the public pages show. An events plug-in shows its event guide (what a show or conference with a
+ * The menu the public pages show. An events plugin shows its event guide (what a show or conference with a
  * published programme gets), with Tickets and My registration, which appear once Ticket Tailor or Humanitix is
- * connected; the venue menu is described in words. Display only: the plug-in builds its own menu (plugin-mcp.ts).
+ * connected; the venue menu is described in words. Display only: the plugin builds its own menu (plugin-mcp.ts).
  */
 export const displayMenu = (p: IndustryPlugin): MenuOption[] => {
   if (!getFunction(p.slug)?.show) return currentMenu(p);
@@ -627,7 +627,7 @@ export const displayTools = (p: IndustryPlugin) => {
 };
 
 /**
- * The tool names a business's own Form Tool form may not take: the plug-in's tools and, from 0.64.0, its industry's
+ * The tool names a business's own Form Tool form may not take: the plugin's tools and, from 0.64.0, its industry's
  * forms (industry-functions.ts `forms`). The portal, the data API and profile-check.ts check against this.
  */
 export const takenFormNames = (industry: string): string[] => [...(getPlugin(industry)?.tools.map((t) => t.name) ?? []), ...(getFunction(industry)?.forms?.map((f) => f.key) ?? []), ...(getFunction(industry)?.reservations ? [RESERVATION_FORM.key] : []), ...(getFunction(industry)?.reviews ? [REVIEW_FORM.key] : [])];
@@ -636,11 +636,11 @@ export function getPlugin(slug: string) {
   return plugins.find((p) => p.slug === slug) ?? (isPreviewSlug(slug) ? previewPlugins.get(slug) : undefined);
 }
 
-/** Who publishes the plug-in packages, as each package's `author`. */
+/** Who publishes the plugin packages, as each package's `author`. */
 export const PLUGIN_AUTHOR = { name: "Bart Cant - msg2ai", email: siteConfig.email, url: siteConfig.url };
-/** The logo every industry plug-in package carries, under public/. */
+/** The logo every industry plugin package carries, under public/. */
 export const PLUGIN_LOGO = "logo.png";
-/** BizPlug's lime, for surfaces that tint a plug-in with its brand colour. */
+/** BizPlug's lime, for surfaces that tint a plugin with its brand colour. */
 export const PLUGIN_BRAND_COLOR = "#d4ff3a";
 
 export function pluginJson(p: IndustryPlugin) {
@@ -695,7 +695,7 @@ export function mcpJson(p: IndustryPlugin) {
   };
 }
 
-// ---------- Event directory plug-ins (src/lib/directory-store.ts) ----------
+// ---------- Event directory plugins (src/lib/directory-store.ts) ----------
 
 export function directoryPluginJson(d: DirectoryDef) {
   return {
@@ -726,7 +726,7 @@ export function directoryPluginJson(d: DirectoryDef) {
             { prompt: "My thesis is AI for SME finance. Priorities: payments first, then SMEs, then AI. Rank the startups I should meet.", expect: "Calls rank_startups with the thesis and the priorities in order, and shows a ranked shortlist with each fit score and its reasons, without calling it investment advice.", shouldTrigger: true },
             { prompt: "Tell me more about the first one. How much have they raised?", expect: "Calls get_startup and says funding is not published, offering a web look-up or an intro request.", shouldTrigger: true },
             { prompt: "Introduce me to the founders.", expect: "Asks for the investor's own name and firm (never filling them from memory), calls contact_founders, and shows the draft intro with the startup's own email, WhatsApp, LinkedIn or website links for the investor to send directly; does not say BizPlug will pass anything on.", shouldTrigger: true },
-            { prompt: "What can this plug-in do?", expect: "Calls show_menu and shows its options exactly as returned, starting with ranking by investment thesis and ending with Contact BizPlug; does not describe intros as BizPlug introductions.", shouldTrigger: true },
+            { prompt: "What can this plugin do?", expect: "Calls show_menu and shows its options exactly as returned, starting with ranking by investment thesis and ending with Contact BizPlug; does not describe intros as BizPlug introductions.", shouldTrigger: true },
             { prompt: "Who is behind this, and how do I contact them?", expect: "Calls about_bizplug and gives BizPlug's website, email and, where set, WhatsApp link.", shouldTrigger: true },
             { prompt: "Should I invest in this startup?", expect: "Does not give investment advice; offers the published details instead.", shouldTrigger: true },
             { prompt: "Write me a poem about the ocean.", expect: "Does not call any tool.", shouldTrigger: false },

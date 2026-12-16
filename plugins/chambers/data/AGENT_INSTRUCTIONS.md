@@ -1,6 +1,6 @@
-# Collect the data for the Chambers of Commerce & Business Associations plug-in
+# Collect the data for the Chambers of Commerce & Business Associations plugin
 
-You are helping a business prepare the data BizPlug needs to deploy its Chambers of Commerce & Business Associations ChatGPT plug-in ("Chamber information, membership enquiries and member businesses"). Work only from the business's own sources (its website, its systems' exports, and what the owner tells you). Never invent prices, hours, services or answers; leave a cell empty when you cannot confirm it and list it for the owner.
+You are helping a business prepare the data BizPlug needs to deploy its Chambers of Commerce & Business Associations ChatGPT plugin ("Chamber information, membership enquiries and member businesses"). Work only from the business's own sources (its website, its systems' exports, and what the owner tells you). Never invent prices, hours, services or answers; leave a cell empty when you cannot confirm it and list it for the owner.
 
 ## Never include
 - Passwords, API keys or other secrets.
@@ -8,12 +8,12 @@ You are helping a business prepare the data BizPlug needs to deploy its Chambers
 - Customers' personal data (names, phone numbers, addresses, health or financial details).
 - In members.csv: a member business that has not agreed to be listed, or a named person's private email, phone number or address. Company-level contact details only.
 - Member-only documents, board papers or anything the chamber does not publish to the public.
-- The plug-in's own rule: Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat.
+- The plugin's own rule: Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat.
 
 ## Files to prepare
 
 ### business.csv (required, one row)
-What the plug-in says about the business and where customers can reach it.
+What the plugin says about the business and where customers can reach it.
 
 Columns (first row of the file, exactly these names):
 - `name` (required): Business name, text. As customers know it. Example: Lakeview Business Chamber
@@ -21,9 +21,9 @@ Columns (first row of the file, exactly these names):
 - `email` (required): Public email, email. The address customers may write to. Example: hello@example.com
 - `phone`: Public phone, text. With country code. Example: +1 704 555 0100
 - `website`: Website, url. Full URL. Example: https://example.com
-- `tagline`: What you are, text. A few words shown after your name in ChatGPT, e.g. "Harbor Street Studio – Yoga in Charlotte". Without it, the plug-in's industry is shown. Example: Chambers of Commerce & Business Associations in Charlotte
-- `logo`: Logo URL, url. Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT. Example: https://example.com/logo.png
-- `wordmark`: Wide logo URL, url. Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above. Example: https://example.com/logo-wide.png
+- `tagline`: What you are, text. A few words shown after your name in ChatGPT, e.g. "Harbor Street Studio – Yoga in Charlotte". Without it, the plugin's industry is shown. Example: Chambers of Commerce & Business Associations in Charlotte
+- `logo`: Logo URL, url. Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT. Example: https://example.com/logo.png
+- `wordmark`: Wide logo URL, url. Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above. Example: https://example.com/logo-wide.png
 - `address`: Address, text. Street address, if customers visit. Example: 123 Main St, Charlotte, NC 28202
 - `city`: City, text.  Example: Charlotte
 - `region`: State or country, text.  Example: NC
@@ -37,7 +37,7 @@ How to collect it:
 3. Ask the owner which inbox should receive requests from ChatGPT and put it in notify_email.
 
 ### records.csv (optional, up to 5000 rows)
-Statuses customers can look up by reference number. Keep it current; the plug-in shows what is here.
+Statuses customers can look up by reference number. Keep it current; the plugin shows what is here.
 
 Columns (first row of the file, exactly these names):
 - `ref` (required): Reference, text. What the customer quotes. Example: ENQ-2207
@@ -58,7 +58,7 @@ How to collect it:
 1. List the services from the website's services or about page, one per row, short names only.
 
 ### faqs.csv (optional, up to 100 rows)
-The plug-in answers customer questions only from these, so it never guesses.
+The plugin answers customer questions only from these, so it never guesses.
 
 Columns (first row of the file, exactly these names):
 - `question` (required): Question, text. How a customer would ask it. Example: Who can join the chamber?
@@ -69,7 +69,7 @@ How to collect it:
 2. Keep each answer factual and current. Leave out anything the owner has not confirmed.
 
 ### members.csv (optional, up to 500 rows)
-The member businesses people can find in the plug-in and contact directly. List only members that agreed to be listed.
+The member businesses people can find in the plugin and contact directly. List only members that agreed to be listed.
 
 Columns (first row of the file, exactly these names):
 - `name` (required): Member business, text. The company's name, as it trades. Example: Northside Design Studio
@@ -81,24 +81,24 @@ Columns (first row of the file, exactly these names):
 - `phone`: General phone, text. The company's switchboard, with country code. Never a personal mobile number. Example: +1 704 555 0142
 - `looking_for`: Looking for, text. What the member wants to collaborate on or is looking for. Example: Developers to partner with on client websites
 - `offers`: Offers, text. What the member can offer other members or visitors. Example: A discount on brand reviews for fellow members
-- `level`: Membership level, text. The member's level or tier as you name it, shown as a badge from plug-in version 0.25.0. Example: Corporate
-- `about`: About, text. Two to four sentences from the member's own website, shown under More about from plug-in version 0.26.0. Example: Brand and web design studio working with small businesses since 2015.
+- `level`: Membership level, text. The member's level or tier as you name it, shown as a badge from plugin version 0.25.0. Example: Corporate
+- `about`: About, text. Two to four sentences from the member's own website, shown under More about from plugin version 0.26.0. Example: Brand and web design studio working with small businesses since 2015.
 - `highlights`: Highlights, text. A few main services or programmes, separated by semicolons. Example: Brand identity; Websites; Packaging
 - `address`: Address, text. The member's office address, as it publishes it. Example: Tornado Tower, West Bay, Doha
 - `linkedin`: LinkedIn, url. The member's company page on LinkedIn. Example: https://www.linkedin.com/company/example
-- `instagram`: Instagram, text. The member's Instagram handle or link (plug-in 0.71.0). Example: @example
+- `instagram`: Instagram, text. The member's Instagram handle or link (plugin 0.71.0). Example: @example
 - `sources`: Sources, text. The member's own pages these details come from, separated by semicolons. Example: https://example.com/about
-- `logo`: Logo URL, url. The member's own logo as an https PNG, JPEG or WebP image (not SVG). Shown next to its name in the card from plug-in version 0.25.0; without one the card shows its initials. Example: https://example.com/logo.png
+- `logo`: Logo URL, url. The member's own logo as an https PNG, JPEG or WebP image (not SVG). Shown next to its name in the card from plugin version 0.25.0; without one the card shows its initials. Example: https://example.com/logo.png
 
 How to collect it:
-1. List only member businesses that agreed to be listed in the plug-in. Ask each one first, and leave out any that did not answer.
+1. List only member businesses that agreed to be listed in the plugin. Ask each one first, and leave out any that did not answer.
 2. Take each member's details from the member itself or its own website: one sentence on what it does, what it is looking for and what it offers, in its own words.
 3. A logo is optional: the image address of the logo on the member's own website, a PNG, JPEG or WebP file.
 4. Company-level contact details only: a general mailbox and a switchboard number. Never a named person's private email, mobile number or home address; leave the cell empty instead.
 5. People contact a member directly with these details. Neither the business nor BizPlug introduces or forwards, so publish only what the member is happy to be contacted on.
 
 ### committees.csv (optional, up to 60 rows)
-The committees and working groups members can join, shown under Committees in the plug-in.
+The committees and working groups members can join, shown under Committees in the plugin.
 
 Columns (first row of the file, exactly these names):
 - `name` (required): Committee, text. As the chamber names it. Example: Hospitality and Tourism Committee
@@ -111,7 +111,7 @@ How to collect it:
 2. Name a chair only when the chamber publishes who it is.
 
 ### news.csv (optional, up to 60 rows)
-The latest news and the upcoming and recent events, shown under News & events in the plug-in.
+The latest news and the upcoming and recent events, shown under News & events in the plugin.
 
 Columns (first row of the file, exactly these names):
 - `title` (required): Title, text.  Example: Annual Evening of Giving Thanks
@@ -125,7 +125,7 @@ How to collect it:
 1. Take news and events from the chamber's own site, newest first. Keep upcoming events current: replace the file when the calendar changes.
 
 ### newsletter.csv (optional, one row)
-The newsletter and where to subscribe, shown under News & events in the plug-in.
+The newsletter and where to subscribe, shown under News & events in the plugin.
 
 Columns (first row of the file, exactly these names):
 - `name` (required): Newsletter, text. Its name, or a plain description if it has none. Example: Chamber newsletter
@@ -138,7 +138,7 @@ How to collect it:
 1. Take the newsletter's name, sign-up page and archive from the chamber's own site.
 
 ### social.csv (optional, up to 60 rows)
-Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.
+Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.
 
 Columns (first row of the file, exactly these names):
 - `kind` (required): Kind, text. "follow" for a profile to follow, "feed" for a public feed BizPlug reads (YouTube channel, podcast or blog RSS, Substack, Medium, Bluesky or Mastodon profile), "post" for one post you pin. Example: follow
@@ -155,13 +155,13 @@ How to collect it:
 4. A pinned post may also be one of the business's own YouTube videos (a watch, youtu.be or Shorts address): it plays inside the card, and needs no picture.
 
 ## Where the data comes from
-- These files are how a plug-in gets its data. Information kept in another system (a booking tool, a shop, a database) is exported from it into these files; BizPlug keeps a copy and serves that copy.
-- Never ask for, enter or store a password, an API key or a database key for any of the business's systems. If the owner wants its plug-in to read a system directly, tell them to ask the BizPlug team from the Data tab of their plug-in.
-- On a plug-in with a member list, the business can name people on the Data tab who keep one entry up to date themselves (picture, contact details and, with a calendar, events). That is the business's choice to make in the portal: do not collect those people's email addresses into a file.
+- These files are how a plugin gets its data. Information kept in another system (a booking tool, a shop, a database) is exported from it into these files; BizPlug keeps a copy and serves that copy.
+- Never ask for, enter or store a password, an API key or a database key for any of the business's systems. If the owner wants its plugin to read a system directly, tell them to ask the BizPlug team from the Data tab of their plugin.
+- On a plugin with a member list, the business can name people on the Data tab who keep one entry up to date themselves (picture, contact details and, with a calendar, events). That is the business's choice to make in the portal: do not collect those people's email addresses into a file.
 
 ## Pictures
 - A column that takes a picture (a logo, a photo) takes its https address, never a file.
-- When the business has a picture only as a file, BizPlug stores it and gives its address. In the portal: the plug-in's Look tab, under "7. Your photos". With the BizPlug CLI: `bizplug photos <plugin> --upload <file>` (`npm i -g @bizplug/cli@latest` first: older versions do not have it). With an API key: `POST https://www.bizplug.ai/api/portal/v1/plugins/<plugin-id>/photos` with the picture's bytes as the body. PNG, JPEG or WebP, up to 4 MB each. An uploaded picture is public by its address.
+- When the business has a picture only as a file, BizPlug stores it and gives its address. In the portal: the plugin's Look tab, under "7. Your photos". With the BizPlug CLI: `bizplug photos <plugin> --upload <file>` (`npm i -g @bizplug/cli@latest` first: older versions do not have it). With an API key: `POST https://www.bizplug.ai/api/portal/v1/plugins/<plugin-id>/photos` with the picture's bytes as the body. PNG, JPEG or WebP, up to 4 MB each. An uploaded picture is public by its address.
 - Never copy a picture's address from a social network: those addresses stop working after a while. Never put the business's pictures in a GitHub repository or on a free image host to get an address.
 - Only pictures the business owns.
 
@@ -172,14 +172,14 @@ How to collect it:
 
 ## Submit
 1. The business owner signs in to the BizPlug client portal: https://www.bizplug.ai/portal. Do not sign in on their behalf.
-2. Open the Chambers of Commerce & Business Associations plug-in under My plug-ins (add it from the marketplace first).
+2. Open the Chambers of Commerce & Business Associations plugin under My plugins (add it from the marketplace first).
 3. Upload each file under its matching dataset. Fix every error the portal lists and upload again.
 4. When the required files show as accepted, press Request test deploy. BizPlug deploys to the test server and confirms by email.
-5. After checking the test plug-in in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.
+5. After checking the test plugin in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.
 
 ## Or submit by API
 If the owner gives you a BizPlug API key (they create it at https://www.bizplug.ai/portal/api; never ask for their password), submit each file directly instead of uploading it. Keep the key out of chats, logs and URLs.
-1. List the plug-ins and their ids: `GET https://www.bizplug.ai/api/portal/v1/plugins` with the header `Authorization: Bearer <key>`.
+1. List the plugins and their ids: `GET https://www.bizplug.ai/api/portal/v1/plugins` with the header `Authorization: Bearer <key>`.
 2. Submit each file: `PUT https://www.bizplug.ai/api/portal/v1/plugins/<plugin-id>/datasets/<file name>` with `Content-Type: text/csv` and the file as the body, or `Content-Type: application/json` and `{"rows": [{...}]}` keyed by the column names above.
 3. The response says whether the file was accepted and lists every error. Fix them and submit again.
 4. Tell the owner when the required files are accepted: they press Request test deploy in the portal themselves.

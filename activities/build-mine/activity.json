@@ -6,7 +6,7 @@
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
   "needs": "0.125.0",
   "uses": ["job", "share", "mail", "claim"],
-  "menu": { "title": "Build mine in 30 seconds", "description": "Your own business as a card, from your home page.", "ask": "Can you build a plug-in for my website?" },
+  "menu": { "title": "Build mine in 30 seconds", "description": "Your own business as a card, from your home page.", "ask": "Can you build a plugin for my website?" },
   "tools": [
     {
       "name": "start_build",
@@ -36,15 +36,15 @@
         { "key": "seconds", "label": "The time on the clock, in seconds", "type": "number" }
       ],
       "mail": {
-        "subject": "Congrats: your plug-in preview for {result.business.name} is ready",
+        "subject": "Congrats: your plugin preview for {result.business.name} is ready",
         "lines": [
-          "Congratulations! Your BizPlug plug-in preview for {result.business.name} was built in {seconds} seconds, from {result.website}.",
+          "Congratulations! Your BizPlug plugin preview for {result.business.name} was built in {seconds} seconds, from {result.website}.",
           "It is a preview: nothing is published yet. This is how you get it live, and how your customers add it in ChatGPT and Claude.",
           "1. Press Make it real at the end of the 30-second challenge for a one-time code. Sign in at https://www.bizplug.ai/portal with your email and password (or create your account) and enter the code.",
-          "2. Your plug-in is published to its own test address at once, and you get the address by email and on your plug-in's page in the portal.",
-          "3. In ChatGPT (OpenAI): open Plugins (https://chatgpt.com/plugins), press Add and add your plug-in with its test address.",
+          "2. Your plugin is published to its own test address at once, and you get the address by email and on your plugin's page in the portal.",
+          "3. In ChatGPT (OpenAI): open Plugins (https://chatgpt.com/plugins), press Add and add your plugin with its test address.",
           "4. In Claude (Anthropic): open Plugins in the sidebar, select Add, then Add custom connector, and paste the same address.",
-          "5. Send your data: your services, prices and open times, with the templates in the portal, and request a test deploy. BizPlug publishes them to your test address, so you can try the whole plug-in.",
+          "5. Send your data: your services, prices and open times, with the templates in the portal, and request a test deploy. BizPlug publishes them to your test address, so you can try the whole plugin.",
           "6. Request production when you are happy with it.",
           "Every step in detail: https://www.bizplug.ai/how-to/start/thirty-second-challenge-code",
           "Plans and prices: https://www.bizplug.ai/#pricing. Plan details are confirmed with you before any payment.",
@@ -54,8 +54,8 @@
     },
     {
       "name": "claim_build",
-      "title": "My saved plug-in",
-      "does": "Keep this person's preview for 7 days under a one-time code they enter in the BizPlug portal, signed in, to start their plug-in from it. The card does this by itself when a build is ready.",
+      "title": "My saved plugin",
+      "does": "Keep this person's preview for 7 days under a one-time code they enter in the BizPlug portal, signed in, to start their plugin from it. The card does this by itself when a build is ready.",
       "capability": "claim",
       "op": "create",
       "of": "get_build"
@@ -68,7 +68,7 @@
       "id": "start",
       "kind": "form",
       "title": "Your business in ChatGPT, in 30 seconds",
-      "text": "We read your home page only, and nothing is sent to anyone. Nothing is published until you press Make it real and sign in: then your plug-in goes onto its own test address, so you can try it in ChatGPT and Claude.",
+      "text": "We read your home page only, and nothing is sent to anyone. Nothing is published until you press Make it real and sign in: then your plugin goes onto its own test address, so you can try it in ChatGPT and Claude.",
       "fields": [
         { "key": "website", "label": "Your website", "type": "url", "required": true, "placeholder": "www.yourbusiness.com" },
         { "key": "name", "label": "Business name", "type": "text", "placeholder": "Only if your home page does not say it" }
@@ -89,7 +89,7 @@
       "buttons": [
         { "label": "Email me how to get it live", "go": "mail", "primary": true },
         { "label": "Share my card", "call": "share_build", "then": "shared" },
-        { "label": "My saved plug-in", "call": "claim_build", "then": "real" },
+        { "label": "My saved plugin", "call": "claim_build", "then": "real" },
         { "label": "Try another site", "go": "start" }
       ]
     },
@@ -97,14 +97,14 @@
       "id": "mail",
       "kind": "form",
       "title": "Get it by email",
-      "text": "We email you how long it took and how to get your plug-in live in ChatGPT and Claude. BizPlug also keeps your email, your business name and website in its customer list, to follow up. Nothing is sent until you press Send.",
+      "text": "We email you how long it took and how to get your plugin live in ChatGPT and Claude. BizPlug also keeps your email, your business name and website in its customer list, to follow up. Nothing is sent until you press Send.",
       "fields": [{ "key": "email", "label": "Your email", "type": "email", "required": true, "placeholder": "you@yourbusiness.com" }],
       "args": { "seconds": "{_card.exact}" },
       "submit": "mail_build",
       "submitLabel": "Continue",
       "then": "mailed",
       "badge": "30-second challenge completed in {_card.won} seconds",
-      "buttons": [{ "label": "My saved plug-in", "call": "claim_build", "then": "real" }]
+      "buttons": [{ "label": "My saved plugin", "call": "claim_build", "then": "real" }]
     },
     {
       "id": "shared",
@@ -119,7 +119,7 @@
       "title": "Sent: check your inbox",
       "badge": "30-second challenge completed in {_card.won} seconds",
       "text": "The email comes from BizPlug. If it is not there in a few minutes, look in your spam folder.",
-      "buttons": [{ "label": "My saved plug-in", "call": "claim_build", "then": "real", "primary": true }, { "label": "Back to my card", "go": "preview" }]
+      "buttons": [{ "label": "My saved plugin", "call": "claim_build", "then": "real", "primary": true }, { "label": "Back to my card", "go": "preview" }]
     },
     {
       "id": "real",

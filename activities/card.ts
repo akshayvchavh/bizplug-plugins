@@ -12,7 +12,7 @@ import type { Activity, Sample } from "./kit";
 const here = typeof __dirname !== "undefined" ? __dirname : dirname(fileURLToPath(import.meta.url));
 export const RUNTIME_JS = readFileSync(join(here, "runtime.js"), "utf8");
 export const RUNTIME_CSS = readFileSync(join(here, "runtime.css"), "utf8");
-/** GamezPlug's game kit (game-kit.js, plug-in 0.139.0): loaded before the runtime, which hands it to every game as ctx.kit. */
+/** GamezPlug's game kit (game-kit.js, plugin 0.139.0): loaded before the runtime, which hands it to every game as ctx.kit. */
 export const GAME_KIT_JS = existsSync(join(here, "game-kit.js")) ? readFileSync(join(here, "game-kit.js"), "utf8") : "";
 
 export type Loaded = { dir: string; activity: Activity; sample: Sample; js: string; css: string; game: string; text: Record<string, string> };

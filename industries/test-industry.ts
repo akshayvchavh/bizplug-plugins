@@ -1,18 +1,18 @@
-// Tests an industry plug-in the way ChatGPT uses it: the tool list, the menu, the look-up, a request, its status,
+// Tests an industry plugin the way ChatGPT uses it: the tool list, the menu, the look-up, a request, its status,
 // a request with nothing filled in, the business's information and contact details, and then what the file adds:
 // each collection (listed, filtered, one entry opened), the read-only tools its options add, and each request form
 // (sent only on a sample business, and refused when empty); on a pull request, that each collection and form of the
 // file is on the sample's menu. Copied as it is to
-// industries/test-industry.ts in the public plug-in repository (github.com/msg2ai/bizplug-plugins) by
+// industries/test-industry.ts in the public plugin repository (github.com/msg2ai/bizplug-plugins) by
 // scripts/export-plugins.ts; it imports nothing, so it runs there on its own with Node 18 or later.
 //
 //   npx tsx industries/test-industry.ts <pull request number>     a proposed industry, previewed on mcp-test
-//   npx tsx industries/test-industry.ts --plugin <url>            any plug-in, e.g. an industry's sample business
+//   npx tsx industries/test-industry.ts --plugin <url>            any plugin, e.g. an industry's sample business
 //   options: --host <base> (default https://mcp-test.bizplug.ai), --engine <order|stay|appt|quote|track>, --json
 //
 // It sends a request or a form only to a sample business (one that marks its answers as sample data and never sends
-// anything). For any other plug-in it skips those steps, so a test can never reach a real business.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- JSON from the plug-in, read field by field
+// anything). For any other plugin it skips those steps, so a test can never reach a real business.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- JSON from the plugin, read field by field
 type Json = Record<string, any>;
 type Check = { step: string; ok: boolean | null; detail: string };
 
@@ -141,7 +141,7 @@ async function main() {
   } else if (!ra) {
     check(`${request} (request)`, false, "the look-up returned nothing to request");
   } else {
-    // From plug-in 0.67.0 a request takes `confirmed`: the first call only shows what would be sent, as a
+    // From plugin 0.67.0 a request takes `confirmed`: the first call only shows what would be sent, as a
     // customer sees it before saying yes, and the call with confirmed: true sends it.
     const confirms = Boolean((tools.find((t) => t.name === request)?.inputSchema as Json | undefined)?.properties?.confirmed);
     if (confirms) {

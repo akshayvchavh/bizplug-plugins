@@ -1,11 +1,11 @@
 # Partner integrations
 
-A partner integration connects a business's own system to its BizPlug plug-in. You build and host an
+A partner integration connects a business's own system to its BizPlug plugin. You build and host an
 **adapter**, a small HTTPS service that speaks one of BizPlug's contracts, and describe it in a **listing file**.
 Once the listing is merged, businesses see it in the BizPlug portal under **Integrations** and connect it
 themselves (within about ten minutes of the merge). Nothing in BizPlug has to change.
 
-The first contract, `stay/1`, is for plug-ins booked by the night (vacation rentals, hotels): your adapter gives a
+The first contract, `stay/1`, is for plugins booked by the night (vacation rentals, hotels): your adapter gives a
 business's units, open nights and nightly prices from its booking system (PMS), signs the exact price for a stay, and
 can hold or request bookings. Guarding the booking system's credentials and tokens is your adapter's work; BizPlug
 keeps only the connection token your adapter issues per business.
@@ -31,7 +31,7 @@ This repository takes free, open-source listings.
 3. Test it with the BizPlug CLI, version 0.5.1 or later: `npm install -g @bizplug/cli`, then
    `bizplug integration test <base_url> --token <a connection token> --listing <your listing file>`. It calls status, units,
    calendar and quote (and the booking calls with `--book`) and checks your signed quotes the way BizPlug does;
-   connecting is not tested (try it from a test plug-in). It cannot sign as BizPlug: it sends
+   connecting is not tested (try it from a test plugin). It cannot sign as BizPlug: it sends
    `BizPlug-Signature: test`, so let your adapter accept that in a test mode only (the kit's development mode does, on
    localhost and nowhere else).
 4. Write your listing (examples in [examples/](examples/)) and check it:

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-marinas",
   "version": "0.143.0",
-  "description": "The marinas & boat slips plug-in from BizPlug. Main function: visitor berths by the night and harbour services. It works from the business's own published profile, covering visitor berths and nightly rates, boat length limits, fuel, water and shore power, showers and laundry, haul-out and the harbour area, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never give navigation, weather or tide advice; the harbour master confirms every berth and arrival time. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The marinas & boat slips plugin from BizPlug. Main function: visitor berths by the night and harbour services. It works from the business's own published profile, covering visitor berths and nightly rates, boat length limits, fuel, water and shore power, showers and laundry, haul-out and the harbour area, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never give navigation, weather or tide advice; the harbour master confirms every berth and arrival time. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Marinas & Boat Slips",
         "shortDescription": "Visitor berths by the night and harbour services for marinas & boat slips businesses.",
-        "longDescription": "The marinas & boat slips plug-in from BizPlug. Main function: visitor berths by the night and harbour services. It works from the business's own published profile, covering visitor berths and nightly rates, boat length limits, fuel, water and shore power, showers and laundry, haul-out and the harbour area, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never give navigation, weather or tide advice; the harbour master confirms every berth and arrival time. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The marinas & boat slips plugin from BizPlug. Main function: visitor berths by the night and harbour services. It works from the business's own published profile, covering visitor berths and nightly rates, boat length limits, fuel, water and shore power, showers and laundry, haul-out and the harbour area, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never give navigation, weather or tide advice; the harbour master confirms every berth and arrival time. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Visitor berths by the night and harbour services",
           "Is there a visitor berth for a 12 m sailboat this Friday and Saturday?",
@@ -37,7 +37,7 @@
         "commerce": false,
         "test_cases": [
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
             "shouldTrigger": true
           },
@@ -88,7 +88,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "readOnly": true,
           "inputs": [],
           "required": []
@@ -286,7 +286,7 @@
           "title": "Which berth fits",
           "description": "Which of the host's homes fits a group: adults, children, dogs and what they want (needs, e.g. \"pool table, near the beach\"), with the reasons from the published details and, with dates, the price for the stay. Read-only; check_rental_availability confirms the dates.",
           "readOnly": true,
-          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "when": "Only on vacation rental plugins from version 0.48.0.",
           "inputs": [
             "business",
             "adults",
@@ -306,7 +306,7 @@
           "title": "Plan my stay",
           "description": "A day-by-day plan for the guest's dates (start, end) and group (adults, children, dogs), from the host's own local picks, shaped by interests and pace, with the events on those dates, rainy-day options, partner offers, and the homes that fit priced for the stay. Optional picks (names the guest saved) and home. Read-only: nothing is booked or held. Afterwards offer to check availability and book, or to continue on WhatsApp.",
           "readOnly": true,
-          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "when": "Only on vacation rental plugins from version 0.48.0.",
           "inputs": [
             "business",
             "start",

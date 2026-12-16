@@ -1,4 +1,4 @@
-// GamezPlug's game kit 2.1, synced from msg2ai/gamezplug framework/kit.js at bebe8dc5616281bb57def480b9818698bf182b1e (MIT). Every game gets it as ctx.kit (plug-in 0.139.0). Do not edit here: change it in GamezPlug and sync again (pnpm games:sync --kit).
+// GamezPlug's game kit 2.1, synced from msg2ai/gamezplug framework/kit.js at bebe8dc5616281bb57def480b9818698bf182b1e (MIT). Every game gets it as ctx.kit (plugin 0.139.0). Do not edit here: change it in GamezPlug and sync again (pnpm games:sync --kit).
 // The game kit: small pure helpers every game gets as `ctx.kit`. Nothing here touches the page, a timer, the clock or
 // the network, so a game that uses the kit stays a pure function the checker can replay. The runtime (runtime.js) and
 // the checker (check.ts) both load this file, so a game sees the same kit in the card, in the browser and in CI.

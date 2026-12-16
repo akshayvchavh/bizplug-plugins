@@ -18,9 +18,9 @@ export const LIMITS = { tools: 6, screens: 8, datasets: 2, columns: 10, fields: 
 const ID = /^[a-z][a-z0-9-]{1,30}$/;
 const TOOL = /^[a-z][a-z0-9_]{2,39}$/;
 const KEY = /^[a-z][a-z0-9_]{0,39}$/;
-/** Tools every plug-in already has: an activity may not take their names. */
+/** Tools every plugin already has: an activity may not take their names. */
 const TAKEN = ["show_menu", "get_business_info", "get_contact", "open_form", "my_registration"];
-/** Data files every plug-in already has. */
+/** Data files every plugin already has. */
 const TAKEN_FILES = ["business.csv", "services.csv", "faqs.csv", "social.csv"];
 const KINDS = ["choices", "bars", "questions", "score", "player", "form", "steps-timer", "note", "custom", "game"];
 /** What no activity may ask for in the chat or the card (CONTRIBUTING.md, Data handling). */
@@ -73,7 +73,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
   if (!a.author || !text(a.author.name)) say("author.name is required.");
   if (a.author?.url && !/^https:\/\//.test(a.author.url)) say("author.url must be an https address.");
   if (a.author?.github !== undefined && !/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(String(a.author.github))) say("author.github must be a GitHub username, without @ or a link.");
-  if (!/^\d+\.\d+\.\d+$/.test(a.needs ?? "")) say('needs must be the plug-in version the activity needs, such as "0.122.0".');
+  if (!/^\d+\.\d+\.\d+$/.test(a.needs ?? "")) say('needs must be the plugin version the activity needs, such as "0.122.0".');
   if (!a.menu || !text(a.menu.title) || !text(a.menu.ask)) say("menu.title and menu.ask (a question a customer might ask) are required.");
   else if (a.menu.title.length > LIMITS.menuTitle) say(`menu.title is ${a.menu.title.length} characters; at most ${LIMITS.menuTitle}.`);
 
@@ -84,7 +84,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
   const sets = new Set<string>();
   for (const d of datasets) {
     if (!/^[a-z][a-z0-9-]{1,30}\.csv$/.test(d.file ?? "")) say(`data file "${d.file}" must be named like polls.csv.`);
-    if (TAKEN_FILES.includes(d.file)) say(`${d.file} is a file every plug-in already has; pick another name.`);
+    if (TAKEN_FILES.includes(d.file)) say(`${d.file} is a file every plugin already has; pick another name.`);
     sets.add((d.file || "").replace(/\.csv$/, ""));
     if (!Array.isArray(d.columns) || !d.columns.length) say(`${d.file}: columns are required.`);
     else {
@@ -93,7 +93,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
       for (const c of d.columns) {
         if (!KEY.test(c.key ?? "")) say(`${d.file}: column key "${c.key}" must be lower-case letters, digits and underscores.`);
         if (!text(c.label)) say(`${d.file}: column ${c.key} needs a label.`);
-        if (SENSITIVE.test(c.key + " " + c.label)) say(`${d.file}: column ${c.key} looks like it holds a password, card, bank or ID number, which no plug-in may.`);
+        if (SENSITIVE.test(c.key + " " + c.label)) say(`${d.file}: column ${c.key} looks like it holds a password, card, bank or ID number, which no plugin may.`);
       }
       if (new Set(keys).size !== keys.length) say(`${d.file}: every column key must be unique.`);
     }
@@ -110,7 +110,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
   for (const t of tools) {
     const at = `tool ${t.name}: `;
     if (!TOOL.test(t.name ?? "")) say(`tool name "${t.name}" must be lower-case letters, digits and underscores, 3 to 40 characters.`);
-    if (TAKEN.includes(t.name)) say(`${t.name} is a tool every plug-in already has; pick another name.`);
+    if (TAKEN.includes(t.name)) say(`${t.name} is a tool every plugin already has; pick another name.`);
     if (names.has(t.name)) say(`two tools are named ${t.name}.`);
     names.add(t.name);
     if (!text(t.does) || t.does.length < 20 || t.does.length > 200 || !/[.]$/.test(t.does.trim())) say(at + "does must say in one sentence (20 to 200 characters, ending with a full stop) what the tool does. The assistant chooses tools from it alone.");
@@ -142,7 +142,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
     if ((t.input || []).length > LIMITS.fields) say(at + `${t.input!.length} inputs; at most ${LIMITS.fields}.`);
     for (const f of t.input || []) {
       if (!KEY.test(f.key ?? "")) say(at + `input key "${f.key}" must be lower-case letters, digits and underscores.`);
-      if (SENSITIVE.test(f.key + " " + (f.label || ""))) say(at + `input ${f.key} looks like a password, card, bank or ID number, which no plug-in may ask for.`);
+      if (SENSITIVE.test(f.key + " " + (f.label || ""))) say(at + `input ${f.key} looks like a password, card, bank or ID number, which no plugin may ask for.`);
     }
   }
   for (const t of tools) if (t.of !== undefined && !names.has(t.of)) say(`tool ${t.name}: of "${t.of}" is not one of the activity's tools.`);
@@ -184,7 +184,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
     if (s.kind === "form") {
       tool(s, "submit", true);
       if (!Array.isArray(s.fields) || !s.fields.length || s.fields.length > LIMITS.fields) say(`screen ${s.id}: a form needs 1 to ${LIMITS.fields} fields.`);
-      for (const f of s.fields || []) if (SENSITIVE.test(f.key + " " + (f.label || ""))) say(`screen ${s.id}: field ${f.key} looks like a password, card, bank or ID number, which no plug-in may ask for.`);
+      for (const f of s.fields || []) if (SENSITIVE.test(f.key + " " + (f.label || ""))) say(`screen ${s.id}: field ${f.key} looks like a password, card, bank or ID number, which no plugin may ask for.`);
     }
     if (s.kind === "steps-timer") {
       tool(s, "start", true);
@@ -256,7 +256,7 @@ export function gameProblems(a: Activity, game: string): string[] {
   // 0.139.0: GamezPlug's game kit (ctx.kit) is in the card from that version on, so a game that uses it needs it.
   const needs = String(a.needs || "0.0.0").split(".").map(Number);
   const older = needs[0] === 0 && (needs[1] ?? 0) < 139;
-  if (/\bctx\s*\.\s*kit\b/.test(code) && older) out.push('game.js uses ctx.kit (GamezPlug\'s game kit), which the card has from plug-in 0.139.0: set "needs": "0.139.0" or later.');
+  if (/\bctx\s*\.\s*kit\b/.test(code) && older) out.push('game.js uses ctx.kit (GamezPlug\'s game kit), which the card has from plugin 0.139.0: set "needs": "0.139.0" or later.');
   return out;
 }
 

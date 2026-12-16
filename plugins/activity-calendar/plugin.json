@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-activity-calendar",
   "version": "0.143.0",
-  "description": "The activity calendar plug-in from BizPlug. Main function: activities by date, with places per person. It works from the business's own published profile, covering the activities on offer, their dates and prices, who they suit, what to bring and where to meet, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never say a place is booked or held: the organiser confirms every request. Never take payment or card details in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The activity calendar plugin from BizPlug. Main function: activities by date, with places per person. It works from the business's own published profile, covering the activities on offer, their dates and prices, who they suit, what to bring and where to meet, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never say a place is booked or held: the organiser confirms every request. Never take payment or card details in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Activity Calendar",
         "shortDescription": "Activities by date, with places per person for activity calendar businesses.",
-        "longDescription": "The activity calendar plug-in from BizPlug. Main function: activities by date, with places per person. It works from the business's own published profile, covering the activities on offer, their dates and prices, who they suit, what to bring and where to meet, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never say a place is booked or held: the organiser confirms every request. Never take payment or card details in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The activity calendar plugin from BizPlug. Main function: activities by date, with places per person. It works from the business's own published profile, covering the activities on offer, their dates and prices, who they suit, what to bring and where to meet, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never say a place is booked or held: the organiser confirms every request. Never take payment or card details in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Activities by date, with places per person",
           "What is on this Saturday, and are there places for three?",
@@ -37,7 +37,7 @@
         "commerce": false,
         "test_cases": [
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
             "shouldTrigger": true
           },
@@ -73,7 +73,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "readOnly": true,
           "inputs": [],
           "required": []

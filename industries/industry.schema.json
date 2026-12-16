@@ -185,7 +185,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 60,
-      "description": "The plug-in's main function, short."
+      "description": "The plugin's main function, short."
     },
     "tools": {
       "type": "object",
@@ -230,13 +230,13 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 200,
-      "description": "The topics the plug-in answers from the business's profile."
+      "description": "The topics the plugin answers from the business's profile."
     },
     "rule": {
       "type": "string",
       "minLength": 1,
       "maxLength": 300,
-      "description": "What the plug-in must never do or say in this industry."
+      "description": "What the plugin must never do or say in this industry."
     },
     "span": {
       "enum": [

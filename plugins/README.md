@@ -1,34 +1,34 @@
-# Plug-in packages
+# Plugin packages
 
-BizPlug's plug-ins, one folder each: the 94 industry plug-ins and 2 startup directories. These folders are generated from the BizPlug website on each release, so please do not change them. Plug-ins from collaborators are in [`community/plugins/`](../community); to add yours, see [Contribute a plug-in](#contribute-a-plug-in). To propose a new industry, see [INDUSTRIES.md](../INDUSTRIES.md).
+BizPlug's plugins, one folder each: the 94 industry plugins and 2 startup directories. These folders are generated from the BizPlug website on each release, so please do not change them. Plugins from collaborators are in [`community/plugins/`](../community); to add yours, see [Contribute a plugin](#contribute-a-plugin). To propose a new industry, see [INDUSTRIES.md](../INDUSTRIES.md).
 
 ## What is in a package
 
 ```
 plugins/<slug>/
-  README.md                    what the plug-in does, its tools and what changed in each version
+  README.md                    what the plugin does, its tools and what changed in each version
   plugin.json                  name, description, starter prompts, review test cases, and under extensions["ai.bizplug"] the industry, its engine, every tool with its inputs, and its settings
-  mcp.json                     the plug-in's MCP server URL (streamable HTTP, no sign-in)
-  assets/icon.png              the plug-in's logo
+  mcp.json                     the plugin's MCP server URL (streamable HTTP, no sign-in)
+  assets/icon.png              the plugin's logo
   data/requirements.json       the datasets a business provides, column by column
   data/templates/*.csv         a CSV template per dataset, with an example row
   data/AGENT_INSTRUCTIONS.md   how a person or an AI agent collects and submits that data
 ```
 
-## Set up a plug-in for your business
+## Set up a plugin for your business
 
 1. Find your industry below and read its `README.md` and `data/requirements.json`.
-2. Sign up at https://www.bizplug.ai/portal and add that industry's plug-in. Pick a card theme and a menu layout there if you like.
+2. Sign up at https://www.bizplug.ai/portal and add that industry's plugin. Pick a card theme and a menu layout there if you like.
 3. Fill in the CSV templates from `data/templates/` with your own information and upload them in the portal, or give `data/AGENT_INSTRUCTIONS.md` to an AI agent to collect them.
-4. Request a test deploy. BizPlug publishes your plug-in to a test address; try it in ChatGPT ([SETUP.md](../SETUP.md)), then request production.
+4. Request a test deploy. BizPlug publishes your plugin to a test address; try it in ChatGPT ([SETUP.md](../SETUP.md)), then request production.
 
-To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins, then Add): the industry URL serves every business in that industry, and the assistant asks which one you mean.
+To try a plugin first, add its MCP server URL as a plugin in ChatGPT (Plugins, then Add): the industry URL serves every business in that industry, and the assistant asks which one you mean.
 
-## The industry plug-ins
+## The industry plugins
 
 ### Business essentials
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`events/`](events) | Events & Conferences: Venue availability, pricing and date holds | `https://mcp.bizplug.ai/plugin/events` |
 | [`hospitality/`](hospitality) | Hospitality & Hotels: Room availability, rates and booking requests | `https://mcp.bizplug.ai/plugin/hospitality` |
@@ -39,7 +39,7 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ### Retail & food
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`retail/`](retail) | Retail & E-commerce: Product search and reserve in store | `https://mcp.bizplug.ai/plugin/retail` |
 | [`restaurants/`](restaurants) | Restaurants & Food Service: Order ahead and takeaway | `https://mcp.bizplug.ai/plugin/restaurants` |
@@ -62,7 +62,7 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ### Property & auto
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`real-estate/`](real-estate) | Real Estate: Request property showings | `https://mcp.bizplug.ai/plugin/real-estate` |
 | [`home-services/`](home-services) | Local & Home Services: Estimate a local home service | `https://mcp.bizplug.ai/plugin/home-services` |
@@ -70,7 +70,7 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ### Health & wellness
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`healthcare/`](healthcare) | Healthcare & Clinics: Find and request appointments | `https://mcp.bizplug.ai/plugin/healthcare` |
 | [`fitness/`](fitness) | Fitness & Gyms: Book classes, trials and tours | `https://mcp.bizplug.ai/plugin/fitness` |
@@ -88,7 +88,7 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ### Community & public
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`education/`](education) | Education & Schools: Book campus visits and info sessions | `https://mcp.bizplug.ai/plugin/education` |
 | [`logistics/`](logistics) | Logistics & Delivery: Shipping rate estimate and pickup request | `https://mcp.bizplug.ai/plugin/logistics` |
@@ -108,7 +108,7 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ### Travel & leisure
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`travel/`](travel) | Travel & Tourism: Tour and trip availability with price per traveller | `https://mcp.bizplug.ai/plugin/travel` |
 | [`airlines/`](airlines) | Airlines: Flight status and support requests | `https://mcp.bizplug.ai/plugin/airlines` |
@@ -129,7 +129,7 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ### Finance & B2B
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`financial-services/`](financial-services) | Financial Services & Banking: Book a banker or advisor meeting | `https://mcp.bizplug.ai/plugin/financial-services` |
 | [`insurance/`](insurance) | Insurance: Quote request intake | `https://mcp.bizplug.ai/plugin/insurance` |
@@ -148,7 +148,7 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ### Home & trades
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`hvac/`](hvac) | HVAC & Heating/Cooling: Instant estimate and service visit request | `https://mcp.bizplug.ai/plugin/hvac` |
 | [`plumbing/`](plumbing) | Plumbing: Estimate and book a plumber | `https://mcp.bizplug.ai/plugin/plumbing` |
@@ -162,19 +162,19 @@ To try a plug-in first, add its MCP server URL as a plug-in in ChatGPT (Plugins,
 
 ## Startup directories
 
-| Folder | Plug-in | MCP server URL |
+| Folder | Plugin | MCP server URL |
 | --- | --- | --- |
 | [`websummit-qatar/`](websummit-qatar) | Web Summit Qatar Startups for Investors | `https://mcp.bizplug.ai/plugin/startups/websummit-qatar` |
 | [`gener8tor-charlotte/`](gener8tor-charlotte) | gener8tor Charlotte Startups for Investors | `https://mcp.bizplug.ai/plugin/startups/gener8tor-charlotte` |
 
-## Contribute a plug-in
+## Contribute a plugin
 
-A plug-in of your own (an MCP server you built) is added in `community/plugins/<name>/`, never here. [CONTRIBUTING.md](../CONTRIBUTING.md) says what it must contain.
+A plugin of your own (an MCP server you built) is added in `community/plugins/<name>/`, never here. [CONTRIBUTING.md](../CONTRIBUTING.md) says what it must contain.
 
 1. Fork https://github.com/msg2ai/bizplug-plugins and add your package as `community/plugins/<name>/`, with the same layout as the packages above: at least `plugin.json`, `mcp.json` and `README.md`, and `data/` only if a business must provide data.
 2. Check that it works in ChatGPT, added under Plugins with your MCP server URL ([SETUP.md](../SETUP.md#setup)).
 3. Open a pull request against `main` that adds only that folder, and fill in its checklist: who hosts the server, your privacy policy and terms, and a screenshot in ChatGPT. The **Check contributions** workflow checks the package.
 4. We review the tools, descriptions, test cases and data handling in the pull request, and merge it once approved.
-5. Once merged, it is listed in the [BizPlug marketplace](https://www.bizplug.ai/marketplace) within about fifteen minutes, from its `plugin.json` and `mcp.json`. A business that adds it asks the BizPlug team to set it up with its plug-in, at your own endpoint unless we agree with you to host it.
+5. Once merged, it is listed in the [BizPlug marketplace](https://www.bizplug.ai/marketplace) within about fifteen minutes, from its `plugin.json` and `mcp.json`. A business that adds it asks the BizPlug team to set it up with its plugin, at your own endpoint unless we agree with you to host it.
 
 Not on GitHub? Submit at https://www.bizplug.ai/marketplace#submit instead.

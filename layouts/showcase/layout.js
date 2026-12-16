@@ -1,6 +1,6 @@
 // Showcase: the Grand Hotel page for any business (layouts/hotel is the same design, named for hotels). The banner
 // as a tall opening picture, the name in a serif under a fine rule,
-// the Start here option as a wide photo, every other option as a framed picture (option.image, plug-in 0.85.0; its
+// the Start here option as a wide photo, every other option as a framed picture (option.image, plugin 0.85.0; its
 // icon on the card's colours when there is none), and the business's footer (ctx.footer: picture, line, links)
 // closing the page, drawn here in place of the card's own (ownFooter).
 function render(ctx) {
@@ -38,7 +38,7 @@ function render(ctx) {
       (f.links.length ? '<div class="lay-showcase-links">' + f.links.map((l) => '<button data-href="' + h(l.url) + '">' + h(l.label) + "</button>").join("") + "</div>" : "") + "</div>"
     : "";
 
-  // 0.111.0 (ctx.ask): a question typed here is sent to the chat, where the assistant answers it with the plug-in's tools.
+  // 0.111.0 (ctx.ask): a question typed here is sent to the chat, where the assistant answers it with the plugin's tools.
   const askBar = ctx.ask
     ? '<div class="lay-showcase-ask"><b>Have a question?</b><div class="lay-showcase-askrow"><input data-lay-filter type="search" autocomplete="off" aria-label="Ask a question" placeholder="Ask a question">' +
       '<button data-lay-askbtn>Ask</button></div><small>The answer appears in the chat below this card.</small></div>'

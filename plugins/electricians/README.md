@@ -4,8 +4,8 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 
 - Main function: Estimate and book an electrician
 - MCP server URL: `https://mcp.bizplug.ai/plugin/electricians` (streamable HTTP, no sign-in)
-- A business's own plug-in: `https://mcp.bizplug.ai/plugin/electricians/<business>`
-- About this plug-in: https://www.bizplug.ai/industries/electricians
+- A business's own plugin: `https://mcp.bizplug.ai/plugin/electricians/<business>`
+- About this plugin: https://www.bizplug.ai/industries/electricians
 
 ## What a customer can do
 
@@ -21,7 +21,7 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 
 | Tool | What it does |
 | --- | --- |
-| `show_menu` | Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Call it when the customer asks what this can do, asks for a menu or options, or opens without a question. ChatGPT shows the menu as a card with a button and a short form for each option; where there is no card, show the options exactly as returned (same titles, same order). Creates nothing. |
+| `show_menu` | Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Call it when the customer asks what this can do, asks for a menu or options, or opens without a question. ChatGPT shows the menu as a card with a button and a short form for each option; where there is no card, show the options exactly as returned (same titles, same order). Creates nothing. |
 | `get_service_estimate` | Work out an estimate for an electrical job from the business's published price list, or list the jobs it prices. Creates nothing and is never a final price. |
 | `request_electrician_visit` | Send the customer's electrician visit request and estimate to the business so it can confirm a price and a time. Use only once the customer agrees to send it. |
 | `get_job_status` | Look up the status of an electrician visit request by its reference. |
@@ -36,10 +36,10 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 - **0.143.0** (16 December 2026): A Market outlook activity: your card can show what prediction markets expect on up to 4 questions you choose.
 - **0.142.0** (16 December 2026): The area guide's What's on dates start from today, and an end date before the start date is caught before the search.
 - **0.141.0** (16 December 2026): Check availability & book opens the booking screen on the home your guest chose, with its prices for their dates and the request button in view.
-- **0.140.0** (15 December 2026): Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plug-in again.
+- **0.140.0** (15 December 2026): Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plugin again.
 - **0.139.0** (15 December 2026): Games: GamezPlug's game kit in the card, and Canyon Glide, a 3D flight through 45 gates.
 - **0.138.0** (15 December 2026): Event guide: Agenda, Speakers and Sponsors pages can say Coming Soon before your programme is published.
-- **0.137.0** (14 December 2026): Default Forms: change the words of the options your plug-in comes with, switch off the ones you do not use, and change Make a reservation or Leave a review to fit your business.
+- **0.137.0** (14 December 2026): Default Forms: change the words of the options your plugin comes with, switch off the ones you do not use, and change Make a reservation or Leave a review to fit your business.
 - **0.136.0** (14 December 2026): Area guide: a topic's picture shows on its tile, not only once the topic is opened.
 - **0.135.0** (13 December 2026): Social media: each network to follow is a large button with its colour, its name and its address.
 - **0.134.0** (13 December 2026): A video or virtual tour of a bookable item opens in a popup inside the card, instead of in the browser.
@@ -48,12 +48,12 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 - **0.131.0** (13 December 2026): A request can carry what the customer asked and opened in the card, so the business knows what they care about.
 - **0.130.0** (13 December 2026): Each thing that can be booked has its own page in the card: its photos, its facts, a tour, its open times and questions for the assistant.
 - **0.129.0** (12 December 2026): What can be booked shows as picture cards: the photo on top, the details under it.
-- **0.128.0** (12 December 2026): A real estate plug-in names its menu for homes: Homes and showing times, and Connect with the Realtor.
+- **0.128.0** (12 December 2026): A real estate plugin names its menu for homes: Homes and showing times, and Connect with the Realtor.
 - **0.127.0** (11 December 2026): Games in the card: a maze chase, a falling-crates puzzle and a space shooter, from the open-source activities kit.
-- **0.126.0** (11 December 2026): The 3-minute challenge: your website read, your plug-in started on its test address with your services and questions, and checked in ChatGPT, against the clock.
+- **0.126.0** (11 December 2026): The 3-minute challenge: your website read, your plugin started on its test address with your services and questions, and checked in ChatGPT, against the clock.
 - **0.125.0** (11 December 2026): The challenges run by themselves: Build mine saves a finished build under its code, and Step by step starts its timer and ticks the steps done in the portal.
-- **0.124.0** (11 December 2026): Orders through an integration can be finished on the business's own checkout page, with a link the plug-in gives.
-- **0.123.0** (11 December 2026): Build mine: a preview card with the standard buttons, the next steps by email, and a code that starts the plug-in in the portal.
+- **0.124.0** (11 December 2026): Orders through an integration can be finished on the business's own checkout page, with a link the plugin gives.
+- **0.123.0** (11 December 2026): Build mine: a preview card with the standard buttons, the next steps by email, and a code that starts the plugin in the portal.
 - **0.122.0** (11 December 2026): Activities in the card: a poll, a check with a score, your clips, a build against the clock and a list of steps.
 - **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
@@ -61,21 +61,21 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.
 - **0.114.0** (10 December 2026): After Ask for more on an event, the card says to scroll down to the answer in the chat.
-- **0.113.0** (10 December 2026): A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.
-- **0.112.0** (9 December 2026): A plug-in that lists events with fixed dates shows its events on the menu.
+- **0.113.0** (10 December 2026): A plugin that lists events with fixed dates opens on its events list, with the other options as small buttons above it.
+- **0.112.0** (9 December 2026): A plugin that lists events with fixed dates shows its events on the menu.
 - **0.111.0** (9 December 2026): An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.
-- **0.110.0** (9 December 2026): A plug-in that lists events with fixed dates opens on its events list.
+- **0.110.0** (9 December 2026): A plugin that lists events with fixed dates opens on its events list.
 - **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.
-- **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.
-- **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.
+- **0.108.0** (9 December 2026): A plugin that lists events with fixed dates names its contact option Contact the organiser.
+- **0.107.0** (9 December 2026): A vacation rental's plugin names its contact option Contact the property manager.
 - **0.106.0** (9 December 2026): Pictures on the booking screen: each home or room shows its own photo once a guest has chosen dates.
-- **0.105.0** (9 December 2026): Your own booking site: guests who choose a home and dates in your plug-in book and pay on the site where you already take bookings.
+- **0.105.0** (9 December 2026): Your own booking site: guests who choose a home and dates in your plugin book and pay on the site where you already take bookings.
 - **0.104.0** (9 December 2026): Booking codes for the house guide: give each booking a code, and the guide opens only with it, on the home that guest booked.
 - **0.103.0** (8 December 2026): Events with pictures: give your events their own pictures and your events calendar becomes one scrolling list of picture cards.
 - **0.102.0** (8 December 2026): Partner integrations for table reservations: a restaurant's reservation request checks the open times in its own reservation system and is sent there.
-- **0.101.0** (7 December 2026): Partner integrations for quotes, tours and tickets, rentals and memberships: the plug-in reads the business's own system and sends requests and bookings there.
-- **0.100.0** (6 December 2026): Partner integrations for appointments: an appointment plug-in reads its services and real open times from the business's own scheduling system and makes the appointment there.
-- **0.99.0** (6 December 2026): Partner integrations for menus and shops: an order plug-in reads its menu or catalog from the business's own system, prices the basket with that system's signed quote and sends the order there.
+- **0.101.0** (7 December 2026): Partner integrations for quotes, tours and tickets, rentals and memberships: the plugin reads the business's own system and sends requests and bookings there.
+- **0.100.0** (6 December 2026): Partner integrations for appointments: an appointment plugin reads its services and real open times from the business's own scheduling system and makes the appointment there.
+- **0.99.0** (6 December 2026): Partner integrations for menus and shops: an order plugin reads its menu or catalog from the business's own system, prices the basket with that system's signed quote and sends the order there.
 - **0.98.0** (5 December 2026): Plan a meal moves to the chat: the option asks ChatGPT or Claude, which plans the meal course by course from the restaurant's published menu and prices.
 - **0.97.0** (5 December 2026): Plan a meal: a restaurant's guests say how many they are, their budget and what to avoid, and get a menu course by course from the restaurant's own dishes and prices.
 - **0.96.0** (5 December 2026): The menu has a search box: what a customer types narrows the buttons, and Ask hands the words to the assistant, which finds or fills the right thing.
@@ -91,14 +91,14 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 - **0.86.0** (3 December 2026): Your guide in pictures: a photo on an entry is shown as a picture card, and each section can open with its own photo.
 - **0.85.0** (3 December 2026): A picture for each button of your menu, set on the Look tab, and the Pictures layout that shows every button as its photo.
 - **0.84.0** (2 December 2026): Events: Who should I meet, Add to calendar on every session with your event's time zone, and, with your msg2ai account, meeting requests to exhibitors and attendees and My calendar.
-- **0.83.0** (2 December 2026): A hotel's plug-in names its contact option Contact the concierge.
+- **0.83.0** (2 December 2026): A hotel's plugin names its contact option Contact the concierge.
 - **0.82.0** (2 December 2026): Turkish as a card language, next to the fourteen languages a card could already offer besides English.
 - **0.81.0** (2 December 2026): Pickup orders and stays by the night can be finished with your business on WhatsApp, set up by you: through your msg2ai assistant with your own API key, or as a message to your own number.
-- **0.80.0** (1 December 2026): A plug-in that reads its rooms or homes from a property management system (PMS) names that system when it says where the open nights and the signed price come from.
-- **0.79.0** (1 December 2026): Your plug-in's tools and menu in your industry's own words: reservations for shops, tickets for parks and museums, consultations for law and tax firms, service visits for trades, and more.
-- **0.78.0** (1 December 2026): Your plug-in's tools and menu in your industry's own words: date holds for venues, consultations for wedding services, quotes from a licensed agent for insurance, fees for crypto services, plans for telecoms.
+- **0.80.0** (1 December 2026): A plugin that reads its rooms or homes from a property management system (PMS) names that system when it says where the open nights and the signed price come from.
+- **0.79.0** (1 December 2026): Your plugin's tools and menu in your industry's own words: reservations for shops, tickets for parks and museums, consultations for law and tax firms, service visits for trades, and more.
+- **0.78.0** (1 December 2026): Your plugin's tools and menu in your industry's own words: date holds for venues, consultations for wedding services, quotes from a licensed agent for insurance, fees for crypto services, plans for telecoms.
 - **0.77.0** (1 December 2026): Your rooms or homes, open nights and prices straight from your booking system, through a partner integration you connect.
-- **0.76.0** (30 November 2026): The industry-wide plug-ins support every card language, for businesses that offer it.
+- **0.76.0** (30 November 2026): The industry-wide plugins support every card language, for businesses that offer it.
 - **0.75.0** (30 November 2026): Notices at the top of your card (a closing date, a new shop opening) that a customer can close, and your own footer under the menu: a line of text, links and a picture.
 - **0.74.0** (30 November 2026): Your WhatsApp survey in the chat: a customer asks for it with their own number and agrees, and your WA Surveys account sends it to their WhatsApp.
 - **0.73.0** (30 November 2026): Reviews for restaurants: customers rate their visit or order from 1 to 5 stars and leave a review, sent to the restaurant's own channels.
@@ -113,14 +113,14 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 - **0.63.0** (28 November 2026): Industry words: an industry's menu speaks its own language, with its own titles and rules.
 - **0.62.0** (28 November 2026): Collections: searchable lists an industry defines, such as climbing routes or recipes, each with its own data file and card screen.
 - **0.61.0** (28 November 2026): Vacation rentals: the booking screen speaks of homes and the host, not rooms and the hotel.
-- **0.60.0** (27 November 2026): A plug-in can offer Claude a shorter list of tools than ChatGPT, at the same address.
+- **0.60.0** (27 November 2026): A plugin can offer Claude a shorter list of tools than ChatGPT, at the same address.
 - **0.59.0** (27 November 2026): My registration: attendees can add their LinkedIn profile, which, with their agreement, is looked up and sent to your CRM.
 - **0.58.0** (27 November 2026): Events: attendees can open and correct their own registration from the card, after a code sent to their email.
 - **0.57.0** (27 November 2026): Events: on a computer, a speaker or an agenda session opens in a panel beside the list, with its details, as exhibitors already do.
-- **0.56.0** (26 November 2026): Events: connect your Humanitix account, and your plug-in shows your upcoming Humanitix events and tickets with the page to buy them.
+- **0.56.0** (26 November 2026): Events: connect your Humanitix account, and your plugin shows your upcoming Humanitix events and tickets with the page to buy them.
 - **0.55.0** (26 November 2026): Events with Ticket Tailor: a Tickets button in the card, with each event's tickets and a Buy tickets button.
-- **0.54.0** (26 November 2026): Events: connect your Ticket Tailor box office, and your plug-in shows your upcoming events and tickets with the link to buy them.
-- **0.53.0** (25 November 2026): Tool descriptions say only what each tool does; how to use them is in the plug-in's instructions, as Claude's connector directory asks.
+- **0.54.0** (26 November 2026): Events: connect your Ticket Tailor box office, and your plugin shows your upcoming events and tickets with the link to buy them.
+- **0.53.0** (25 November 2026): Tool descriptions say only what each tool does; how to use them is in the plugin's instructions, as Claude's connector directory asks.
 - **0.52.0** (25 November 2026): Every tool's title is also in its annotations, as Claude's connector directory asks.
 - **0.51.0** (25 November 2026): Vacation rentals: name your local picks yourself, such as "Harrison's Suggestions", in place of Explore the area.
 - **0.50.0** (25 November 2026): Tour operators and DMCs: trips day by day in the card, with a picture per day, each day opening on its flights, hotels and activities by the hour; My trip by code; and a proposal's price breakdown.
@@ -136,10 +136,10 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 - **0.40.0** (22 November 2026): Checkout for AI agents: an agent acting for a customer can take them to your own checkout, where the customer approves and pays.
 - **0.39.0** (22 November 2026): More card languages: Hindi, Spanish, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Italian and Dutch, next to Arabic, Korean and Japanese.
 - **0.38.0** (22 November 2026): Card languages: the card can be switched to Arabic, Korean or Japanese, with the business's own translations of its data.
-- **0.37.0** (21 November 2026): Delivery fees: an order plug-in adds the business's published delivery fee to a delivery order's total and checkout.
+- **0.37.0** (21 November 2026): Delivery fees: an order plugin adds the business's published delivery fee to a delivery order's total and checkout.
 - **0.36.0** (21 November 2026): Your forms come first: when a customer wants to do what one of your forms is for, the assistant opens that form instead of sending you a request.
 - **0.35.0** (21 November 2026): YouTube videos play inside the card: tap a video in Social media and it plays there, with YouTube Shorts shown upright.
-- **0.34.0** (21 November 2026): Agent mode: other companies' AI agents can use your plug-in without a card, and must show the customer a preview before a request is sent.
+- **0.34.0** (21 November 2026): Agent mode: other companies' AI agents can use your plugin without a card, and must show the customer a preview before a request is sent.
 - **0.33.0** (21 November 2026): Your own forms: build short forms in the portal, and customers fill them in on your card or ask the assistant to.
 - **0.32.0** (20 November 2026): Forms: your own forms in Google Forms, Microsoft Forms, Typeform, Jotform, Tally and other tools, offered at the right moment and opened with what the customer already said filled in.
 - **0.31.0** (20 November 2026): Menu layouts: choose how your card's menu is organised, from the Ask bar, App and Story layouts or one from the open-source layout directory.
@@ -149,37 +149,37 @@ Version 0.143.0. Estimate and book an electrician for electricians businesses.
 - **0.27.0** (20 November 2026): Hotels: a booking screen with a calendar of free nights, adults, children and rooms, room cards with nightly prices, the hotel's policies, and a booking button on each room.
 - **0.26.0** (20 November 2026): Member details: each member's address, LinkedIn page and a More about panel, with Ask ChatGPT for more.
 - **0.25.0** (20 November 2026): Showcase: the business's logo on its card, member logos, and committees, the newsletter, and news and events on their own screens.
-- **0.24.0** (20 November 2026): Password sign-in: parts of a plug-in that only the people on the business's own list can use, after they sign in with an email and password.
+- **0.24.0** (20 November 2026): Password sign-in: parts of a plugin that only the people on the business's own list can use, after they sign in with an email and password.
 - **0.23.0** (20 November 2026): The card also shows in Claude: the menu, the forms and the results are drawn there as they are in ChatGPT.
 - **0.22.0** (20 November 2026): Coworking & Offices: Book a tour and Day pass at the business's own locations, continued with the business's WhatsApp assistant when it has one.
 - **0.21.0** (20 November 2026): Card banner: a business's own wide picture at the top of its card's menu. Member messages: on a member list, the card drafts a first message to a member, sent from the person's own email or WhatsApp.
 - **0.20.0** (19 November 2026): Send from the account menu: a record's screen can open the customer's own mail app or WhatsApp with a text from it filled in, such as a follow-up draft.
 - **0.19.0** (19 November 2026): Account menu: the account tools of a business's own server get buttons in the card, with a form or a list for each, so signed-in customers tap instead of typing.
-- **0.18.0** (19 November 2026): Event guide: an Events & Conferences plug-in for a show or conference answers with its agenda, speakers, exhibitors and sponsors, and sends exhibiting, sponsoring and visiting enquiries.
-- **0.17.0** (19 November 2026): Account tools: a business that runs its own MCP server can offer its tools in its plug-in, so signed-in customers work in their own account from ChatGPT.
-- **0.16.0** (19 November 2026): Customer sign-in with Clerk: a business that runs its own Clerk application can make its plug-in answer only its signed-in customers or members.
-- **0.15.0** (18 November 2026): Software & SaaS plug-ins get a menu made for software (Features, Pricing, Help & guides, Support, Book a demo), and every business's plug-in describes only the business to ChatGPT.
-- **0.14.0** (18 November 2026): A business's plug-in shows its full name in ChatGPT, the business's name with what it is, and its own logo as the plug-in's icon.
+- **0.18.0** (19 November 2026): Event guide: an Events & Conferences plugin for a show or conference answers with its agenda, speakers, exhibitors and sponsors, and sends exhibiting, sponsoring and visiting enquiries.
+- **0.17.0** (19 November 2026): Account tools: a business that runs its own MCP server can offer its tools in its plugin, so signed-in customers work in their own account from ChatGPT.
+- **0.16.0** (19 November 2026): Customer sign-in with Clerk: a business that runs its own Clerk application can make its plugin answer only its signed-in customers or members.
+- **0.15.0** (18 November 2026): Software & SaaS plugins get a menu made for software (Features, Pricing, Help & guides, Support, Book a demo), and every business's plugin describes only the business to ChatGPT.
+- **0.14.0** (18 November 2026): A business's plugin shows its full name in ChatGPT, the business's name with what it is, and its own logo as the plugin's icon.
 - **0.13.0** (18 November 2026): A pay step in the card after a request with checkout: the total, a Pay now button to the business's own checkout page, and an I've paid button that checks the payment.
 - **0.12.0** (17 November 2026): Coworking & Offices: a business can publish its member businesses, so people can find a member by name, kind of business or what they need or offer, and contact it directly.
-- **0.11.0** (17 November 2026): Every tool states whether it only reads, whether its action can be taken back and whether it reaches outside the business's own data, as ChatGPT's plug-in directory requires.
-- **0.10.0** (17 November 2026): The plug-in introduces itself to ChatGPT and other clients with a description and a website, and BizPlug's industry-wide plug-ins with the BizPlug logo, privacy policy, terms and support contact.
+- **0.11.0** (17 November 2026): Every tool states whether it only reads, whether its action can be taken back and whether it reaches outside the business's own data, as ChatGPT's plugin directory requires.
+- **0.10.0** (17 November 2026): The plugin introduces itself to ChatGPT and other clients with a description and a website, and BizPlug's industry-wide plugins with the BizPlug logo, privacy policy, terms and support contact.
 - **0.9.0** (16 November 2026): Checkout on the business's own Stripe or Checkout.com account, when it has connected one: customers pay for an order or booking right after the request, and the status check asks the provider whether it was paid.
 - **0.8.0** (16 November 2026): Clear answers on how to pay: the business's own payment page when it has one, offered whenever a customer asks, and payment never taken in the chat.
 - **0.7.0** (16 November 2026): The business's own buttons (WhatsApp, booking, directions, reviews, social media) on the menu card and next to availability, with presses counted for the business.
 - **0.6.0** (16 November 2026): Buttons to the business's own pages, when it has saved them in the portal: a payment page after a sent request, and its booking page, directions and review page with its contact details.
 - **0.5.0** (16 November 2026): A WhatsApp button to the business's own number, with its contact details and after a sent request, when the business has saved its number in the portal.
-- **0.4.0** (16 November 2026): Browsing by tapping in the card: quick options on each form, search and category filters on a list, an item or option on its own screen with Back, the business's published questions and answers, and choosing the business on an industry-wide plug-in.
+- **0.4.0** (16 November 2026): Browsing by tapping in the card: quick options on each form, search and category filters on a list, an item or option on its own screen with Back, the business's published questions and answers, and choosing the business on an industry-wide plugin.
 - **0.3.0** (16 November 2026): Results show inside the card (prices, availability, open times, estimates and statuses), and a request can be sent straight from a result.
 - **0.2.0** (16 November 2026): A menu card in ChatGPT, with a button and a short form for each thing a customer can do.
-- **0.1.0** (15 November 2026): The plug-in's tools for the industry, answers from the business's own information, and a text menu of what it can do.
+- **0.1.0** (15 November 2026): The plugin's tools for the industry, answers from the business's own information, and a text menu of what it can do.
 
-A business's own plug-in stays on the version it was published with until the business upgrades it.
+A business's own plugin stays on the version it was published with until the business upgrades it.
 
 ## Files
 
 - `plugin.json`: name, description, starter prompts and review test cases
-- `mcp.json`: the plug-in's MCP server URL
+- `mcp.json`: the plugin's MCP server URL
 - `data/`: the datasets a business provides, with CSV templates and instructions
 
 Generated from the BizPlug website's data files. Do not edit by hand.

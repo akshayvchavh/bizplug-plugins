@@ -6,13 +6,13 @@ import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 
 /**
- * The check of an industry file: community/industries/<slug>.json in the public plug-in repository
+ * The check of an industry file: community/industries/<slug>.json in the public plugin repository
  * (github.com/msg2ai/bizplug-plugins). One function, with no imports, because it runs in three places that must
  * agree: the public repository's own industries/check-industry.ts (this file's text is written into it by
  * scripts/plugins-industry-proposals.ts, so this file is public), the preview of an open pull request
  * (industry-proposal.ts) and the sync that makes merged files industries (scripts/sync-industries.ts).
  *
- * A file that passes is a complete industry: the fields the plug-in is built from, and optionally the words of its
+ * A file that passes is a complete industry: the fields the plugin is built from, and optionally the words of its
  * page on the website (`page`), a worked chat example (`chat`), an icon, an accent, the day it was added, and how
  * its author is credited (`authorUrl`, `github`).
  * Everything in it is text that is shown or read, never code.
@@ -21,7 +21,7 @@ type IndustryFileRules = {
   engines: string[];
   spans: string[];
   groups: string[];
-  /** Names of tools every plug-in already has. */
+  /** Names of tools every plugin already has. */
   commonTools: string[];
   /** Slugs of the industries built into the website: a file may not take one. */
   builtIn: string[];
@@ -29,11 +29,11 @@ type IndustryFileRules = {
   existing: { slug: string; name: string; group: string; engine: string; /** What it covers and a customer question. */ about: string }[];
   icons: string[];
   accents: string[];
-  /** Options a file may switch on: each adds tools, menu options and data files already built into the plug-in, on the engines (and stay spans) it was built for. */
+  /** Options a file may switch on: each adds tools, menu options and data files already built into the plugin, on the engines (and stay spans) it was built for. */
   options: { id: string; adds: string; engines: string[]; spans?: string[] }[];
-  /** Tool names the plug-in may already use (every engine's, every option's): a collection's tool may not take one. */
+  /** Tool names the plugin may already use (every engine's, every option's): a collection's tool may not take one. */
   reservedTools: string[];
-  /** Data file names (without .csv) the plug-in already uses: a collection's key may not take one. */
+  /** Data file names (without .csv) the plugin already uses: a collection's key may not take one. */
   reservedFiles: string[];
   /** The column types a collection may use. */
   columnTypes: string[];
@@ -97,11 +97,11 @@ function industryFileProblems(p: Record<string, unknown>, rules: IndustryFileRul
   ["lookup", "request", "status"].forEach((k, i) => {
     const n = names[i];
     if (typeof n !== "string" || !/^[a-z][a-z0-9_]{2,40}$/.test(n)) out.push(`tools.${k} must be a tool name: lower case, digits and underscores, 3 to 41 characters.`);
-    else if (rules.commonTools.includes(n)) out.push(`tools.${k} is the name of a tool every plug-in already has: ${n}.`);
+    else if (rules.commonTools.includes(n)) out.push(`tools.${k} is the name of a tool every plugin already has: ${n}.`);
   });
   if (new Set(names).size !== 3) out.push("the three tool names must be different.");
   for (const k of Object.keys(tools)) if (!["lookup", "request", "status"].includes(k)) out.push(`tools has an unknown key: ${k}.`);
-  // Options: capabilities the plug-in already has (members, an event guide, a rental concierge...), switched on by name.
+  // Options: capabilities the plugin already has (members, an event guide, a rental concierge...), switched on by name.
   if (p.options !== undefined) {
     if (!Array.isArray(p.options) || p.options.some((o) => typeof o !== "string")) out.push(`options must be a list of option names: ${rules.options.map((o) => o.id).join(", ")}.`);
     else {
@@ -152,7 +152,7 @@ function industryFileProblems(p: Record<string, unknown>, rules: IndustryFileRul
       for (const k of Object.keys(g)) if (!["headline", "problem", "valueProps", "moments", "journeys", "faqs"].includes(k)) out.push(`page has an unknown key: ${k}.`);
     }
   }
-  // The worked example on the page: what a customer asks, what the plug-in shows, and what is sent.
+  // The worked example on the page: what a customer asks, what the plugin shows, and what is sent.
   if (p.chat !== undefined) {
     const c = p.chat as Record<string, unknown> | null;
     if (!c || typeof c !== "object" || Array.isArray(c)) out.push("chat must be an object.");
@@ -196,7 +196,7 @@ function industryFileProblems(p: Record<string, unknown>, rules: IndustryFileRul
         };
         const key = String(c.key ?? "");
         if (!/^[a-z][a-z0-9_]{1,20}$/.test(key)) out.push(`${at}.key must be 2 to 21 lower-case letters, digits or underscores, starting with a letter: it is the data file's name (key.csv).`);
-        else if (rules.reservedFiles.includes(key)) out.push(`${at}.key ${key} is already a data file of the plug-in: choose another.`);
+        else if (rules.reservedFiles.includes(key)) out.push(`${at}.key ${key} is already a data file of the plugin: choose another.`);
         else if (keys.has(key)) out.push(`${at}.key ${key} is used twice.`);
         keys.add(key);
         const tool = String(c.tool ?? "");
@@ -320,7 +320,7 @@ function industryFileProblems(p: Record<string, unknown>, rules: IndustryFileRul
           const x = rf as Record<string, unknown>;
           const fk = String(x.key ?? "");
           if (!/^[a-z][a-z0-9_]{0,29}$/.test(fk)) out.push(`${fa}.key must be lower-case letters, digits or underscores, starting with a letter.`);
-          else if (F.reservedFieldKeys.includes(fk)) out.push(`${fa}.key ${fk} is a name the plug-in uses itself: choose another.`);
+          else if (F.reservedFieldKeys.includes(fk)) out.push(`${fa}.key ${fk} is a name the plugin uses itself: choose another.`);
           else if (seen.has(fk)) out.push(`${fa}.key ${fk} is used twice.`);
           seen.add(fk);
           if (!isText(x.label) || x.label.length > F.label) out.push(`${fa}.label must be text of at most ${F.label} characters.`);
@@ -370,7 +370,7 @@ type SimilarIndustry = { slug: string; name: string; why: string };
 
 /**
  * The existing industries to look at before adding a new one, since a business usually fits an existing industry's
- * plug-in under its own name. Each is scored on the words it shares with the file: a word of the name counts three,
+ * plugin under its own name. Each is scored on the words it shares with the file: a word of the name counts three,
  * a word of what it covers or of its customer question one, and the same group on the same engine one more. A hint for
  * the contributor and the reviewer, never a reason to refuse the file. At most `max`, most alike first.
  */
@@ -1715,6 +1715,6 @@ if (similar.length) {
   console.log("");
   console.log("⚠ Before you propose it, look at these existing industries (INDUSTRIES.md):");
   for (const s of similar) console.log("  - " + s.name + " (" + s.slug + "): " + s.why);
-  console.log("  A business that fits one of them uses that industry's plug-in, under its own name and with its own services, prices and colours: no new industry is needed.");
+  console.log("  A business that fits one of them uses that industry's plugin, under its own name and with its own services, prices and colours: no new industry is needed.");
   console.log("  If none fits, say in your pull request which is closest and what a customer does in yours that it cannot.");
 }

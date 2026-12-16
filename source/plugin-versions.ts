@@ -1,7 +1,7 @@
-// The versions of the industry plug-ins, oldest first. The last entry is the current one (PLUGIN_VERSION in
-// plugins.ts; `pnpm plugins:check` fails if they differ). A plug-in published from the client portal is pinned
+// The versions of the industry plugins, oldest first. The last entry is the current one (PLUGIN_VERSION in
+// plugins.ts; `pnpm plugins:check` fails if they differ). A plugin published from the client portal is pinned
 // to the version it was published with and keeps that version's behaviour until the client upgrades it in the
-// portal (portal/publish.ts). Plug-ins served from profile files and the industry-wide plug-ins always run the
+// portal (portal/publish.ts). Plugins served from profile files and the industry-wide plugins always run the
 // current version.
 //
 // When a change alters what customers see or what the assistant is told, add a version here with its notes
@@ -19,7 +19,7 @@ export type PluginFeatures = {
    * Browsing in the card: tap-to-choose options on the forms (the business's own categories and services, date
    * and party-size shortcuts), category filters and search on a list, an item or option opened on its own
    * screen with Back, the business's published questions and answers in the card, and, on the industry-wide
-   * plug-in, choosing the business in the card.
+   * plugin, choosing the business in the card.
    */
   cardNavigation: boolean;
   /**
@@ -50,8 +50,8 @@ export type PluginFeatures = {
    */
   stripeCheckout: boolean;
   /**
-   * The plug-in says who it is when a client connects: a description, its website and, for BizPlug's own
-   * industry-wide plug-ins, the BizPlug logo, with the privacy policy, terms and support contact.
+   * The plugin says who it is when a client connects: a description, its website and, for BizPlug's own
+   * industry-wide plugins, the BizPlug logo, with the privacy policy, terms and support contact.
    */
   listingDetails: boolean;
   /**
@@ -60,7 +60,7 @@ export type PluginFeatures = {
    */
   fullAnnotations: boolean;
   /**
-   * Coworking & Offices only: the business's member businesses in the plug-in (members.csv). find_members
+   * Coworking & Offices only: the business's member businesses in the plugin (members.csv). find_members
    * searches them by name, kind of business, or what a person needs or offers; the card gets a Members button
    * with search, filters, each member on its own screen and "Find a collaborator". Contact is direct, with the
    * details the business lists for the member: nobody introduces or forwards.
@@ -73,9 +73,9 @@ export type PluginFeatures = {
    */
   payCard: boolean;
   /**
-   * A business's plug-in tells ChatGPT its full name: the business's name and what it is (its profile's tagline,
-   * or the industry plug-in's name), e.g. "msg2ai – AI messaging for hotels, rentals and events", and its logo as
-   * the plug-in's icon when it has one.
+   * A business's plugin tells ChatGPT its full name: the business's name and what it is (its profile's tagline,
+   * or the industry plugin's name), e.g. "msg2ai – AI messaging for hotels, rentals and events", and its logo as
+   * the plugin's icon when it has one.
    */
   fullName: boolean;
   /**
@@ -85,21 +85,21 @@ export type PluginFeatures = {
    */
   softwareMenu: boolean;
   /**
-   * A business's own plug-in describes only the business to ChatGPT: its instructions no longer present it as
-   * "the … plug-in from BizPlug" with BizPlug's address, and its answers no longer ask ChatGPT to mention BizPlug.
-   * The card's Contact BizPlug bar stays. Industry-wide plug-ins, which are BizPlug's own, are unchanged.
+   * A business's own plugin describes only the business to ChatGPT: its instructions no longer present it as
+   * "the … plugin from BizPlug" with BizPlug's address, and its answers no longer ask ChatGPT to mention BizPlug.
+   * The card's Contact BizPlug bar stays. Industry-wide plugins, which are BizPlug's own, are unchanged.
    */
   businessOnlyInstructions: boolean;
   /**
    * Customer sign-in with Clerk (customer-sign-in.ts): when the business saved its Clerk keys under Integrations,
-   * its plug-in answers only customers signed in to the business's own Clerk application. ChatGPT asks them to sign
-   * in when they add the plug-in. Without saved keys nothing changes.
+   * its plugin answers only customers signed in to the business's own Clerk application. ChatGPT asks them to sign
+   * in when they add the plugin. Without saved keys nothing changes.
    */
   customerSignIn: boolean;
   /**
    * Account tools (app-tools.ts): a software business that runs its own MCP server can offer that server's tools
-   * in its plug-in, for customers signed in with its Clerk application. While they are saved, sign-in is asked
-   * only for those tools and the rest of the plug-in stays open. Without a saved address nothing changes.
+   * in its plugin, for customers signed in with its Clerk application. While they are saved, sign-in is asked
+   * only for those tools and the rest of the plugin stays open. Without a saved address nothing changes.
    */
   appTools: boolean;
   /**
@@ -116,13 +116,13 @@ export type PluginFeatures = {
   accountSend: boolean;
   /**
    * Card banner (0.21.0): a business's own wide picture at the top of its card's menu, like the event pictures of
-   * Visit Pass cards. Set on the plug-in page in the portal (`integrations.banner`) or as `banner` in a profile
+   * Visit Pass cards. Set on the plugin page in the portal (`integrations.banner`) or as `banner` in a profile
    * file, and served through BizPlug's own site (`/banner/<industry>/<slug>`), the only image origin the card
    * declares. Without a banner nothing changes.
    */
   cardBanner: boolean;
   /**
-   * Member messages (0.21.0): on a plug-in with members, write_to_member drafts a first message from the person to
+   * Member messages (0.21.0): on a plugin with members, write_to_member drafts a first message from the person to
    * one member, and the card's member screen offers Write to them. The person sends it from their own email or
    * WhatsApp; nothing is sent by the card, the business or BizPlug.
    */
@@ -150,7 +150,7 @@ export type PluginFeatures = {
    */
   claudeCard: boolean;
   /**
-   * Password sign-in (password-sign-in.ts): the business chooses which of its plug-in's tools are restricted and
+   * Password sign-in (password-sign-in.ts): the business chooses which of its plugin's tools are restricted and
    * keeps a list of emails and passwords. A restricted tool asks the customer to sign in on BizPlug's login page
    * (OAuth, BizPlug as the authorization server); everything else stays open.
    */
@@ -183,7 +183,7 @@ export type PluginFeatures = {
   /**
    * 0.29.0: the booking screen by the day (car rental, coworking, venues: a first and a last day) and for one date
    * (tickets: theme parks, museums, cruises, tours, matches; adults and children), with each day at its own published
-   * rate (day-rates.ts: weekday rates and rates by date). Without the flag those plug-ins keep the date fields and list.
+   * rate (day-rates.ts: weekday rates and rates by date). Without the flag those plugins keep the date fields and list.
    */
   dateCalendar: boolean;
   /**
@@ -216,7 +216,7 @@ export type PluginFeatures = {
   agentMode: boolean;
   /**
    * 0.35.0: a YouTube video in Social media plays inside the card (social-feed.ts `youtubeVideo`): YouTube's own
-   * player, built when the customer taps the post, with a Short upright. Only for a business's own plug-in whose
+   * player, built when the customer taps the post, with a Short upright. Only for a business's own plugin whose
    * social media has YouTube videos; its card may then frame youtube-nocookie.com and nothing else. Without the
    * flag every post opens on its network and the card frames nothing.
    */
@@ -252,7 +252,7 @@ export type PluginFeatures = {
   formSlots: boolean;
   /**
    * 0.94.0 (`filipinoCardLanguage`): the card's own words are offered in Filipino too, in the language picker and
-   * in the CSV of texts a business may translate. Nothing changes for a plug-in that does not choose Filipino.
+   * in the CSV of texts a business may translate. Nothing changes for a plugin that does not choose Filipino.
    */
   filipinoCardLanguage: boolean;
   /**
@@ -269,11 +269,11 @@ export type PluginFeatures = {
    * assistant is told how to plan from get_food_menu (or the order price list): ask what is missing, propose only
    * published dishes at their exact prices with quantities, a total and the amount per person, say the restaurant
    * confirms allergens and diets and that nothing is ordered or reserved, and offer the reservation request. A
-   * plug-in on 0.97.0 keeps plan_meal and its screens.
+   * plugin on 0.97.0 keeps plan_meal and its screens.
    */
   mealPlanChat: boolean;
   /**
-   * 0.99.0 (order-provider.ts, engines.ts `providerOrder`, plugin-mcp.ts): an order-engine plug-in whose business
+   * 0.99.0 (order-provider.ts, engines.ts `providerOrder`, plugin-mcp.ts): an order-engine plugin whose business
    * connected a partner integration by the order/1 contract (a restaurant's POS such as Tilby, a shop's Shopify or
    * WooCommerce) reads its menu or catalog from it, prices the basket with the system's signed quote and places the
    * order there as a request the business confirms, and the status tool reads the order's state there. Without the
@@ -281,7 +281,7 @@ export type PluginFeatures = {
    */
   orderProvider: boolean;
   /**
-   * 0.100.0 (appt-provider.ts, engines.ts `providerAppt`, plugin-mcp.ts): an appointment plug-in whose business
+   * 0.100.0 (appt-provider.ts, engines.ts `providerAppt`, plugin-mcp.ts): an appointment plugin whose business
    * connected a partner integration by the appt/1 contract (a scheduling system such as Cal.com) reads its services
    * and real open times from it, asks it for a signed offer for the time the customer picked, and makes the
    * appointment there by the business's choice (booked at once, a request the business confirms, or the business's own
@@ -290,7 +290,7 @@ export type PluginFeatures = {
    */
   apptProvider: boolean;
   /**
-   * 0.101.0 (quote-provider.ts, engines.ts `providerJob`, plugin-mcp.ts): a quote-engine plug-in whose business
+   * 0.101.0 (quote-provider.ts, engines.ts `providerJob`, plugin-mcp.ts): a quote-engine plugin whose business
    * connected a partner integration by the quote/1 contract (a job or quoting system such as Jobber) reads its services
    * and how each is priced from it, asks it for a signed estimate of the job (the answers to the business's questions
    * and a postal code included), and sends the request there for the business to price and confirm; the status tool
@@ -298,7 +298,7 @@ export type PluginFeatures = {
    */
   quoteProvider: boolean;
   /**
-   * 0.101.0 (activity-provider.ts, engines.ts `providerActivity`): a plug-in booked for one date whose business
+   * 0.101.0 (activity-provider.ts, engines.ts `providerActivity`): a plugin booked for one date whose business
    * connected an activity/1 integration (a tour, ticket or activity booking system such as Bókun) reads its products,
    * start times and places left from it, gets a signed price for the customer's tickets and books there by the
    * business's choice (booked at once, a request it confirms, or the offer's own booking link); the status tool reads
@@ -306,14 +306,14 @@ export type PluginFeatures = {
    */
   activityProvider: boolean;
   /**
-   * 0.101.0 (rental-provider.ts, engines.ts `providerRental`): a plug-in booked by the day whose business connected a
+   * 0.101.0 (rental-provider.ts, engines.ts `providerRental`): a plugin booked by the day whose business connected a
    * rental/1 integration (a rental or booking system such as Booqable) reads what it rents out and what is free from
    * opening on the first day to closing on the last, gets a signed price for one rental and books there by the
    * business's choice; the status tool reads the booking's state there. Without the flag the published rates stay.
    */
   rentalProvider: boolean;
   /**
-   * 0.101.0 (track-provider.ts, engines.ts `providerTrack`): a track-engine plug-in whose organization connected a
+   * 0.101.0 (track-provider.ts, engines.ts `providerTrack`): a track-engine plugin whose organization connected a
    * track/1 integration (a membership or records system such as Wild Apricot) looks records up there by reference and
    * the email on the record (status only), lists the members it publishes there in find_members, and sends requests
    * there as the kind the person chose; the status tool reads their state there. Without the flag the published
@@ -354,7 +354,7 @@ export type PluginFeatures = {
   /**
    * 0.111.0 (the card's `layoutCtx`, layouts/showcase and layouts/hotel): a menu layout is told it may draw an ask
    * bar (`ctx.ask`). Showcase and Grand Hotel draw one under their pictures: what the customer types is sent to the
-   * chat as their question, which the assistant answers with the plug-in's tools. Without the flag those layouts
+   * chat as their question, which the assistant answers with the plugin's tools. Without the flag those layouts
    * are the page they were.
    */
   /**
@@ -367,29 +367,29 @@ export type PluginFeatures = {
   /**
    * 0.123.0: an activity may email the person their own result (the kit's mail capability, activity-mail.ts), once
    * they have seen what goes out and pressed Send, and keep a build under a code the portal's /portal/claim turns into
-   * a plug-in (claim); Build mine's preview becomes a card with Coming soon buttons and a contact form. Older plug-ins
+   * a plugin (claim); Build mine's preview becomes a card with Coming soon buttons and a contact form. Older plugins
    * answer that neither is offered.
    */
   activityNextSteps: boolean;
   /**
    * 0.124.0 (engines.ts `providerOrder`, order-provider.ts `providerOrderLink`): an order through an order/1
    * integration whose signed quote offers only `partner_link` is finished on the business's own checkout page. The
-   * adapter answers a link on a host its listing names; the plug-in gives it once, and sends no customer detail.
+   * adapter answers a link on a host its listing names; the plugin gives it once, and sends no customer detail.
    * Without it such a quote is sent to the business as a request by email, as before.
    */
   orderCheckoutLink: boolean;
   /**
    * 0.125.0 (activities.ts `classicActivity`, activity-progress.ts): Build mine marks a build that met its 30 seconds
-   * as a completed challenge and saves every finished build under its code without a press (My saved plug-in, Make it
+   * as a completed challenge and saves every finished build under its code without a press (My saved plugin, Make it
    * real before); Step by step runs a stopwatch and, with a code saved in the chat, starts it by itself, opens the
-   * portal with the code and ticks the steps the portal reports as reached. Older plug-ins get both as they were.
+   * portal with the code and ticks the steps the portal reports as reached. Older plugins get both as they were.
    */
   challengeDone: boolean;
   /**
    * 0.126.0 (activities.ts claim.status `live`, activity-progress.ts, page-reader.ts `linkedPages`): the 3-minute
    * challenge. A page-reader job may also read the pages the home page links to for services and questions, and the
-   * code's status gives the started plug-in's test address, its menu there, and when ChatGPT first reached it and
-   * first ran a tool on it. Older plug-ins get none of it.
+   * code's status gives the started plugin's test address, its menu there, and when ChatGPT first reached it and
+   * first ran a tool on it. Older plugins get none of it.
    */
   quickSetup: boolean;
   /**
@@ -411,7 +411,7 @@ export type PluginFeatures = {
    */
   stayPictures: boolean;
   /**
-   * 0.37.0: an order plug-in whose business published a delivery fee (\`delivery_fee\` in business.csv, \`deliveryFee\`
+   * 0.37.0: an order plugin whose business published a delivery fee (\`delivery_fee\` in business.csv, \`deliveryFee\`
    * on the profile) adds it to a delivery order: its own line, the total, and the checkout. The price list says what
    * delivery costs. Without the flag, or without a fee, a delivery order's total is the items only, as before.
    */
@@ -441,7 +441,7 @@ export type PluginFeatures = {
   agentCheckout: boolean;
   /**
    * 0.41.0: booking on WhatsApp beyond hotel nights (engines.ts \`whatsappOther\`). A business with \`whatsappBooking\`
-   * in an industry booked by the day or for one date gets Book on WhatsApp too, and in a plug-in booked by the night
+   * in an industry booked by the day or for one date gets Book on WhatsApp too, and in a plugin booked by the night
    * an option may be booked once for the stay (\`per\` on the option, inventory.csv \`per\`: person or booking), such
    * as an activity next to rooms, priced once and booked on WhatsApp or by request. Without the flag WhatsApp
    * booking is for rooms by the night only and \`per\` is ignored.
@@ -505,7 +505,7 @@ export type PluginFeatures = {
   /**
    * 0.49.0: Ask the assistant in the chat (plugin-widget.ts \`askOwn\`, plugin-mcp.ts \`ASK_IN_CHAT_RULE\`). The card's
    * Ask ChatGPT buttons (about a pick, a topic, an event, a member or the weather) send a question the assistant answers
-   * itself, without opening the plug-in again; the card stays on its screen and, on a computer, asks the host to float
+   * itself, without opening the plugin again; the card stays on its screen and, on a computer, asks the host to float
    * it (picture-in-picture) while the answer arrives. The menu gets a Full screen button. The host decides the mode.
    */
   askInChat: boolean;
@@ -525,7 +525,7 @@ export type PluginFeatures = {
   /** 0.53.0: tool descriptions say only what a tool does; the rules for using them are in the server's instructions. */
   plainDescriptions: boolean;
   /**
-   * 0.54.0: Ticket Tailor (ticket-tailor.ts), on events plug-ins. A business that connected its own Ticket Tailor box
+   * 0.54.0: Ticket Tailor (ticket-tailor.ts), on events plugins. A business that connected its own Ticket Tailor box
    * office under Integrations gets \`find_tickets\`: its published, upcoming events with each ticket type's price and
    * whether it is on sale (and what is left, when it shows that to buyers), with the event's own Ticket Tailor checkout
    * link. Read-only: nothing about a buyer is read, and tickets are bought on Ticket Tailor. Without the flag, or
@@ -534,14 +534,14 @@ export type PluginFeatures = {
   ticketTailor: boolean;
   /**
    * 0.55.0: the tickets in the card (plugin-widget.ts \`ticketsView\`): a **Tickets** menu option (kind \`tickets\`) on an
-   * events plug-in with a connected Ticket Tailor box office, and \`find_tickets\`' result drawn as a screen: each
+   * events plugin with a connected Ticket Tailor box office, and \`find_tickets\`' result drawn as a screen: each
    * upcoming event with its date, place and ticket types (price, sold out or on sale, what is left where the business
    * shows it) and **Buy tickets**, which opens the event's own Ticket Tailor checkout through /tickets/<industry>/<slug>/<event>.
    * Without the flag the answer is text in the chat, as in 0.54.0.
    */
   ticketsCard: boolean;
   /**
-   * 0.56.0: Humanitix (humanitix.ts) next to Ticket Tailor on events plug-ins. A business that connected its own
+   * 0.56.0: Humanitix (humanitix.ts) next to Ticket Tailor on events plugins. A business that connected its own
    * Humanitix account gets \`find_tickets\` (and the card's Tickets) from it: its published, public, upcoming events and
    * ticket types with the event's Humanitix page to buy them. Nothing about a buyer is read for it. Without the flag a
    * Humanitix account is not offered; Ticket Tailor, when both are connected, comes first.
@@ -555,7 +555,7 @@ export type PluginFeatures = {
    */
   eventPanels: boolean;
   /**
-   * 0.58.0 (registration-self-service.ts): an events plug-in whose business connected Ticket Tailor or Humanitix and
+   * 0.58.0 (registration-self-service.ts): an events plugin whose business connected Ticket Tailor or Humanitix and
    * switched it on offers My registration in the card. The attendee types their email, gets a 6-digit code there, and
    * sees and changes only the registrations on that email. The tool is the card's alone (hidden from the assistant).
    */
@@ -567,7 +567,7 @@ export type PluginFeatures = {
    */
   linkedinProfiles: boolean;
   /**
-   * 0.60.0 (plugin-mcp.ts `forClaude`): a business's plug-in may leave tools out when the client is Claude (`claude.without`
+   * 0.60.0 (plugin-mcp.ts `forClaude`): a business's plugin may leave tools out when the client is Claude (`claude.without`
    * on the profile), with their menu options: the same address then offers Claude a shorter tool list than ChatGPT.
    * Without the flag every client gets the same tools.
    */
@@ -641,13 +641,13 @@ export type PluginFeatures = {
    */
   cardFooter: boolean;
   /**
-   * 0.76.0 (industry-languages.ts): an industry-wide plug-in (`/plugin/<industry>`) supports every card language.
+   * 0.76.0 (industry-languages.ts): an industry-wide plugin (`/plugin/<industry>`) supports every card language.
    * None is on by default: the card stays in English until the customer chooses a business that offers a language
-   * on its own card, and then shows that business in it. A business's own plug-in is not changed. Without the flag
-   * an industry-wide plug-in is in English only.
+   * on its own card, and then shows that business in it. A business's own plugin is not changed. Without the flag
+   * an industry-wide plugin is in English only.
    */
   sharedCardLanguages: boolean;
-  /** 0.77.0 (stay-provider.ts): a plug-in booked by the night reads its stays from a partner integration the business connected, and books on its signed quote. */
+  /** 0.77.0 (stay-provider.ts): a plugin booked by the night reads its stays from a partner integration the business connected, and books on its signed quote. */
   stayProvider: boolean;
   /**
    * 0.78.0 (industry-functions.ts `texts`): some industries name their three tools and menu options in their own
@@ -662,7 +662,7 @@ export type PluginFeatures = {
    */
   moreIndustryTexts: boolean;
   /**
-   * 0.80.0 (engines.ts `providerStay`, plugin-mcp.ts): a plug-in whose stays come from a partner integration names
+   * 0.80.0 (engines.ts `providerStay`, plugin-mcp.ts): a plugin whose stays come from a partner integration names
    * the booking system (PMS) its listing states, such as "its booking system (Hospitable)", where the assistant is
    * told where the open nights and the signed price come from. Without the flag it says "its booking system" only.
    */
@@ -696,12 +696,12 @@ export type PluginFeatures = {
   managerContact: boolean;
   /**
    * 0.128.0 (industry-functions.ts `contactWords.flag` and `lookupWords`, plugin-mcp.ts `contactFor` and `lookupFor`):
-   * a real estate plug-in's menu reads Homes and showing times for its look-up option and Connect with the Realtor for
+   * a real estate plugin's menu reads Homes and showing times for its look-up option and Connect with the Realtor for
    * its Contact option. Without the flag they stay Showing times and Contact the business.
    */
   realtorMenu: boolean;
   /**
-   * 0.108.0 (plugin-mcp.ts `contactFor`): the Contact option of a plug-in that lists events with fixed dates
+   * 0.108.0 (plugin-mcp.ts `contactFor`): the Contact option of a plugin that lists events with fixed dates
    * (events-list.ts) reads Contact the organiser. Without the flag it stays Contact the business.
    */
   calendarOrganiser: boolean;
@@ -711,17 +711,17 @@ export type PluginFeatures = {
    */
   eventRows: boolean;
   /**
-   * 0.110.0 (plugin-mcp.ts `eventsFirst`, plugin-widget.ts `firstScreen`): the card of a plug-in that lists events
+   * 0.110.0 (plugin-mcp.ts `eventsFirst`, plugin-widget.ts `firstScreen`): the card of a plugin that lists events
    * with fixed dates opens on its events list. Without the flag it opens on the menu.
    */
   eventsFirst: boolean;
   /**
-   * 0.112.0 (plugin-mcp.ts `eventsMenu`, plugin-widget.ts `menuEvents`): the menu of a plug-in that lists events with
+   * 0.112.0 (plugin-mcp.ts `eventsMenu`, plugin-widget.ts `menuEvents`): the menu of a plugin that lists events with
    * fixed dates shows those events under its options, and the card no longer opens on the events screen (eventsFirst).
    */
   eventsMenu: boolean;
   /**
-   * 0.113.0 (plugin-mcp.ts `eventsHome`, plugin-widget.ts `evHome`): the card of a plug-in that lists events with fixed
+   * 0.113.0 (plugin-mcp.ts `eventsHome`, plugin-widget.ts `evHome`): the card of a plugin that lists events with fixed
    * dates opens on its events list, the other options as small buttons above it; Details opens the event's panel.
    */
   eventsHome: boolean;
@@ -858,14 +858,14 @@ export type PluginFeatures = {
   /**
    * 0.139.0 (the kit's runtime.js, game-kit.js): every game gets GamezPlug's game kit as ctx.kit (pure helpers for
    * collisions, timers, shapes, effects and 3D), so games from GamezPlug that use it, such as Canyon Glide, are played.
-   * A game that uses the kit is marked `needs` 0.139.0 (pnpm games:sync) and is left out of a plug-in pinned before it
+   * A game that uses the kit is marked `needs` 0.139.0 (pnpm games:sync) and is left out of a plugin pinned before it
    * (activities.ts `profileActivities`). Without the flag those games are not offered; the others are unchanged.
    */
   gameKit: boolean;
   /**
    * 0.140.0 (activities.ts `activityInput`): open_activity's and activity_step's `activity` is a plain string naming
    * the current activities in its description, not an enum, so ChatGPT and Claude no longer refuse an activity or game
-   * the business turned on after the plug-in was added. Without the flag it is an enum of the activities at the time.
+   * the business turned on after the plugin was added. Without the flag it is an enum of the activities at the time.
    */
   activityNames: boolean;
   /**
@@ -881,7 +881,7 @@ export type PluginFeatures = {
    * date.") before it searches. Without the flag any two dates are searched.
    */
   areaDateChecks: boolean;
-  /** 0.143.0: the Market outlook activity (activities.ts `market.read`, market-provider.ts): an older plug-in leaves it out of the menu. */
+  /** 0.143.0: the Market outlook activity (activities.ts `market.read`, market-provider.ts): an older plugin leaves it out of the menu. */
   marketOutlook: boolean;
   /**
    * 0.90.0 (reservations.ts): on an industry with `reservations` (restaurants), the menu option Make a reservation
@@ -890,7 +890,7 @@ export type PluginFeatures = {
    */
   reservations: boolean;
   /**
-   * 0.136.0 (default-forms.ts, the BizPlug Default Tool): the business's changes to the options and forms its plug-in
+   * 0.136.0 (default-forms.ts, the BizPlug Default Tool): the business's changes to the options and forms its plugin
    * gets from code: one switched off leaves the menu and the tool list, an engine option shows the business's words
    * on the menu, and an industry form (Make a reservation, Leave a review) is the business's own copy, with the same
    * tool name. Without the flag the code's are served as they are.
@@ -915,8 +915,8 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.1.0",
     date: "2026-11-15",
-    summary: "The plug-in's tools for the industry, answers from the business's own information, and a text menu of what it can do.",
-    notes: ["The plug-in's tools for your industry, questions answered from your own information, and a text menu of what it can do."],
+    summary: "The plugin's tools for the industry, answers from the business's own information, and a text menu of what it can do.",
+    notes: ["The plugin's tools for your industry, questions answered from your own information, and a text menu of what it can do."],
     features: { propertyList: false, autoGuestCodes: false, visits: false, claudeCard: false, passwordSignIn: false, showcase: false, memberDetails: false, stayCalendar: false, eventDetails: false, dateCalendar: false, socialFeed: false, menuLayouts: false, formLinks: false, customForms: false, agentMode: false, socialVideo: false, formsFirst: false, deliveryFee: false, cardLanguages: false, moreCardLanguages: false, agentCheckout: false, mixedBooking: false, eventsList: false, listingPanel: false, featuredEvents: false, listingGrid: false, directOffers: false, directOfferCard: false, concierge: false, askInChat: false, itineraries: false, picksTitle: false, titleAnnotations: false, plainDescriptions: false, ticketTailor: false, ticketsCard: false, humanitix: false, eventPanels: false, attendeeUpdates: false, linkedinProfiles: false, claudeVersion: false, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, menuCard: false, cardResults: false, cardNavigation: false, whatsappContact: false, businessLinks: false, quickActions: false, paymentAnswers: false, stripeCheckout: false, listingDetails: false, fullAnnotations: false, members: false, payCard: false, fullName: false, softwareMenu: false, businessOnlyInstructions: false, customerSignIn: false, appTools: false, accountMenu: false, accountSend: false, cardBanner: false, memberMessages: false, eventGuide: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false, layoutAsk: false, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
   {
@@ -943,7 +943,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     version: "0.4.0",
     date: "2026-11-16",
     summary:
-      "Browsing by tapping in the card: quick options on each form, search and category filters on a list, an item or option on its own screen with Back, the business's published questions and answers, and choosing the business on an industry-wide plug-in.",
+      "Browsing by tapping in the card: quick options on each form, search and category filters on a list, an item or option on its own screen with Back, the business's published questions and answers, and choosing the business on an industry-wide plugin.",
     notes: [
       "Customers browse by tapping: your own categories and services, and shortcuts for dates and party size, appear as buttons on each form.",
       "A list can be searched and filtered by category in the card, and each item or option opens on its own screen, with Back to return.",
@@ -956,7 +956,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-16",
     summary: "A WhatsApp button to the business's own number, with its contact details and after a sent request, when the business has saved its number in the portal.",
     notes: [
-      "A WhatsApp button to your own number: save your WhatsApp number and a first message under Integrations on your plug-in page, and customers can open a chat with you from your contact details and after they send a request.",
+      "A WhatsApp button to your own number: save your WhatsApp number and a first message under Integrations on your plugin page, and customers can open a chat with you from your contact details and after they send a request.",
       "Requests still reach you by email as before. WhatsApp is an extra way for a customer to reach you, and nothing is sent until they press send in WhatsApp.",
     ],
     features: { propertyList: false, autoGuestCodes: false, visits: false, claudeCard: false, passwordSignIn: false, showcase: false, memberDetails: false, stayCalendar: false, eventDetails: false, dateCalendar: false, socialFeed: false, menuLayouts: false, formLinks: false, customForms: false, agentMode: false, socialVideo: false, formsFirst: false, deliveryFee: false, cardLanguages: false, moreCardLanguages: false, agentCheckout: false, mixedBooking: false, eventsList: false, listingPanel: false, featuredEvents: false, listingGrid: false, directOffers: false, directOfferCard: false, concierge: false, askInChat: false, itineraries: false, picksTitle: false, titleAnnotations: false, plainDescriptions: false, ticketTailor: false, ticketsCard: false, humanitix: false, eventPanels: false, attendeeUpdates: false, linkedinProfiles: false, claudeVersion: false, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, menuCard: true, cardResults: true, cardNavigation: true, whatsappContact: true, businessLinks: false, quickActions: false, paymentAnswers: false, stripeCheckout: false, listingDetails: false, fullAnnotations: false, members: false, payCard: false, fullName: false, softwareMenu: false, businessOnlyInstructions: false, customerSignIn: false, appTools: false, accountMenu: false, accountSend: false, cardBanner: false, memberMessages: false, eventGuide: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false, layoutAsk: false, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
@@ -967,7 +967,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "Buttons to the business's own pages, when it has saved them in the portal: a payment page after a sent request, and its booking page, directions and review page with its contact details.",
     notes: [
       "A Pay online button after a request, to your own payment page (for example a Stripe Payment Link). BizPlug takes no payment: the customer pays on your page.",
-      "Book online, Get directions and Leave a review buttons with your contact details, each to a link you save under Integrations on your plug-in page.",
+      "Book online, Get directions and Leave a review buttons with your contact details, each to a link you save under Integrations on your plugin page.",
     ],
     features: { propertyList: false, autoGuestCodes: false, visits: false, claudeCard: false, passwordSignIn: false, showcase: false, memberDetails: false, stayCalendar: false, eventDetails: false, dateCalendar: false, socialFeed: false, menuLayouts: false, formLinks: false, customForms: false, agentMode: false, socialVideo: false, formsFirst: false, deliveryFee: false, cardLanguages: false, moreCardLanguages: false, agentCheckout: false, mixedBooking: false, eventsList: false, listingPanel: false, featuredEvents: false, listingGrid: false, directOffers: false, directOfferCard: false, concierge: false, askInChat: false, itineraries: false, picksTitle: false, titleAnnotations: false, plainDescriptions: false, ticketTailor: false, ticketsCard: false, humanitix: false, eventPanels: false, attendeeUpdates: false, linkedinProfiles: false, claudeVersion: false, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, menuCard: true, cardResults: true, cardNavigation: true, whatsappContact: true, businessLinks: true, quickActions: false, paymentAnswers: false, stripeCheckout: false, listingDetails: false, fullAnnotations: false, members: false, payCard: false, fullName: false, softwareMenu: false, businessOnlyInstructions: false, customerSignIn: false, appTools: false, accountMenu: false, accountSend: false, cardBanner: false, memberMessages: false, eventGuide: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false, layoutAsk: false, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
@@ -1000,17 +1000,17 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "Checkout on the business's own Stripe or Checkout.com account, when it has connected one: customers pay for an order or booking right after the request, and the status check asks the provider whether it was paid.",
     notes: [
       "Connect your own Stripe account (sign in with Stripe, or paste a key) or your Checkout.com account under Integrations: after a customer sends an order or booking with a price, they get a Pay now button to a checkout page in your business's name. The money goes to your account, never through BizPlug.",
-      "The price is taken from your published files, never from the chat. Your plug-in confirms each payment with the provider, you get an email when an order is paid, and you can refund it from Payments on your plug-in page.",
-      "Test mode first: no real money. Live payments are switched on for your plug-in once BizPlug has approved it. You still confirm every request yourself.",
+      "The price is taken from your published files, never from the chat. Your plugin confirms each payment with the provider, you get an email when an order is paid, and you can refund it from Payments on your plugin page.",
+      "Test mode first: no real money. Live payments are switched on for your plugin once BizPlug has approved it. You still confirm every request yourself.",
     ],
     features: { propertyList: false, autoGuestCodes: false, visits: false, claudeCard: false, passwordSignIn: false, showcase: false, memberDetails: false, stayCalendar: false, eventDetails: false, dateCalendar: false, socialFeed: false, menuLayouts: false, formLinks: false, customForms: false, agentMode: false, socialVideo: false, formsFirst: false, deliveryFee: false, cardLanguages: false, moreCardLanguages: false, agentCheckout: false, mixedBooking: false, eventsList: false, listingPanel: false, featuredEvents: false, listingGrid: false, directOffers: false, directOfferCard: false, concierge: false, askInChat: false, itineraries: false, picksTitle: false, titleAnnotations: false, plainDescriptions: false, ticketTailor: false, ticketsCard: false, humanitix: false, eventPanels: false, attendeeUpdates: false, linkedinProfiles: false, claudeVersion: false, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, menuCard: true, cardResults: true, cardNavigation: true, whatsappContact: true, businessLinks: true, quickActions: true, paymentAnswers: true, stripeCheckout: true, listingDetails: false, fullAnnotations: false, members: false, payCard: false, fullName: false, softwareMenu: false, businessOnlyInstructions: false, customerSignIn: false, appTools: false, accountMenu: false, accountSend: false, cardBanner: false, memberMessages: false, eventGuide: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false, layoutAsk: false, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
   {
     version: "0.10.0",
     date: "2026-11-17",
-    summary: "The plug-in introduces itself to ChatGPT and other clients with a description and a website, and BizPlug's industry-wide plug-ins with the BizPlug logo, privacy policy, terms and support contact.",
+    summary: "The plugin introduces itself to ChatGPT and other clients with a description and a website, and BizPlug's industry-wide plugins with the BizPlug logo, privacy policy, terms and support contact.",
     notes: [
-      "Your plug-in tells ChatGPT who it is: your business's own summary as its description, and your website as its link.",
+      "Your plugin tells ChatGPT who it is: your business's own summary as its description, and your website as its link.",
       "Nothing changes in how it answers customers or handles requests.",
     ],
     features: { propertyList: false, autoGuestCodes: false, visits: false, claudeCard: false, passwordSignIn: false, showcase: false, memberDetails: false, stayCalendar: false, eventDetails: false, dateCalendar: false, socialFeed: false, menuLayouts: false, formLinks: false, customForms: false, agentMode: false, socialVideo: false, formsFirst: false, deliveryFee: false, cardLanguages: false, moreCardLanguages: false, agentCheckout: false, mixedBooking: false, eventsList: false, listingPanel: false, featuredEvents: false, listingGrid: false, directOffers: false, directOfferCard: false, concierge: false, askInChat: false, itineraries: false, picksTitle: false, titleAnnotations: false, plainDescriptions: false, ticketTailor: false, ticketsCard: false, humanitix: false, eventPanels: false, attendeeUpdates: false, linkedinProfiles: false, claudeVersion: false, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, menuCard: true, cardResults: true, cardNavigation: true, whatsappContact: true, businessLinks: true, quickActions: true, paymentAnswers: true, stripeCheckout: true, listingDetails: true, fullAnnotations: false, members: false, payCard: false, fullName: false, softwareMenu: false, businessOnlyInstructions: false, customerSignIn: false, appTools: false, accountMenu: false, accountSend: false, cardBanner: false, memberMessages: false, eventGuide: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false, layoutAsk: false, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
@@ -1018,9 +1018,9 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.11.0",
     date: "2026-11-17",
-    summary: "Every tool states whether it only reads, whether its action can be taken back and whether it reaches outside the business's own data, as ChatGPT's plug-in directory requires.",
+    summary: "Every tool states whether it only reads, whether its action can be taken back and whether it reaches outside the business's own data, as ChatGPT's plugin directory requires.",
     notes: [
-      "Each tool of your plug-in now states whether it only reads information or sends something that cannot be taken back. ChatGPT uses this to decide when to ask a customer to confirm.",
+      "Each tool of your plugin now states whether it only reads information or sends something that cannot be taken back. ChatGPT uses this to decide when to ask a customer to confirm.",
       "Sending a request is marked as an action that cannot be undone, so ChatGPT may ask the customer to confirm before it is sent. Nothing else changes.",
     ],
     features: { propertyList: false, autoGuestCodes: false, visits: false, claudeCard: false, passwordSignIn: false, showcase: false, memberDetails: false, stayCalendar: false, eventDetails: false, dateCalendar: false, socialFeed: false, menuLayouts: false, formLinks: false, customForms: false, agentMode: false, socialVideo: false, formsFirst: false, deliveryFee: false, cardLanguages: false, moreCardLanguages: false, agentCheckout: false, mixedBooking: false, eventsList: false, listingPanel: false, featuredEvents: false, listingGrid: false, directOffers: false, directOfferCard: false, concierge: false, askInChat: false, itineraries: false, picksTitle: false, titleAnnotations: false, plainDescriptions: false, ticketTailor: false, ticketsCard: false, humanitix: false, eventPanels: false, attendeeUpdates: false, linkedinProfiles: false, claudeVersion: false, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, menuCard: true, cardResults: true, cardNavigation: true, whatsappContact: true, businessLinks: true, quickActions: true, paymentAnswers: true, stripeCheckout: true, listingDetails: true, fullAnnotations: true, members: false, payCard: false, fullName: false, softwareMenu: false, businessOnlyInstructions: false, customerSignIn: false, appTools: false, accountMenu: false, accountSend: false, cardBanner: false, memberMessages: false, eventGuide: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false, layoutAsk: false, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
@@ -1030,9 +1030,9 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-17",
     summary: "Coworking & Offices: a business can publish its member businesses, so people can find a member by name, kind of business or what they need or offer, and contact it directly.",
     notes: [
-      "For coworking plug-ins: upload members.csv with the member businesses that agreed to be listed, and your plug-in gets a Members button. People search your members by name, kind of business or location, and open each one to see what it does, what it is looking for and what it offers.",
-      "Find a collaborator: a person says what they need or what they can offer, and the plug-in shows the members whose entries match.",
-      "Contact is direct: the plug-in shows the website, general email and phone number you list for each member, and the person writes or calls the member themselves. Neither you nor BizPlug introduces, forwards or vouches. Other plug-ins do not change.",
+      "For coworking plugins: upload members.csv with the member businesses that agreed to be listed, and your plugin gets a Members button. People search your members by name, kind of business or location, and open each one to see what it does, what it is looking for and what it offers.",
+      "Find a collaborator: a person says what they need or what they can offer, and the plugin shows the members whose entries match.",
+      "Contact is direct: the plugin shows the website, general email and phone number you list for each member, and the person writes or calls the member themselves. Neither you nor BizPlug introduces, forwards or vouches. Other plugins do not change.",
     ],
     features: { propertyList: false, autoGuestCodes: false, visits: false, claudeCard: false, passwordSignIn: false, showcase: false, memberDetails: false, stayCalendar: false, eventDetails: false, dateCalendar: false, socialFeed: false, menuLayouts: false, formLinks: false, customForms: false, agentMode: false, socialVideo: false, formsFirst: false, deliveryFee: false, cardLanguages: false, moreCardLanguages: false, agentCheckout: false, mixedBooking: false, eventsList: false, listingPanel: false, featuredEvents: false, listingGrid: false, directOffers: false, directOfferCard: false, concierge: false, askInChat: false, itineraries: false, picksTitle: false, titleAnnotations: false, plainDescriptions: false, ticketTailor: false, ticketsCard: false, humanitix: false, eventPanels: false, attendeeUpdates: false, linkedinProfiles: false, claudeVersion: false, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, menuCard: true, cardResults: true, cardNavigation: true, whatsappContact: true, businessLinks: true, quickActions: true, paymentAnswers: true, stripeCheckout: true, listingDetails: true, fullAnnotations: true, members: true, payCard: false, fullName: false, softwareMenu: false, businessOnlyInstructions: false, customerSignIn: false, appTools: false, accountMenu: false, accountSend: false, cardBanner: false, memberMessages: false, eventGuide: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false, layoutAsk: false, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
@@ -1050,10 +1050,10 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.14.0",
     date: "2026-11-18",
-    summary: "A business's plug-in shows its full name in ChatGPT, the business's name with what it is, and its own logo as the plug-in's icon.",
+    summary: "A business's plugin shows its full name in ChatGPT, the business's name with what it is, and its own logo as the plugin's icon.",
     notes: [
-      "ChatGPT shows your plug-in under your business's name followed by what it is, for example \"msg2ai – AI messaging for hotels, rentals and events\", so customers can tell it apart from others.",
-      "If your business.csv has a logo, ChatGPT can show it as your plug-in's icon.",
+      "ChatGPT shows your plugin under your business's name followed by what it is, for example \"msg2ai – AI messaging for hotels, rentals and events\", so customers can tell it apart from others.",
+      "If your business.csv has a logo, ChatGPT can show it as your plugin's icon.",
       "Nothing changes in how it answers customers or handles requests.",
     ],
     features: FULL_NAME_FEATURES,
@@ -1061,44 +1061,44 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.15.0",
     date: "2026-11-18",
-    summary: "Software & SaaS plug-ins get a menu made for software (Features, Pricing, Help & guides, Support, Book a demo), and every business's plug-in describes only the business to ChatGPT.",
+    summary: "Software & SaaS plugins get a menu made for software (Features, Pricing, Help & guides, Support, Book a demo), and every business's plugin describes only the business to ChatGPT.",
     notes: [
-      "For Software & SaaS plug-ins: the menu shows Features (what the product does, the plan each feature is on and its guide), Pricing, Help & guides (your help articles, searchable, each with its link), Support (a support request with a reference) and Book a demo.",
+      "For Software & SaaS plugins: the menu shows Features (what the product does, the plan each feature is on and its guide), Pricing, Help & guides (your help articles, searchable, each with its link), Support (a support request with a reference) and Book a demo.",
       "Upload features.csv, plans.csv and guides.csv, and add your pricing, support, documentation and status pages to business.csv.",
-      "Listed in ChatGPT's plug-in directory: switch Listed in ChatGPT directory on, and Pricing shows only your pricing page, as OpenAI requires.",
-      "Every industry: your plug-in now describes only your business to ChatGPT. It no longer calls itself a BizPlug plug-in in its instructions, and ChatGPT is no longer asked to mention BizPlug in its answers. The Contact BizPlug bar in the card stays.",
+      "Listed in ChatGPT's plugin directory: switch Listed in ChatGPT directory on, and Pricing shows only your pricing page, as OpenAI requires.",
+      "Every industry: your plugin now describes only your business to ChatGPT. It no longer calls itself a BizPlug plugin in its instructions, and ChatGPT is no longer asked to mention BizPlug in its answers. The Contact BizPlug bar in the card stays.",
     ],
     features: SOFTWARE_FEATURES,
   },
   {
     version: "0.16.0",
     date: "2026-11-19",
-    summary: "Customer sign-in with Clerk: a business that runs its own Clerk application can make its plug-in answer only its signed-in customers or members.",
+    summary: "Customer sign-in with Clerk: a business that runs its own Clerk application can make its plugin answer only its signed-in customers or members.",
     notes: [
-      "Customer sign-in: under Integrations, open Clerk sign-in and save the API keys of your own Clerk application. From then on ChatGPT asks each customer to sign in with your Clerk sign-in page when they add your plug-in, and your plug-in answers only signed-in customers.",
-      "Use it for a plug-in that is only for your members or existing customers. BizPlug checks each customer's sign-in with your Clerk application on every request and keeps none of their account details.",
-      "Without Clerk keys saved, nothing changes: your plug-in stays open to anyone, as before.",
+      "Customer sign-in: under Integrations, open Clerk sign-in and save the API keys of your own Clerk application. From then on ChatGPT asks each customer to sign in with your Clerk sign-in page when they add your plugin, and your plugin answers only signed-in customers.",
+      "Use it for a plugin that is only for your members or existing customers. BizPlug checks each customer's sign-in with your Clerk application on every request and keeps none of their account details.",
+      "Without Clerk keys saved, nothing changes: your plugin stays open to anyone, as before.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.17.0",
     date: "2026-11-19",
-    summary: "Account tools: a business that runs its own MCP server can offer its tools in its plug-in, so signed-in customers work in their own account from ChatGPT.",
+    summary: "Account tools: a business that runs its own MCP server can offer its tools in its plugin, so signed-in customers work in their own account from ChatGPT.",
     notes: [
-      "Account tools: if your product has its own MCP server, save its address under Integrations, in the Clerk sign-in panel. Your plug-in then also offers your server's tools, so a customer can work in their own account with you from ChatGPT.",
-      "Customers sign in with your Clerk application to use those tools. The rest of your plug-in (menu, answers, requests) stays open to anyone, so people who are not customers yet can still ask about your product.",
-      "Your plug-in offers the tools your server listed when you saved the address, and keeps exactly those until you press Refresh. Each call goes to your server with the customer's own sign-in; BizPlug keeps neither the sign-in nor what was asked or answered.",
-      "Without a saved address nothing changes: with Clerk sign-in alone, your whole plug-in still answers only signed-in customers, as in 0.16.0.",
+      "Account tools: if your product has its own MCP server, save its address under Integrations, in the Clerk sign-in panel. Your plugin then also offers your server's tools, so a customer can work in their own account with you from ChatGPT.",
+      "Customers sign in with your Clerk application to use those tools. The rest of your plugin (menu, answers, requests) stays open to anyone, so people who are not customers yet can still ask about your product.",
+      "Your plugin offers the tools your server listed when you saved the address, and keeps exactly those until you press Refresh. Each call goes to your server with the customer's own sign-in; BizPlug keeps neither the sign-in nor what was asked or answered.",
+      "Without a saved address nothing changes: with Clerk sign-in alone, your whole plugin still answers only signed-in customers, as in 0.16.0.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.18.0",
     date: "2026-11-19",
-    summary: "Event guide: an Events & Conferences plug-in for a show or conference answers with its agenda, speakers, exhibitors and sponsors, and sends exhibiting, sponsoring and visiting enquiries.",
+    summary: "Event guide: an Events & Conferences plugin for a show or conference answers with its agenda, speakers, exhibitors and sponsors, and sends exhibiting, sponsoring and visiting enquiries.",
     notes: [
-      "For shows and conferences: upload sessions.csv (the agenda), speakers.csv, exhibitors.csv and sponsors.csv, and your plug-in becomes an event guide. The menu shows About the event, Agenda (by day), Speakers, Exhibitors & sponsors (searchable, each with its website and email) and Send an enquiry.",
+      "For shows and conferences: upload sessions.csv (the agenda), speakers.csv, exhibitors.csv and sponsors.csv, and your plugin becomes an event guide. The menu shows About the event, Agenda (by day), Speakers, Exhibitors & sponsors (searchable, each with its website and email) and Send an enquiry.",
       "An enquiry (exhibiting, sponsoring, visiting, speaking or anything else) reaches your team with a reference, like any other request. People contact an exhibitor directly with the details you publish.",
       "A show needs no inventory.csv. A venue that publishes no programme keeps the venue menu (availability, date holds) as before.",
     ],
@@ -1109,7 +1109,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-19",
     summary: "Account menu: the account tools of a business's own server get buttons in the card, with a form or a list for each, so signed-in customers tap instead of typing.",
     notes: [
-      "Account menu: if your server's tool list also declares a menu, your card shows a button for each entry, next to your plug-in's own options. A customer taps a button, fills in a short form or picks from a list, and the card runs your tool and shows the result.",
+      "Account menu: if your server's tool list also declares a menu, your card shows a button for each entry, next to your plugin's own options. A customer taps a button, fills in a short form or picks from a list, and the card runs your tool and shows the result.",
       "A button can save something (a new note), list records and open one (sessions, notes, action items, reports), start a longer job and show it when it is ready (a report), or hand over to the chat (dictating a note with ChatGPT's microphone).",
       "The menu is read with your tool list when you save your server's address, and stays as it was until you save the address again. Customers still sign in with your Clerk application before any of these run.",
       "Without a menu in your tool list nothing changes: your account tools work from the chat as in 0.17.0.",
@@ -1132,7 +1132,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-20",
     summary: "Card banner: a business's own wide picture at the top of its card's menu. Member messages: on a member list, the card drafts a first message to a member, sent from the person's own email or WhatsApp.",
     notes: [
-      "Card banner: add a wide picture of your business (your own photo or artwork, https) on your plug-in's page, next to the card theme. Your card shows it at the top of its menu, above the buttons, on test and production at once.",
+      "Card banner: add a wide picture of your business (your own photo or artwork, https) on your plugin's page, next to the card theme. Your card shows it at the top of its menu, above the buttons, on test and production at once.",
       "The picture is shown through bizplug.ai, so your card only loads images from BizPlug and showing your banner never makes your customers' browsers contact another site. PNG, JPEG or WebP, up to 3 MB; a wide picture (about 1.91 to 1, for example 1200 by 628) fits best.",
       "Without a banner nothing changes.",
       "Write to a member (coworking and chambers with a published member list): on a member's screen, Write to them asks the person's name, company and what they would like to discuss, and drafts a first message. Open in email starts it in their own mail app with the draft filled in; Open in WhatsApp opens a chat with the member's own number. The person reads it and sends it themselves: nothing is sent, kept or forwarded by the card, the business or BizPlug.",
@@ -1144,10 +1144,10 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-20",
     summary: "Coworking & Offices: Book a tour and Day pass at the business's own locations, continued with the business's WhatsApp assistant when it has one.",
     notes: [
-      "For coworking plug-ins: upload locations.csv with your locations, whether you give tours there and when, and whether you sell a day pass there and at what rate. Your plug-in then gets a Book a tour button and a Day pass button, each for the locations that offer it.",
+      "For coworking plugins: upload locations.csv with your locations, whether you give tours there and when, and whether you sell a day pass there and at what rate. Your plugin then gets a Book a tour button and a Day pass button, each for the locations that offer it.",
       "A customer picks a location, a day and how many people. A day pass shows your published rate for that many people; where you gave no rate, it says you confirm the price.",
       "If you saved your msg2ai WhatsApp assistant or your own WhatsApp number under Integrations, the customer continues on WhatsApp with the message to send there, and is asked for no name or email. Otherwise the request reaches you like a booking request, with a reference.",
-      "Nothing is booked until you confirm. Paying for a day pass and live tour time slots are not part of this version. Other plug-ins do not change.",
+      "Nothing is booked until you confirm. Paying for a day pass and live tour time slots are not part of this version. Other plugins do not change.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1156,20 +1156,20 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-20",
     summary: "The card also shows in Claude: the menu, the forms and the results are drawn there as they are in ChatGPT.",
     notes: [
-      "Your plug-in's card now also shows in Claude. Until now a customer who added your plug-in in Claude got its answers as text only; from this version Claude draws the same menu, forms and results as ChatGPT, on the web, in the desktop app and in the mobile apps.",
+      "Your plugin's card now also shows in Claude. Until now a customer who added your plugin in Claude got its answers as text only; from this version Claude draws the same menu, forms and results as ChatGPT, on the web, in the desktop app and in the mobile apps.",
       "Nothing changes in ChatGPT: it keeps the card it has.",
       "Claude asks the customer before it opens a link from the card, and before the card puts a message in the chat. Claude Code shows the answers as text, without the card.",
-      "How to add your plug-in in Claude is in the how-to pages, under Test and go live.",
+      "How to add your plugin in Claude is in the how-to pages, under Test and go live.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.24.0",
     date: "2026-11-20",
-    summary: "Password sign-in: parts of a plug-in that only the people on the business's own list can use, after they sign in with an email and password.",
+    summary: "Password sign-in: parts of a plugin that only the people on the business's own list can use, after they sign in with an email and password.",
     notes: [
-      "Password sign-in: under Integrations, choose which parts of your plug-in are restricted, and add the people who may use them with an email address and a password, one by one or as a CSV file.",
-      "When a customer uses a restricted part, ChatGPT or Claude opens a BizPlug sign-in page with your business's name, where they type the email and password you gave them. Never in the chat. Everything else in your plug-in stays open to anyone.",
+      "Password sign-in: under Integrations, choose which parts of your plugin are restricted, and add the people who may use them with an email address and a password, one by one or as a CSV file.",
+      "When a customer uses a restricted part, ChatGPT or Claude opens a BizPlug sign-in page with your business's name, where they type the email and password you gave them. Never in the chat. Everything else in your plugin stays open to anyone.",
       "BizPlug stores a one-way hash of each password, never the password itself. Removing a person or giving them a new password ends their sign-in at once.",
       "Without password sign-in switched on, nothing changes.",
     ],
@@ -1208,7 +1208,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
       "Adults, children and rooms are set with − and + buttons, and the rooms are checked again at once.",
       "Each free room has its own card: the total for the stay, the average per night, a night-by-night breakdown, who it fits and, where your booking system says so, how many are left.",
       "Each room has its own button: Book & pay when your rooms are paid on a checkout, Book on WhatsApp when your WhatsApp concierge takes bookings, otherwise Request the booking. Your check-in and check-out times and cancellation terms show when your booking system publishes them.",
-      "Other plug-ins do not change.",
+      "Other plugins do not change.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1256,7 +1256,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "Pick a menu layout for your card, next to its colours, with a preview of your own card on a computer and on a phone: Tiles (as before), Ask bar (a search box that is also a question, and one list of everything), App (round quick actions, a Start here card and a tab bar) or Story (a cover and one chapter per option).",
       "The same options, forms and results in every layout; only how the menu is organised and used changes. Your colours, banner and logo carry over.",
-      "Layouts are open source: independent developers can write one and propose it in BizPlug's public plug-in repository, and accepted layouts appear here for every business.",
+      "Layouts are open source: independent developers can write one and propose it in BizPlug's public plugin repository, and accepted layouts appear here for every business.",
       "Until you pick one, your card keeps the tiles.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
@@ -1266,7 +1266,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-20",
     summary: "Forms: your own forms in Google Forms, Microsoft Forms, Typeform, Jotform, Tally and other tools, offered at the right moment and opened with what the customer already said filled in.",
     notes: [
-      "Add your forms on your plug-in's Forms tab, under Forms you already have: an application, a registration, a survey or an intake form, from Google Forms, Microsoft Forms, Typeform, Jotform, Tally, Fillout, Cognito Forms, HubSpot, Zoho Forms, Paperform, Formstack, Wufoo or Airtable.",
+      "Add your forms on your plugin's Forms tab, under Forms you already have: an application, a registration, a survey or an intake form, from Google Forms, Microsoft Forms, Typeform, Jotform, Tally, Fillout, Cognito Forms, HubSpot, Zoho Forms, Paperform, Formstack, Wufoo or Airtable.",
       "Your card gets a Forms button, and the assistant offers the right form when a customer wants to apply, register or give feedback.",
       "Put {name}, {email}, {phone}, {date} or {details} in the form's prefilled link, and the form opens with those answers filled in. The customer checks it and submits it on the form tool's own page; BizPlug keeps nothing.",
     ],
@@ -1277,20 +1277,20 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-21",
     summary: "Your own forms: build short forms in the portal, and customers fill them in on your card or ask the assistant to.",
     notes: [
-      "Next to linking the forms you have in other tools (0.32.0), you can now build short forms here with the BizPlug Form Tool on your plug-in's page: a catering request, a group booking, a warranty claim. Up to 5 forms, each with up to 10 fields: text, a choice, a number, a date, a time, or yes or no.",
+      "Next to linking the forms you have in other tools (0.32.0), you can now build short forms here with the BizPlug Form Tool on your plugin's page: a catering request, a group booking, a warranty claim. Up to 5 forms, each with up to 10 fields: text, a choice, a number, a date, a time, or yes or no.",
       "Each form is a button on your card's menu, and the assistant can fill it in for a customer who asks in the chat: it asks for what is missing and confirms the details before sending.",
       "A sent form goes only to the channels you set up under Integrations (your requests inbox, Slack, Google Sheets, a webhook, Airtable and the others), with a reference for the customer. The BizPlug team gets no copy. Set up at least one channel first: without one, the customer is told the form could not be delivered.",
       "A form may not ask for card details, passwords, identity or bank numbers, or health details.",
-      "A new or changed form goes live when your plug-in is published again, like new data.",
+      "A new or changed form goes live when your plugin is published again, like new data.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.34.0",
     date: "2026-11-21",
-    summary: "Agent mode: other companies' AI agents can use your plug-in without a card, and must show the customer a preview before a request is sent.",
+    summary: "Agent mode: other companies' AI agents can use your plugin without a card, and must show the customer a preview before a request is sent.",
     notes: [
-      "AI agents that are not ChatGPT or Claude (an agent a developer built, a workflow tool, another company's assistant) can ask for agent mode when they connect to your plug-in: they get your information as data, with no card.",
+      "AI agents that are not ChatGPT or Claude (an agent a developer built, a workflow tool, another company's assistant) can ask for agent mode when they connect to your plugin: they get your information as data, with no card.",
       "An agent cannot send you a request in one step: its first call returns a preview and sends nothing, and the request is sent only when it calls again saying the customer agreed. A request still needs the customer's own name and email.",
       "Requests from agents are limited: at most 20 an hour for your business, and 5 a day for one customer email.",
       "A request sent by an agent says so where you receive it (a webhook gets source: agent).",
@@ -1308,7 +1308,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
       "The player is YouTube's own, from youtube-nocookie.com, and is loaded only when a customer taps a video. From then on the customer's browser is in contact with YouTube, as on any page with a YouTube video; before the tap the card contacts nothing new.",
       "Where ChatGPT or Claude does not allow the player, the customer sees the video's picture and Open on YouTube instead.",
       "Posts from every other network open on their network as before: LinkedIn, Instagram, X, Facebook and TikTok do not allow their pages to be shown inside another page.",
-      "If you list your plug-in in ChatGPT's directory: OpenAI asks for a reason when a card shows another site's content, and may take longer to review it. Without YouTube in your social media, nothing changes for your card.",
+      "If you list your plugin in ChatGPT's directory: OpenAI asks for a reason when a card shows another site's content, and may take longer to review it. Without YouTube in your social media, nothing changes for your card.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1319,18 +1319,18 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "When you linked forms of your own (0.32.0) and a customer wants to do what one of them is for, for example ask about becoming a member, the assistant now opens that form with what the customer already said filled in, instead of sending you an enquiry or a request.",
       "The assistant sends a request or an enquiry only when none of your forms fits, or when the customer asks to send it here instead.",
-      "Nothing else changes: the customer still checks the form and submits it on your form tool's page, and BizPlug keeps none of the answers. Without linked forms, nothing changes for your plug-in.",
+      "Nothing else changes: the customer still checks the form and submits it on your form tool's page, and BizPlug keeps none of the answers. Without linked forms, nothing changes for your plugin.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.37.0",
     date: "2026-11-21",
-    summary: "Delivery fees: an order plug-in adds the business's published delivery fee to a delivery order's total and checkout.",
+    summary: "Delivery fees: an order plugin adds the business's published delivery fee to a delivery order's total and checkout.",
     notes: [
       "If you take delivery orders, you can publish your delivery fee: the new delivery_fee column in business.csv, a number in your currency, for example 12.",
       "A delivery order then shows the fee on its own line and in the total, and when you take payment online through Stripe or Checkout.com, the checkout includes it. Pickup orders never carry it.",
-      "Your price list tells customers what delivery costs, so they know before they order. Without a delivery fee, nothing changes for your plug-in.",
+      "Your price list tells customers what delivery costs, so they know before they order. Without a delivery fee, nothing changes for your plugin.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1343,7 +1343,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
       "The card's own buttons and screens are translated by BizPlug. Your data (services, questions and answers, items, members' descriptions, agenda and the rest) shows in the translations you provide; a text you did not translate shows in English. Names, prices and links stay as you wrote them. Arabic is shown right to left.",
       "BizPlug does not translate your data and uses no AI for it: what customers read is what you wrote.",
       "Requests still reach you in your own language: what a customer picks in Korean arrives with your own item and service names.",
-      "A language is offered only once you uploaded translations for it. Without any, nothing changes for your plug-in.",
+      "A language is offered only once you uploaded translations for it. Without any, nothing changes for your plugin.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1354,7 +1354,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "Your card can now also be offered in Hindi, Spanish, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Italian and Dutch, next to Arabic, Korean and Japanese. Tick them on the Look tab, under Card languages.",
       "It works as before: download your card's texts as a CSV, add your translations, upload it and publish. The card's own buttons and screens are translated by BizPlug; your data shows in the translations you provide, and a text you did not translate shows in English. Urdu, like Arabic, is shown right to left.",
-      "BizPlug does not translate your data and uses no AI for it. A language is offered only once you uploaded translations for it, so nothing changes for your plug-in until you do.",
+      "BizPlug does not translate your data and uses no AI for it. A language is offered only once you uploaded translations for it, so nothing changes for your plugin until you do.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1366,7 +1366,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
       "If you take payment online through Stripe or Checkout.com, an AI agent in agent mode (0.34.0) now gets your own checkout link, with the total, when it sends a request with a firm price for a customer.",
       "The agent is told the rules with every link: the customer pays on your checkout page themselves, or approves the payment in a wallet of their own that asks them for each payment. The agent may not enter card details it was given, or pay an amount the customer has not approved.",
       "The payment goes to your own account, as for any customer. Paying does not confirm the request: you still do. An order counts as paid only when Stripe or Checkout.com says so.",
-      "Nothing changes in ChatGPT or Claude, and without online payments nothing changes for your plug-in.",
+      "Nothing changes in ChatGPT or Claude, and without online payments nothing changes for your plugin.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1376,7 +1376,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "Book on WhatsApp for more than hotel nights: bookings by the day or for one date, and activities next to rooms.",
     notes: [
       "If your bookings are taken on WhatsApp (set up with the BizPlug team), that now works for anything booked by the day or for one date, not only rooms by the night: the customer chooses in the card, taps Book on WhatsApp and sends one message that says what, when and for how many people.",
-      "In a plug-in booked by the night, an option can be booked once for the stay instead of per night: write person or booking in the new per column of inventory.csv for an activity or a transfer. It shows next to the rooms with its price per person or per booking.",
+      "In a plugin booked by the night, an option can be booked once for the stay instead of per night: write person or booking in the new per column of inventory.csv for an activity or a transfer. It shows next to the rooms with its price per person or per booking.",
       "You confirm the day, the price and how to pay in your WhatsApp chat. Nothing is booked, held or paid from the card.",
       "Nothing changes for a hotel's rooms, or without WhatsApp booking and the new column.",
     ],
@@ -1387,10 +1387,10 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-23",
     summary: "An events calendar: events with fixed dates, month by month, with categories, search and each event's own links.",
     notes: [
-      "If what you offer happens on fixed dates (matches, races, workshops, shows), add the dates to each one in inventory.csv (start and end). Your plug-in then opens on an events calendar instead of the booking calendar: month by month, with your own categories as tabs and a search.",
+      "If what you offer happens on fixed dates (matches, races, workshops, shows), add the dates to each one in inventory.csv (start and end). Your plugin then opens on an events calendar instead of the booking calendar: month by month, with your own categories as tabs and a search.",
       "Each event shows its dates, place, price or free entry, and buttons for its own page (tickets or website), directions and adding it to a calendar. An event has its own screen with the same details.",
-      "An event with its own page is ticketed or booked there: the plug-in sends people to that page and takes no request. An event without one is requested like before.",
-      "Only for plug-ins booked for one date, such as tickets, tours and activities. Without dates on your options nothing changes.",
+      "An event with its own page is ticketed or booked there: the plugin sends people to that page and takes no request. An event without one is requested like before.",
+      "Only for plugins booked for one date, such as tickets, tours and activities. Without dates on your options nothing changes.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1414,7 +1414,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
       "Mark the events you want to stand out with featured (true) in inventory.csv. They show in a Featured row above your events calendar, soonest first, as large cards customers swipe or click through.",
       "A featured event shows whatever month, category or search the customer is looking at, until it has ended. Up to eight show at a time.",
       "Each card opens the event like any other: in the panel on a computer, on its own screen on a phone.",
-      "Only for plug-ins with an events calendar. With no featured event nothing changes.",
+      "Only for plugins with an events calendar. With no featured event nothing changes.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1435,7 +1435,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-24",
     summary: "Direct offers: a rental or hotel whose own website publishes signed offers by the Vacation Rental Protocol is quoted from its site, with the exact total, the terms and its own booking link.",
     notes: [
-      "If your own website publishes signed offers by the Vacation Rental Protocol (VRP), your plug-in can ask it for the offer for the dates and guests a customer gives: whether the home is free, the exact total, the price of each night, your check-in times, house rules and cancellation terms.",
+      "If your own website publishes signed offers by the Vacation Rental Protocol (VRP), your plugin can ask it for the offer for the dates and guests a customer gives: whether the home is free, the exact total, the price of each night, your check-in times, house rules and cancellation terms.",
       "BizPlug checks each offer before it is quoted: that it is signed with the keys your site publishes, that it is for those exact dates and guests, and that it has not expired. An offer that cannot be checked is not quoted.",
       "The customer books on your own site, through the booking link your offer carries. Only the dates and the number of guests are sent to your site.",
       "The BizPlug team sets up your site's address with you. Until then nothing changes.",
@@ -1447,7 +1447,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-24",
     summary: "Direct offers in the card: Price for your dates, the host's offer as a screen, and Book & pay on the host's own website.",
     notes: [
-      "If your plug-in quotes stays from your own website's signed offers, your card gets a Price for your dates button: the guest picks check-in, check-out and the number of guests.",
+      "If your plugin quotes stays from your own website's signed offers, your card gets a Price for your dates button: the guest picks check-in, check-out and the number of guests.",
       "The card shows your offer for those dates: the total, the price of each night, check-in and check-out times, house rules and your cancellation terms as your site states them.",
       "A Book & pay button opens your own booking page with the stay filled in. The guest confirms and pays there, on your site; nothing is booked or paid in the chat.",
       "When the dates are taken, the card says so and offers other dates. When your site cannot confirm an offer, no price is shown.",
@@ -1459,11 +1459,11 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-25",
     summary: "Vacation rentals: a concierge in the card. The host's local picks, an area guide with events on the guest's dates, a house guide, Which home fits, Plan my stay with the price for the dates, and Continue on WhatsApp.",
     notes: [
-      "For vacation rental plug-ins: upload places.csv with your own local picks (where to eat, groceries, the beach, things to do), each with why you like it and how far it is. Guests browse them by category in the card, save the ones they like, and ask ChatGPT for more about any of them.",
+      "For vacation rental plugins: upload places.csv with your own local picks (where to eat, groceries, the beach, things to do), each with why you like it and how far it is. Guests browse them by category in the card, save the ones they like, and ask ChatGPT for more about any of them.",
       "Plan my stay: a guest gives their dates, who is coming (kids, a dog) and what they like, and gets a day-by-day plan from your picks, with your homes that fit priced for those dates and a button to check availability and book.",
       "Upload area.csv for an area guide (about the area, its history, a map, getting there and around, the seasons, local rules) and events.csv for what's on; events show for the guest's dates. Upload house.csv for a house guide: how the stove, grill, washer and the rest work in each home.",
       "Which home fits recommends one of your homes for a group and says why. With your msg2ai WhatsApp concierge or your WhatsApp number saved, Continue on WhatsApp hands the guest's trip to you there.",
-      "Everything shown is what you published; ChatGPT labels anything it adds as its own. Nothing is booked until the guest books. Other plug-ins do not change.",
+      "Everything shown is what you published; ChatGPT labels anything it adds as its own. Nothing is booked until the guest books. Other plugins do not change.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1483,11 +1483,11 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-25",
     summary: "Tour operators and DMCs: trips day by day in the card, with a picture per day, each day opening on its flights, hotels and activities by the hour; My trip by code; and a proposal's price breakdown.",
     notes: [
-      "For tour operator and DMC plug-ins: upload trips.csv, trip_days.csv and trip_items.csv to show your itineraries day by day. Each day is a card with its own picture; tapped, it opens the day by the hour, with the flight, hotel, transfer or activity details and buttons for the website, directions and Ask ChatGPT.",
+      "For tour operator and DMC plugins: upload trips.csv, trip_days.csv and trip_items.csv to show your itineraries day by day. Each day is a card with its own picture; tapped, it opens the day by the hour, with the flight, hotel, transfer or activity details and buttons for the website, directions and Ask ChatGPT.",
       "Give a trip a code (at least 8 letters or digits) to make it a traveller's own: it is never listed, and opens only when the traveller enters the code you gave them, with their dates, flights, hotels and booking references. Wrong codes are counted, so codes cannot be guessed.",
       "DMCs: add trip_prices.csv to show a proposal's price breakdown by category, with the total, the price per person and the date it is valid until.",
       "Every trip has an ask bar that sends the traveller's question about the day to ChatGPT, and the trip's own contact (a tour leader or travel designer) with WhatsApp and email buttons.",
-      "Everything shown is what you published. Nothing is booked from the card: you confirm every booking. Other plug-ins do not change.",
+      "Everything shown is what you published. Nothing is booked from the card: you confirm every booking. Other plugins do not change.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1496,8 +1496,8 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-25",
     summary: "Vacation rentals: name your local picks yourself, such as \"Harrison's Suggestions\", in place of Explore the area.",
     notes: [
-      "For vacation rental plug-ins: give your local picks your own name in business.csv, column picks_title (for example \"Harrison's Suggestions\"). It replaces \"Explore the area\" on the card's menu and on the picks screen, and the assistant calls your picks by that name.",
-      "Without a name nothing changes. Other plug-ins do not change.",
+      "For vacation rental plugins: give your local picks your own name in business.csv, column picks_title (for example \"Harrison's Suggestions\"). It replaces \"Explore the area\" on the card's menu and on the picks screen, and the assistant calls your picks by that name.",
+      "Without a name nothing changes. Other plugins do not change.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1506,7 +1506,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-25",
     summary: "Every tool's title is also in its annotations, as Claude's connector directory asks.",
     notes: [
-      "Each tool of your plug-in now carries its title in its annotations too. Anthropic's Connectors Directory reads it when you submit your plug-in to be listed in Claude.",
+      "Each tool of your plugin now carries its title in its annotations too. Anthropic's Connectors Directory reads it when you submit your plugin to be listed in Claude.",
       "Nothing changes in the card or in what the assistant says.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
@@ -1514,20 +1514,20 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.53.0",
     date: "2026-11-25",
-    summary: "Tool descriptions say only what each tool does; how to use them is in the plug-in's instructions, as Claude's connector directory asks.",
+    summary: "Tool descriptions say only what each tool does; how to use them is in the plugin's instructions, as Claude's connector directory asks.",
     notes: [
-      "Each tool's description now says only what the tool does. The rules for using it, such as sending a request only once the customer has chosen, are in your plug-in's instructions to the assistant, word for word.",
-      "The assistant follows the same rules as before. Anthropic's Connectors Directory asks for tool descriptions without instructions when you submit your plug-in to be listed in Claude.",
+      "Each tool's description now says only what the tool does. The rules for using it, such as sending a request only once the customer has chosen, are in your plugin's instructions to the assistant, word for word.",
+      "The assistant follows the same rules as before. Anthropic's Connectors Directory asks for tool descriptions without instructions when you submit your plugin to be listed in Claude.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.54.0",
     date: "2026-11-26",
-    summary: "Events: connect your Ticket Tailor box office, and your plug-in shows your upcoming events and tickets with the link to buy them.",
+    summary: "Events: connect your Ticket Tailor box office, and your plugin shows your upcoming events and tickets with the link to buy them.",
     notes: [
-      "For event plug-ins: connect your Ticket Tailor box office under Integrations with an API key from Ticket Tailor (Settings > API). Your plug-in then answers questions about your upcoming events and tickets: dates, ticket types, prices, whether they are on sale, and what is left when you show that to buyers, with your Ticket Tailor page to buy them.",
-      "Tickets are still bought and paid for on Ticket Tailor. The plug-in never sees who bought a ticket. Your registrations are on your plug-in's Registrations page, for you only.",
+      "For event plugins: connect your Ticket Tailor box office under Integrations with an API key from Ticket Tailor (Settings > API). Your plugin then answers questions about your upcoming events and tickets: dates, ticket types, prices, whether they are on sale, and what is left when you show that to buyers, with your Ticket Tailor page to buy them.",
+      "Tickets are still bought and paid for on Ticket Tailor. The plugin never sees who bought a ticket. Your registrations are on your plugin's Registrations page, for you only.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1536,7 +1536,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-26",
     summary: "Events with Ticket Tailor: a Tickets button in the card, with each event's tickets and a Buy tickets button.",
     notes: [
-      "For event plug-ins with Ticket Tailor connected: your card gets a Tickets button. It shows your upcoming events with their dates, place and ticket types, the price of each, whether it is on sale or sold out, and what is left when you show that to buyers.",
+      "For event plugins with Ticket Tailor connected: your card gets a Tickets button. It shows your upcoming events with their dates, place and ticket types, the price of each, whether it is on sale or sold out, and what is left when you show that to buyers.",
       "Buy tickets opens your Ticket Tailor page for the event, where customers book and pay. Nothing is sold or paid in the card.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
@@ -1544,9 +1544,9 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.56.0",
     date: "2026-11-26",
-    summary: "Events: connect your Humanitix account, and your plug-in shows your upcoming Humanitix events and tickets with the page to buy them.",
+    summary: "Events: connect your Humanitix account, and your plugin shows your upcoming Humanitix events and tickets with the page to buy them.",
     notes: [
-      "For event plug-ins: connect your Humanitix account under Integrations with an API key from the Humanitix console. Your plug-in then shows your published, upcoming events and ticket types, in the chat and on the card's Tickets screen, with your Humanitix page to buy them.",
+      "For event plugins: connect your Humanitix account under Integrations with an API key from the Humanitix console. Your plugin then shows your published, upcoming events and ticket types, in the chat and on the card's Tickets screen, with your Humanitix page to buy them.",
       "Your Registrations page lists your Humanitix tickets per event, checks people in and out, and corrects an attendee by a Humanitix transfer. Tickets are still bought and paid for on Humanitix.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
@@ -1555,7 +1555,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-27",
     summary: "Events: on a computer, a speaker or an agenda session opens in a panel beside the list, with its details, as exhibitors already do.",
     notes: [
-      "For event plug-ins: on a computer, tapping a speaker or a session in the agenda opens it in a panel on the right of the card, beside the list, so people can go through the programme without losing their place. A session's panel has Ask about this session, which continues in the chat. On a phone they open as before.",
+      "For event plugins: on a computer, tapping a speaker or a session in the agenda opens it in a panel on the right of the card, beside the list, so people can go through the programme without losing their place. A session's panel has Ask about this session, which continues in the chat. On a phone they open as before.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },  {
@@ -1563,7 +1563,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-27",
     summary: "Events: attendees can open and correct their own registration from the card, after a code sent to their email.",
     notes: [
-      "For event plug-ins with Ticket Tailor or Humanitix: when you switch it on, on your Registrations page, the card offers My registration. An attendee types the email they registered with, gets a 6-digit code at that address, and then sees only their own tickets and can correct their name, email or phone. You are told of every change. Nobody sees a registration without the code.",
+      "For event plugins with Ticket Tailor or Humanitix: when you switch it on, on your Registrations page, the card offers My registration. An attendee types the email they registered with, gets a 6-digit code at that address, and then sees only their own tickets and can correct their name, email or phone. You are told of every change. Nobody sees a registration without the code.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },  {
@@ -1578,9 +1578,9 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.60.0",
     date: "2026-11-27",
-    summary: "A plug-in can offer Claude a shorter list of tools than ChatGPT, at the same address.",
+    summary: "A plugin can offer Claude a shorter list of tools than ChatGPT, at the same address.",
     notes: [
-      "Your plug-in can leave chosen tools out in Claude, with their menu options, while ChatGPT keeps them all. The BizPlug team sets it up with you; until then nothing changes.",
+      "Your plugin can leave chosen tools out in Claude, with their menu options, while ChatGPT keeps them all. The BizPlug team sets it up with you; until then nothing changes.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: false, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1589,7 +1589,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-28",
     summary: "Vacation rentals: the booking screen speaks of homes and the host, not rooms and the hotel.",
     notes: [
-      "On a plug-in for homes booked by the night, the booking screen lists Homes instead of Rooms, has no Rooms counter, and says your business confirms the request, not \"the hotel\". Hotels are unchanged.",
+      "On a plugin for homes booked by the night, the booking screen lists Homes instead of Rooms, has no Rooms counter, and says your business confirms the request, not \"the hotel\". Hotels are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: false, industryWords: false, industryForms: false, industryNouns: false, askHint: false, confirmSend: false, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1644,7 +1644,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "Check before sending: a request is sent only after the customer has seen their details and said yes.",
     notes: [
       "Before a request, an enquiry or a form goes to you, the customer sees what will be sent (their name, email, phone and message) and presses Send, or says yes in the chat. Nothing is sent before that.",
-      "The look-up and status tools now say which reference each one takes: a reference you gave the customer yourself, or the one your plug-in gave them when they sent a request.",
+      "The look-up and status tools now say which reference each one takes: a reference you gave the customer yourself, or the one your plugin gave them when they sent a request.",
       "A status shown to a customer never includes an email address or phone number, even when your status list has one in a note.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: false, tableTools: false, memberPages: false, memberShortlist: false, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
@@ -1665,7 +1665,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-11-29",
     summary: "Your own tables: customers find, add, change and delete records in your Supabase or Convex database, each only their own.",
     notes: [
-      "Describe tables of your own Supabase or Convex database, and choose per table what customers may do: find, add, change or delete. Each becomes a tool of your plug-in.",
+      "Describe tables of your own Supabase or Convex database, and choose per table what customers may do: find, add, change or delete. Each becomes a tool of your plugin.",
       "Changing and deleting always need the customer to sign in with the email and password you gave them, and reach only the records with their own email. Adding can be open to anyone, for a waitlist or a sign-up.",
       "Nothing is added, changed or deleted before the customer has seen what will be done and said yes.",
       "A table of organisations, such as clubs, can take a person's interest: it is emailed to that club's own address with the person's name, email and message, and the person gets the club's Instagram.",
@@ -1690,7 +1690,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "On a startup list, Ranked shortlist ranks the startups against what an investor looks for and what matters most, with a fit from 0 to 100, why, and what each does not mention.",
       "The fit is keyword matching on what you list for each startup, never a recommendation, and the card and the assistant say so.",
-      "Write to them drafts first messages to several startups at once, each with its own email and WhatsApp links. Nothing is sent from the plug-in.",
+      "Write to them drafts first messages to several startups at once, each with its own email and WhatsApp links. Nothing is sent from the plugin.",
       "A list with its own words (startups, clubs) is named in them on the menu too, as the card already shows it.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: false, waSurveys: false, cardNotices: false, cardFooter: false, sharedCardLanguages: false, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
@@ -1713,7 +1713,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "Connect your WA Surveys account and pick a survey under Integrations: your card offers it as Take our survey, and the assistant offers it when a customer wants to give feedback.",
       "The customer types their own WhatsApp number with its country code and ticks that they agree to receive it. They see what will happen and press Send; nothing is sent before that.",
-      "Your WA Surveys account sends the survey, as it does for your other sends: its WhatsApp template must be approved, and replies and results are in WA Surveys. At most two sends a day to one number and 30 an hour for your plug-in.",
+      "Your WA Surveys account sends the survey, as it does for your other sends: its WhatsApp template must be approved, and replies and results are in WA Surveys. At most two sends a day to one number and 30 an hour for your plugin.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1731,10 +1731,10 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.76.0",
     date: "2026-11-30",
-    summary: "The industry-wide plug-ins support every card language, for businesses that offer it.",
+    summary: "The industry-wide plugins support every card language, for businesses that offer it.",
     notes: [
-      "This changes the industry-wide plug-ins only, not your own plug-in. They stay in English by default.",
-      "The languages you ticked and translated under Card languages now also show when a customer finds you through your industry's shared plug-in and picks one of them.",
+      "This changes the industry-wide plugins only, not your own plugin. They stay in English by default.",
+      "The languages you ticked and translated under Card languages now also show when a customer finds you through your industry's shared plugin and picks one of them.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: false, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1743,8 +1743,8 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-01",
     summary: "Your rooms or homes, open nights and prices straight from your booking system, through a partner integration you connect.",
     notes: [
-      "Connect a partner integration under Integrations (for example one for your property management system): your plug-in then shows the units, open nights and nightly prices your booking system gives, instead of your published list.",
-      "Before a guest books, your booking system signs the exact price for their dates. Your plug-in quotes only a signed price, and says so when it cannot get one.",
+      "Connect a partner integration under Integrations (for example one for your property management system): your plugin then shows the units, open nights and nightly prices your booking system gives, instead of your published list.",
+      "Before a guest books, your booking system signs the exact price for their dates. Your plugin quotes only a signed price, and says so when it cannot get one.",
       "The guest books the way you chose for the integration: on the booking link it gives, through your own checkout with the signed total, or as a request you confirm in your booking system.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: false, moreIndustryTexts: false, pmsNamed: false, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
@@ -1752,7 +1752,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.78.0",
     date: "2026-12-01",
-    summary: "Your plug-in's tools and menu in your industry's own words: date holds for venues, consultations for wedding services, quotes from a licensed agent for insurance, fees for crypto services, plans for telecoms.",
+    summary: "Your plugin's tools and menu in your industry's own words: date holds for venues, consultations for wedding services, quotes from a licensed agent for insurance, fees for crypto services, plans for telecoms.",
     notes: [
       "Event venues: the menu and tools now speak of availability for your dates and headcount, date holds and hold status, instead of bookings.",
       "Wedding services: Check your date, Request a consultation and Consultation status, instead of booking words.",
@@ -1764,7 +1764,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.79.0",
     date: "2026-12-01",
-    summary: "Your plug-in's tools and menu in your industry's own words: reservations for shops, tickets for parks and museums, consultations for law and tax firms, service visits for trades, and more.",
+    summary: "Your plugin's tools and menu in your industry's own words: reservations for shops, tickets for parks and museums, consultations for law and tax firms, service visits for trades, and more.",
     notes: [
       "Every industry now names its tools and menu options in its own words instead of the general booking, appointment or job wording: for example Reserve in store and Reservation status for retail, Request tickets for theme parks and museums, Request a plumber for plumbing, Request a consultation for legal and tax firms.",
       "The descriptions and example questions change with them, and the status tool names what was sent (a ticket request, a showing request, a maintenance request...).",
@@ -1775,10 +1775,10 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.80.0",
     date: "2026-12-01",
-    summary: "A plug-in that reads its rooms or homes from a property management system (PMS) names that system when it says where the open nights and the signed price come from.",
+    summary: "A plugin that reads its rooms or homes from a property management system (PMS) names that system when it says where the open nights and the signed price come from.",
     notes: [
-      "For plug-ins booked by the night that connected a partner integration under Integrations, Property management systems (PMS): the assistant is told which booking system the open nights, the guide prices and the signed total come from, by the name the integration's listing gives it.",
-      "Nothing changes for a plug-in without a connected integration, and nothing changes in what is quoted or how a guest books.",
+      "For plugins booked by the night that connected a partner integration under Integrations, Property management systems (PMS): the assistant is told which booking system the open nights, the guide prices and the signed total come from, by the name the integration's listing gives it.",
+      "Nothing changes for a plugin without a connected integration, and nothing changes in what is quoted or how a guest books.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: false, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1787,9 +1787,9 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-02",
     summary: "Pickup orders and stays by the night can be finished with your business on WhatsApp, set up by you: through your msg2ai assistant with your own API key, or as a message to your own number.",
     notes: [
-      "For plug-ins that take pickup orders or stays by the night, once you set up WhatsApp ordering and booking under Integrations: the order or booking tool returns a WhatsApp link for the customer to send, and asks for no name, email or address.",
+      "For plugins that take pickup orders or stays by the night, once you set up WhatsApp ordering and booking under Integrations: the order or booking tool returns a WhatsApp link for the customer to send, and asks for no name, email or address.",
       "With your msg2ai assistant, the link carries a code: your assistant answers with what the customer chose. With your own number, the link opens WhatsApp with the order or booking written out.",
-      "Nothing is ordered or booked until you confirm it on WhatsApp, and no request is emailed for it. Nothing changes for a plug-in that has not set this up.",
+      "Nothing is ordered or booked until you confirm it on WhatsApp, and no request is emailed for it. Nothing changes for a plugin that has not set this up.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: false, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1800,14 +1800,14 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "Your card can now also be offered in Turkish. Tick it on the Look tab, under Card languages.",
       "It works as for the other languages: download your card's texts as a CSV, add your Turkish translations, upload it and publish. The card's own buttons and screens are in Turkish from BizPlug; your data shows in the translations you provide, and a text you did not translate shows in English.",
-      "BizPlug does not translate your data and uses no AI for it. Turkish is offered only once you uploaded translations for it, so nothing changes for your plug-in until you do.",
+      "BizPlug does not translate your data and uses no AI for it. Turkish is offered only once you uploaded translations for it, so nothing changes for your plugin until you do.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: false, whoToMeet: false, sessionCalendar: false, eventMeetings: false, optionPictures: false, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.83.0",
     date: "2026-12-02",
-    summary: "A hotel's plug-in names its contact option Contact the concierge.",
+    summary: "A hotel's plugin names its contact option Contact the concierge.",
     notes: [
       "For hotels: the menu option Contact the business is now Contact the concierge. It shows the same phone, email, website and opening hours you published.",
       "If you supplied your own translations of the menu, add one for Contact the concierge and for its example question, How do I contact the concierge?",
@@ -1833,7 +1833,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "On the Look tab, under Pictures for your buttons, paste the address of your own picture for any button of your menu: your rooms, your restaurant, your pool.",
       "Pick the Pictures layout under Menu layout: every button is then a photo tile with its name under it. A button without a picture keeps its icon.",
-      "The other layouts and the standard tiles do not change. Nothing changes for your plug-in until you add pictures and pick a layout that shows them.",
+      "The other layouts and the standard tiles do not change. Nothing changes for your plugin until you add pictures and pick a layout that shows them.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: false, layoutInner: false, dishMenu: false, placePictures: false, servicePictures: false, reservations: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: false, customFormsFirst: false, menuAsk: false, formSlots: false, filipinoCardLanguage: false, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1925,7 +1925,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "Assign a form to your requests: the request option on your card opens that form, and every such request is sent with it — one form per kind, you choose.",
     notes: [
       "On the Forms tab, each form now has **Used for**: leave it empty and the form keeps its own button, or set it to General requests (on an event with a programme, also Enquiries). Only one form can be used for each.",
-      "On a plug-in that takes appointments or orders, a form can also be used for **A service** or **A category**: enter the service's id or the category's name from your Data tab, and when the customer picks that service, or orders from that category, your card opens the form.",
+      "On a plugin that takes appointments or orders, a form can also be used for **A service** or **A category**: enter the service's id or the category's name from your Data tab, and when the customer picks that service, or orders from that category, your card opens the form.",
       "The request option on your card then opens that form directly, with the general request kept as a fallback, and the assistant is told to send every such request with the form — not to match your forms' sentences.",
       "Nothing changes until you set Used for on a form.",
     ],
@@ -1938,7 +1938,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "On the Look tab's Card languages, Filipino now appears as a choice: tick it, translate your card's texts into Filipino on the same page, and your card speaks Filipino to the customer.",
       "The card's own buttons and screens are already translated into Filipino; your own data is translated by you, as with every language.",
-      "Nothing changes for a plug-in that does not choose Filipino.",
+      "Nothing changes for a plugin that does not choose Filipino.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: false, mealPlanChat: false, orderProvider: false, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -1947,7 +1947,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-04",
     summary: "Coffee shops and bakeries can publish a menu to read: their dishes and drinks, by section, with photos and prices, under a Menu option on the card.",
     notes: [
-      "On the Data tab of a coffee-shops plug-in there is now a **Menu (to read)** file: upload your dishes and drinks as menu.csv, and your card gains a **Menu** option that shows them as you published them, with a photo and a price where you give one.",
+      "On the Data tab of a coffee-shops plugin there is now a **Menu (to read)** file: upload your dishes and drinks as menu.csv, and your card gains a **Menu** option that shows them as you published them, with a photo and a price where you give one.",
       "The menu is to read: customers still order ahead as they do now. Nothing changes until you upload menu rows.",
       "Same feature hotels and restaurants have had since version 0.88.0.",
     ],
@@ -1992,40 +1992,40 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.99.0",
     date: "2026-12-06",
-    summary: "Partner integrations for menus and shops: an order plug-in reads its menu or catalog from the business's own system, prices the basket with that system's signed quote and sends the order there.",
+    summary: "Partner integrations for menus and shops: an order plugin reads its menu or catalog from the business's own system, prices the basket with that system's signed quote and sends the order there.",
     notes: [
       "Restaurants, cafés and shops can connect their own ordering system (a POS such as Tilby, or a shop on Shopify or WooCommerce) through a partner integration under Integrations, tile Partner integrations.",
-      "Your plug-in then shows your menu or products, prices, options, sizes and allergens as your system gives them, instead of your published menu.",
+      "Your plugin then shows your menu or products, prices, options, sizes and allergens as your system gives them, instead of your published menu.",
       "When a customer orders, your system signs the exact total for that basket, BizPlug checks it, and the order is sent to your system as an order you confirm. You take payment yourself, as before: nothing is charged in the chat.",
-      "Customers can ask for the state of their order with its reference: your plug-in reads it from your system.",
-      "If your system cannot be reached, your plug-in uses your published menu and sends orders by email, as before.",
+      "Customers can ask for the state of their order with its reference: your plugin reads it from your system.",
+      "If your system cannot be reached, your plugin uses your published menu and sends orders by email, as before.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: false, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.100.0",
     date: "2026-12-06",
-    summary: "Partner integrations for appointments: an appointment plug-in reads its services and real open times from the business's own scheduling system and makes the appointment there.",
+    summary: "Partner integrations for appointments: an appointment plugin reads its services and real open times from the business's own scheduling system and makes the appointment there.",
     notes: [
       "Businesses that take appointments can connect their own scheduling system (for example Cal.com) through a partner integration under Integrations, tile Partner integrations.",
-      "Your plug-in then shows your services and the open times your system gives, instead of your published services and opening hours.",
+      "Your plugin then shows your services and the open times your system gives, instead of your published services and opening hours.",
       "When a customer picks a time, your system signs that exact time, BizPlug checks it, and the appointment is made the way you chose: booked at once in your system, as a request you confirm there, or on the booking link the integration gives. Nothing is charged in the chat.",
-      "Customers can ask for the state of their appointment with its reference: your plug-in reads it from your system.",
-      "If your system cannot be reached, your plug-in uses your published services and hours and sends requests by email, as before.",
+      "Customers can ask for the state of their appointment with its reference: your plugin reads it from your system.",
+      "If your system cannot be reached, your plugin uses your published services and hours and sends requests by email, as before.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: false, activityProvider: false, rentalProvider: false, trackProvider: false, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
   {
     version: "0.101.0",
     date: "2026-12-07",
-    summary: "Partner integrations for quotes, tours and tickets, rentals and memberships: the plug-in reads the business's own system and sends requests and bookings there.",
+    summary: "Partner integrations for quotes, tours and tickets, rentals and memberships: the plugin reads the business's own system and sends requests and bookings there.",
     notes: [
-      "Quotes (cleaning, plumbing, HVAC and the like): with a job or quoting system connected (for example Jobber), your plug-in shows your services and how each is priced from it, asks it for a signed estimate of the job, and sends the request there for you to price and confirm. An estimate is never a final price.",
-      "Tours, tickets and activities on a date: with a booking system connected (for example Bókun), your plug-in shows your products, start times and places left from it, gets a signed price for the customer's tickets and books the way you chose: booked at once, as a request you confirm, or on the booking link the integration gives.",
-      "Rentals by the day (car rental, coworking, venues): with a rental or booking system connected (for example Booqable), your plug-in shows what is free from your opening time on the first day to your closing time on the last, gets a signed price and books the way you chose.",
-      "Memberships and records (chambers, associations, nonprofits): with a membership or records system connected (for example Wild Apricot), your plug-in looks up a record by its reference and the email on it and shows its status only, lists the members you publish there, and sends requests there for you to review.",
-      "Customers can ask for the state of their request or booking with its reference: your plug-in reads it from your system. Nothing is charged in the chat.",
-      "If your system cannot be reached, your plug-in uses what you published and sends requests by email, as before.",
+      "Quotes (cleaning, plumbing, HVAC and the like): with a job or quoting system connected (for example Jobber), your plugin shows your services and how each is priced from it, asks it for a signed estimate of the job, and sends the request there for you to price and confirm. An estimate is never a final price.",
+      "Tours, tickets and activities on a date: with a booking system connected (for example Bókun), your plugin shows your products, start times and places left from it, gets a signed price for the customer's tickets and books the way you chose: booked at once, as a request you confirm, or on the booking link the integration gives.",
+      "Rentals by the day (car rental, coworking, venues): with a rental or booking system connected (for example Booqable), your plugin shows what is free from your opening time on the first day to your closing time on the last, gets a signed price and books the way you chose.",
+      "Memberships and records (chambers, associations, nonprofits): with a membership or records system connected (for example Wild Apricot), your plugin looks up a record by its reference and the email on it and shows its status only, lists the members you publish there, and sends requests there for you to review.",
+      "Customers can ask for the state of their request or booking with its reference: your plugin reads it from your system. Nothing is charged in the chat.",
+      "If your system cannot be reached, your plugin uses what you published and sends requests by email, as before.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: false, eventPictures: false, guideCodes: false, bookingSite: false, stayPictures: false, managerContact: false, calendarOrganiser: false, eventRows: false, eventsFirst: false },
   },
@@ -2035,9 +2035,9 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "Partner integrations for table reservations: a restaurant's reservation request checks the open times in its own reservation system and is sent there.",
     notes: [
       "Restaurants can connect their own reservation system (for example resOS) through a second Partner integrations tile under Integrations, Table reservation systems. It sits beside the tile for your ordering system, and each is connected on its own.",
-      "When a guest asks for a table, your plug-in checks the day, time and party size against the open times your system gives. When that time is not open, the guest is shown the times that are.",
+      "When a guest asks for a table, your plugin checks the day, time and party size against the open times your system gives. When that time is not open, the guest is shown the times that are.",
       "For an open time, your system signs it, BizPlug checks it, and the reservation is sent to your system the way you chose: as a request you confirm there, or booked at once. Nothing is charged in the chat.",
-      "Guests can ask for the state of their reservation with its reference: your plug-in reads it from your system.",
+      "Guests can ask for the state of their reservation with its reference: your plugin reads it from your system.",
       "If your system cannot be reached, the reservation request is sent to you by email, as before.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true },
@@ -2070,12 +2070,12 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.105.0",
     date: "2026-12-09",
-    summary: "Your own booking site: guests who choose a home and dates in your plug-in book and pay on the site where you already take bookings.",
+    summary: "Your own booking site: guests who choose a home and dates in your plugin book and pay on the site where you already take bookings.",
     notes: [
-      "For plug-ins booked by the night. Under Integrations, the new Your booking site tile takes the address of the page where your guests book and pay today.",
+      "For plugins booked by the night. Under Integrations, the new Your booking site tile takes the address of the page where your guests book and pay today.",
       "The address can carry the stay: {check_in}, {check_out}, {adults}, {children}, {guests} and {unit} are replaced with what the guest chose, so your site opens on the right dates. A home can have its own address.",
-      "The guest picks a home and dates in ChatGPT or Claude, then opens your site with a Book online button. Nothing is booked, held or paid in the plug-in, and it asks for no name or email. The price your site shows is the price.",
-      "It is used where no booking system is connected and your plug-in has no checkout of its own for stays. Without an address saved, nothing changes.",
+      "The guest picks a home and dates in ChatGPT or Claude, then opens your site with a Book online button. Nothing is booked, held or paid in the plugin, and it asks for no name or email. The price your site shows is the price.",
+      "It is used where no booking system is connected and your plugin has no checkout of its own for stays. Without an address saved, nothing changes.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true },
   },
@@ -2084,7 +2084,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-09",
     summary: "Pictures on the booking screen: each home or room shows its own photo once a guest has chosen dates.",
     notes: [
-      "For plug-ins booked by the night, by the day or for one date. A home, room or option that has a picture in your profile shows it above its name and price in the list a guest chooses from.",
+      "For plugins booked by the night, by the day or for one date. A home, room or option that has a picture in your profile shows it above its name and price in the list a guest chooses from.",
       "The picture is the one in the Picture column (`image`) of your list on the Data tab, an https PNG, JPEG or WebP picture. One without a picture looks as before.",
       "Nothing else changes: the dates, prices and the way a booking is made stay the same.",
     ],
@@ -2093,7 +2093,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.107.0",
     date: "2026-12-09",
-    summary: "A vacation rental's plug-in names its contact option Contact the property manager.",
+    summary: "A vacation rental's plugin names its contact option Contact the property manager.",
     notes: [
       "For vacation rentals: the menu option Contact the business is now Contact the property manager. It shows the same phone, email, website and opening hours you published.",
       "If you supplied your own translations of the menu, add one for Contact the property manager and for its example question, How do I contact the property manager?",
@@ -2104,11 +2104,11 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.108.0",
     date: "2026-12-09",
-    summary: "A plug-in that lists events with fixed dates names its contact option Contact the organiser.",
+    summary: "A plugin that lists events with fixed dates names its contact option Contact the organiser.",
     notes: [
-      "For a plug-in whose calendar lists events with fixed dates: the menu option Contact the business is now Contact the organiser. It shows the same phone, email, website and opening hours you published.",
+      "For a plugin whose calendar lists events with fixed dates: the menu option Contact the business is now Contact the organiser. It shows the same phone, email, website and opening hours you published.",
       "If you supplied your own translations of the menu, add one for Contact the organiser and for its example question, How do I contact the organiser?",
-      "Nothing changes for a plug-in without dated events.",
+      "Nothing changes for a plugin without dated events.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: false, eventsFirst: false },
   },
@@ -2127,11 +2127,11 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.110.0",
     date: "2026-12-09",
-    summary: "A plug-in that lists events with fixed dates opens on its events list.",
+    summary: "A plugin that lists events with fixed dates opens on its events list.",
     notes: [
-      "For a plug-in whose calendar lists events with fixed dates: when the card opens, it shows the events list straight away instead of waiting for a tap on Events calendar.",
+      "For a plugin whose calendar lists events with fixed dates: when the card opens, it shows the events list straight away instead of waiting for a tap on Events calendar.",
       "In full screen the list opens beside the menu; in the chat it opens in place of the menu, with Menu to go back.",
-      "Nothing changes for a plug-in without dated events.",
+      "Nothing changes for a plugin without dated events.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, defaultForms: false, areaDateChecks: false, marketOutlook: false, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true },
   },
@@ -2140,8 +2140,8 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-09",
     summary: "An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.",
     notes: [
-      "For plug-ins that use the Showcase or Grand Hotel layout: under the pictures there is now a box to type a question in, with an Ask button.",
-      "The question is sent to the chat as the customer's own message. ChatGPT or Claude answers it there, using your plug-in's information.",
+      "For plugins that use the Showcase or Grand Hotel layout: under the pictures there is now a box to type a question in, with an Ask button.",
+      "The question is sent to the chat as the customer's own message. ChatGPT or Claude answers it there, using your plugin's information.",
       "Nothing else on the page changes, and the other layouts stay as they are.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: false, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
@@ -2149,22 +2149,22 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.112.0",
     date: "2026-12-09",
-    summary: "A plug-in that lists events with fixed dates shows its events on the menu.",
+    summary: "A plugin that lists events with fixed dates shows its events on the menu.",
     notes: [
-      "For a plug-in whose calendar lists events with fixed dates: the menu shows the upcoming events under its options, as rows with their pictures, dates, place and buttons.",
+      "For a plugin whose calendar lists events with fixed dates: the menu shows the upcoming events under its options, as rows with their pictures, dates, place and buttons.",
       "The menu opens as before, with the events beneath it; it no longer jumps straight to the events screen.",
-      "Nothing changes for a plug-in without dated events.",
+      "Nothing changes for a plugin without dated events.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: false, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
   {
     version: "0.113.0",
     date: "2026-12-10",
-    summary: "A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.",
+    summary: "A plugin that lists events with fixed dates opens on its events list, with the other options as small buttons above it.",
     notes: [
-      "For a plug-in whose calendar lists events with fixed dates: the card opens straight on the events list, with the month buttons, the search and the categories, and the other options (Ask a question, Contact and so on) as small buttons at the top.",
+      "For a plugin whose calendar lists events with fixed dates: the card opens straight on the events list, with the month buttons, the search and the categories, and the other options (Ask a question, Contact and so on) as small buttons at the top.",
       "Details opens the event in its side panel: beside the list in full screen, over it in the chat.",
-      "Nothing changes for a plug-in without dated events.",
+      "Nothing changes for a plugin without dated events.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: false, eventsWindow: false, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
@@ -2183,9 +2183,9 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-10",
     summary: "An events calendar opens on the next 30 days, under a header with the dates and how many events.",
     notes: [
-      "For a plug-in that opens on its events list: a coloured header names the calendar and shows Next 30 days with the dates and the number of events.",
+      "For a plugin that opens on its events list: a coloured header names the calendar and shows Next 30 days with the dates and the number of events.",
       "The list shows the next 30 days first; a button shows all upcoming events, and the month buttons stay.",
-      "The two new texts are in every card language. Nothing changes for a plug-in without dated events.",
+      "The two new texts are in every card language. Nothing changes for a plugin without dated events.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: false, eventPaneClose: false, layoutHome: false, cardCounts: false, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
@@ -2205,7 +2205,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-10",
     summary: "A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.",
     notes: [
-      "For a plug-in that opens on its events list and has a menu layout chosen (Story, Showcase, Sports and the others): the card shows that layout first, with its cover, name, picture and option buttons, and the events list under it. The layout's Events calendar button goes to the list.",
+      "For a plugin that opens on its events list and has a menu layout chosen (Story, Showcase, Sports and the others): the card shows that layout first, with its cover, name, picture and option buttons, and the events list under it. The layout's Events calendar button goes to the list.",
       "With Standard (tiles), nothing changes: the small option buttons, then the list.",
       "The card's name and logo no longer disappear when a layout that draws its own header is chosen.",
     ],
@@ -2218,7 +2218,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     notes: [
       "An event's Tickets or Website, Directions and Add to calendar now open through BizPlug's counting link, which forwards to the event's own link, so the Traction Dashboard shows them under Buttons customers pressed, by event.",
       "Details on an event and the menu's own buttons are counted too.",
-      "Nothing about the customer is recorded: only the plug-in, the button and the time.",
+      "Nothing about the customer is recorded: only the plugin, the button and the time.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: false, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false },
   },
@@ -2238,34 +2238,34 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-11",
     summary: "Activities in the card: a poll, a check with a score, your clips, a build against the clock and a list of steps.",
     notes: [
-      "Your plug-in can offer activities from BizPlug's open-source activities kit, each as an option in the card's menu: Quick poll (one question, the result as bars), Readiness check (a few statements, a score out of 100 and where to start), Watch and listen (your own videos, audio or YouTube clips, played only on a tap), Build mine (a visitor's website read into a preview of their card, against a 30-second clock) and Step by step (your steps with links and minutes, ticked off).",
+      "Your plugin can offer activities from BizPlug's open-source activities kit, each as an option in the card's menu: Quick poll (one question, the result as bars), Readiness check (a few statements, a score out of 100 and where to start), Watch and listen (your own videos, audio or YouTube clips, played only on a tap), Build mine (a visitor's website read into a preview of their card, against a 30-second clock) and Step by step (your steps with links and minutes, ticked off).",
       "You choose which ones and fill in their data: your poll question and choices, your check's statements, your clips, your steps.",
       "A poll counts one answer per chat. A score or a poll answer is sent to you only after the customer has seen exactly what goes out and pressed Send, like any request.",
       "A shared result is a page that is not listed anywhere and is gone after 7 days.",
-      "Plug-ins without activities are unchanged.",
+      "Plugins without activities are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: false, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true },
   },
   {
     version: "0.123.0",
     date: "2026-12-11",
-    summary: "Build mine: a preview card with the standard buttons, the next steps by email, and a code that starts the plug-in in the portal.",
+    summary: "Build mine: a preview card with the standard buttons, the next steps by email, and a code that starts the plugin in the portal.",
     notes: [
-      "Build mine's preview looks like a plug-in card: the business's header, its standard buttons (call, email, website, directions, for what its home page states) and a basic menu with a contact form. Each says what it will do once the plug-in is live (Coming soon); nothing is sent from the preview.",
-      "After a build, the visitor can get an email from BizPlug with how long it took and how to get the plug-in live in ChatGPT and Claude. It is sent only after they have seen what goes out and pressed Send, at most once per build and three times a day per chat.",
-      "Make it real gives the visitor a code that works once, for 7 days: signed in to the BizPlug portal, they enter it and their plug-in starts from the preview (name, description, contact details and industry). The card then explains the 30-minute challenge: send the data, request a test deploy, add it in ChatGPT and Claude.",
-      "Plug-ins without activities are unchanged.",
+      "Build mine's preview looks like a plugin card: the business's header, its standard buttons (call, email, website, directions, for what its home page states) and a basic menu with a contact form. Each says what it will do once the plugin is live (Coming soon); nothing is sent from the preview.",
+      "After a build, the visitor can get an email from BizPlug with how long it took and how to get the plugin live in ChatGPT and Claude. It is sent only after they have seen what goes out and pressed Send, at most once per build and three times a day per chat.",
+      "Make it real gives the visitor a code that works once, for 7 days: signed in to the BizPlug portal, they enter it and their plugin starts from the preview (name, description, contact details and industry). The card then explains the 30-minute challenge: send the data, request a test deploy, add it in ChatGPT and Claude.",
+      "Plugins without activities are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: false, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true },
   },
   {
     version: "0.124.0",
     date: "2026-12-11",
-    summary: "Orders through an integration can be finished on the business's own checkout page, with a link the plug-in gives.",
+    summary: "Orders through an integration can be finished on the business's own checkout page, with a link the plugin gives.",
     notes: [
-      "Where a connected ordering or shop integration offers a checkout link instead of an order the business confirms, the plug-in gives the customer that link once the integration has signed the items' total. The customer chooses delivery or pickup and pays on the business's own checkout page; nothing is ordered or charged in the chat, and no customer detail is sent to the integration.",
-      "The link is only given when it is on an address the integration's listing names. Otherwise, and on older plug-in versions, the order is sent to the business as a request, as before.",
-      "Integrations that send orders the business confirms, and plug-ins without an ordering integration, are unchanged.",
+      "Where a connected ordering or shop integration offers a checkout link instead of an order the business confirms, the plugin gives the customer that link once the integration has signed the items' total. The customer chooses delivery or pickup and pays on the business's own checkout page; nothing is ordered or charged in the chat, and no customer detail is sent to the integration.",
+      "The link is only given when it is on an address the integration's listing names. Otherwise, and on older plugin versions, the order is sent to the business as a request, as before.",
+      "Integrations that send orders the business confirms, and plugins without an ordering integration, are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: false, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true },
   },
@@ -2275,23 +2275,23 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "The challenges run by themselves: Build mine saves a finished build under its code, and Step by step starts its timer and ticks the steps done in the portal.",
     notes: [
       "Build mine: a build that finished within its 30 seconds shows \"30-second challenge completed\" with the time, on the preview and on the screens after it.",
-      "A finished build is saved without a press: the preview shows the code at once, and My saved plug-in (Make it real before) is on the preview, the Get it by email screen and the Sent screen. The code works as before: once, for 7 days, in the BizPlug portal. BizPlug now keeps every finished preview for those 7 days.",
+      "A finished build is saved without a press: the preview shows the code at once, and My saved plugin (Make it real before) is on the preview, the Get it by email screen and the Sent screen. The code works as before: once, for 7 days, in the BizPlug portal. BizPlug now keeps every finished preview for those 7 days.",
       "Step by step: where the steps have minutes, Start runs a timer in the card; ticking the last step stops it and shows the time.",
       "With a code saved in the same chat, Step by step needs no press: the timer runs from when the steps are first opened, the first steps open the portal with the code filled in (a new visitor signs up there and comes back to it), and a step the portal knows is done is ticked by itself: the account, the industry, the files, where requests go, the test deploy and the production request. The card learns the names of the steps reached and nothing else about the account.",
-      "Plug-ins without activities are unchanged.",
+      "Plugins without activities are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: false, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true },
   },
   {
     version: "0.126.0",
     date: "2026-12-11",
-    summary: "The 3-minute challenge: your website read, your plug-in started on its test address with your services and questions, and checked in ChatGPT, against the clock.",
+    summary: "The 3-minute challenge: your website read, your plugin started on its test address with your services and questions, and checked in ChatGPT, against the clock.",
     notes: [
-      "BizPlug's own plug-in: the 3-minute challenge reads your home page and up to five pages it links to (services, questions, hours, contact), by fixed rules and with no AI, and keeps what it read under a one-time code for 7 days.",
-      "In the BizPlug portal, signed in, one press starts your plug-in from the code: name, contact details, industry, and the services and questions read from your site, each ticked so you can leave one out. It is published to its own test address at once.",
-      "The card follows by itself: the clock runs from the start, each step is ticked when it is done, the test address is shown to add in ChatGPT, and the card shows when ChatGPT first reached your plug-in and when a tool first answered there, with your plug-in's menu as its test address gives it.",
+      "BizPlug's own plugin: the 3-minute challenge reads your home page and up to five pages it links to (services, questions, hours, contact), by fixed rules and with no AI, and keeps what it read under a one-time code for 7 days.",
+      "In the BizPlug portal, signed in, one press starts your plugin from the code: name, contact details, industry, and the services and questions read from your site, each ticked so you can leave one out. It is published to its own test address at once.",
+      "The card follows by itself: the clock runs from the start, each step is ticked when it is done, the test address is shown to add in ChatGPT, and the card shows when ChatGPT first reached your plugin and when a tool first answered there, with your plugin's menu as its test address gives it.",
       "The card does not take a screenshot of ChatGPT: what it shows comes from BizPlug's own record of the calls to your test address.",
-      "Plug-ins without the 3-minute challenge are unchanged.",
+      "Plugins without the 3-minute challenge are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: false, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true },
   },
@@ -2300,23 +2300,23 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-11",
     summary: "Games in the card: a maze chase, a falling-crates puzzle and a space shooter, from the open-source activities kit.",
     notes: [
-      "Your plug-in can offer three games from BizPlug's open-source activities kit, each as an option in the card's menu: Firefly Maze (collect the dew in a hedge garden while beetles roam), Cargo Drop (slide and turn crates into a ship's hold and clear full rows) and Comet Watch (break up a field of drifting space rocks before it reaches the town).",
+      "Your plugin can offer three games from BizPlug's open-source activities kit, each as an option in the card's menu: Firefly Maze (collect the dew in a hedge garden while beetles roam), Cargo Drop (slide and turn crates into a ship's hold and clear full rows) and Comet Watch (break up a field of drifting space rocks before it reaches the town).",
       "A game is played in the card with the arrow keys and space, or with buttons under it on a phone. It starts only when the customer presses Play, and pauses when the chat is out of view.",
       "Nothing is stored or sent: the score and the best score stay in the card while it is open.",
       "Developers can propose their own games to the public repository, with the kit's game screen: the game's code is a pure function the kit's checker plays before it is accepted.",
-      "Plug-ins without games are unchanged.",
+      "Plugins without games are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: false, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true }
   },
   {
     version: "0.128.0",
     date: "2026-12-12",
-    summary: "A real estate plug-in names its menu for homes: Homes and showing times, and Connect with the Realtor.",
+    summary: "A real estate plugin names its menu for homes: Homes and showing times, and Connect with the Realtor.",
     notes: [
       "For real estate: the menu option Showing times is now Homes and showing times. It opens the same list as before: the homes you published, each with its picture and description, and the open showing times on a day.",
       "For real estate: the menu option Contact the business is now Connect with the Realtor. It shows the same phone, email, website and opening hours you published.",
       "If you supplied your own translations of the menu, add one for the two new titles and for their example questions, Which homes can I see this week? and How do I connect with the Realtor?",
-      "Plug-ins in other industries are unchanged.",
+      "Plugins in other industries are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: true, servicePictureCards: false, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true }
   },
@@ -2325,10 +2325,10 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-12",
     summary: "What can be booked shows as picture cards: the photo on top, the details under it.",
     notes: [
-      "For plug-ins that take appointments and show photos: each service, class or property in the list of open times is now a picture card. The photo is on top at full width, and the name, the length, the price and the description are under it.",
+      "For plugins that take appointments and show photos: each service, class or property in the list of open times is now a picture card. The photo is on top at full width, and the name, the length, the price and the description are under it.",
       "On a phone the cards are one under the other, so a long name or description is no longer squeezed beside a small photo. On a wider screen they are side by side.",
       "The list has the same entries and the same photos as before, and choosing one works the same way.",
-      "Plug-ins without photos are unchanged.",
+      "Plugins without photos are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: true, servicePictureCards: true, servicePages: false, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true }
   },
@@ -2337,11 +2337,11 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-13",
     summary: "Each thing that can be booked has its own page in the card: its photos, its facts, a tour, its open times and questions for the assistant.",
     notes: [
-      "For plug-ins that take appointments and show photos: choosing a service, class or property now opens its own page in the card. The page shows its photos to swipe through, its facts as a short table, its description, and the open times right under it, so nobody has to scroll past the whole list to find the times.",
+      "For plugins that take appointments and show photos: choosing a service, class or property now opens its own page in the card. The page shows its photos to swipe through, its facts as a short table, its description, and the open times right under it, so nobody has to scroll past the whole list to find the times.",
       "Four new optional columns in What can be booked: Facts (Label: value, with | between them), More photos, Video or virtual tour, and Its own page. Links in a description, the tour and the page open with one tap.",
       "The list is shorter to read: each picture card shows the name, the first facts and the start of the description. The form that opens from the menu shows what can be booked as picture buttons, up to 24 of them.",
       "Real estate: a home's page also offers questions for the assistant itself, such as how the home compares with others nearby, schools, and the neighbourhood. The assistant answers them in the chat from public sources and says they are not from you. How often each is asked is counted on your dashboard; nothing about the person is recorded.",
-      "Plug-ins without photos are unchanged.",
+      "Plugins without photos are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: true, servicePictureCards: true, servicePages: true, askedNotes: false, leadList: false, askPanel: false, tourPopup: false, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true }
   },
@@ -2361,7 +2361,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-13",
     summary: "Real estate: a Leads page in the portal lists the people who sent a request, with what they looked at and asked.",
     notes: [
-      "Real estate: your plug-in's page in the portal has a new Leads button. It lists each person who sent you a request from this version on: their name, email and phone, their requests, and the homes they looked at and the questions they asked in the card, when they chose to send those along.",
+      "Real estate: your plugin's page in the portal has a new Leads button. It lists each person who sent you a request from this version on: their name, email and phone, their requests, and the homes they looked at and the questions they asked in the card, when they chose to send those along.",
       "Requests still reach you the same way as before. The list is kept for about 18 months, and an Admin of your account can delete a person from it at any time.",
       "Nothing changes in what your customers see.",
     ],
@@ -2386,7 +2386,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
       "Where you saved a video or virtual tour with a bookable item (a home, a treatment, a room), the button Video or virtual tour now opens the tour in a popup over the card. Before, it opened in the browser.",
       "The popup shows the name of the tour's site, a Close button and Open in browser, which always works. In ChatGPT the popup asks for the full screen and gives it back when the customer closes it.",
       "The tour is the tour site's own page: nothing loads from it until the customer taps the button. A tour site that does not allow being shown inside another page stays empty in the popup, and Open in browser opens it.",
-      "After you upgrade, ChatGPT and Claude must read the plug-in again before the popup shows: refresh it in their settings.",
+      "After you upgrade, ChatGPT and Claude must read the plugin again before the popup shows: refresh it in their settings.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: true, servicePictureCards: true, servicePages: true, askedNotes: true, leadList: true, askPanel: true, tourPopup: true, followCards: false, areaPictures: false, comingSoon: false, gameKit: false, activityNames: false, homeFocus: false, defaultForms: false, areaDateChecks: false, marketOutlook: false, propertyList: true, autoGuestCodes: true }
   },
@@ -2413,13 +2413,13 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
   {
     version: "0.137.0",
     date: "2026-12-14",
-    summary: "Default Forms: change the words of the options your plug-in comes with, switch off the ones you do not use, and change Make a reservation or Leave a review to fit your business.",
+    summary: "Default Forms: change the words of the options your plugin comes with, switch off the ones you do not use, and change Make a reservation or Leave a review to fit your business.",
     notes: [
-      "The Forms tab has a new section, BizPlug Default Tool, listing the options and forms your plug-in comes with: your Default Forms. The forms you build yourself are your Custom Forms, as before.",
+      "The Forms tab has a new section, BizPlug Default Tool, listing the options and forms your plugin comes with: your Default Forms. The forms you build yourself are your Custom Forms, as before.",
       "Pick one to switch it off: its button leaves your card and the assistant no longer offers it. Your questions and answers and your contact details always stay on.",
       "Reword an option's button: its title, the line under it and the example question. What the option does stays the same.",
       "Change a form that comes with your industry, such as Make a reservation or Leave a review: its title, what it is for, its fields and the message after sending. Reset to default brings back ours.",
-      "Your changes go live when your plug-in is published again, like your own forms.",
+      "Your changes go live when your plugin is published again, like your own forms.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: true, servicePictureCards: true, servicePages: true, askedNotes: true, leadList: true, askPanel: true, tourPopup: true, followCards: true, propertyList: true, autoGuestCodes: true, defaultForms: true, areaDateChecks: false, marketOutlook: false, areaPictures: true }
   },
@@ -2442,18 +2442,18 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
       "Games from GamezPlug can now use GamezPlug's game kit, which the card brings along: helpers for collisions, timers, effects such as bursts and screen shake, and 3D drawing.",
       "Canyon Glide is the first such game: steer through 45 rings in a canyon at sunset, and risk the tighter cyan rings for triple points. Switch it on with the other games.",
       "Screen shake is left out for players who ask their device for reduced motion. Games make no sound.",
-      "Plug-ins without these games are unchanged.",
+      "Plugins without these games are unchanged.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: true, servicePictureCards: true, servicePages: true, askedNotes: true, leadList: true, askPanel: true, tourPopup: true, followCards: true, propertyList: true, autoGuestCodes: true, defaultForms: true, areaDateChecks: false, marketOutlook: false, areaPictures: true, comingSoon: true, gameKit: true, activityNames: false, homeFocus: false }
   },
   {
     version: "0.140.0",
     date: "2026-12-15",
-    summary: "Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plug-in again.",
+    summary: "Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plugin again.",
     notes: [
-      "ChatGPT and Claude keep the list of tools they read when your plug-in was added. Until now that list named your activities and games at that moment, so one you turned on later, on the Look tab, did not open from the card's menu.",
+      "ChatGPT and Claude keep the list of tools they read when your plugin was added. Until now that list named your activities and games at that moment, so one you turned on later, on the Look tab, did not open from the card's menu.",
       "From this version an activity or game you turn on opens from the menu at once, in chats started after the upgrade.",
-      "Customers who added your plug-in before this version may need to refresh it once in ChatGPT, or start a new chat.",
+      "Customers who added your plugin before this version may need to refresh it once in ChatGPT, or start a new chat.",
     ],
     features: { ...SOFTWARE_FEATURES, customerSignIn: true, appTools: true, eventGuide: true, accountMenu: true, accountSend: true, cardBanner: true, memberMessages: true, visits: true, claudeCard: true, passwordSignIn: true, showcase: true, memberDetails: true, stayCalendar: true, eventDetails: true, dateCalendar: true, socialFeed: true, menuLayouts: true, formLinks: true, customForms: true, agentMode: true, socialVideo: true, formsFirst: true, deliveryFee: true, cardLanguages: true, moreCardLanguages: true, agentCheckout: true, mixedBooking: true, eventsList: true, listingPanel: true, featuredEvents: true, listingGrid: true, directOffers: true, directOfferCard: true, concierge: true, askInChat: true, itineraries: true, picksTitle: true, titleAnnotations: true, plainDescriptions: true, ticketTailor: true, ticketsCard: true, humanitix: true, eventPanels: true, attendeeUpdates: true, linkedinProfiles: true, claudeVersion: true, homeWords: true, collections: true, industryWords: true, industryForms: true, industryNouns: true, askHint: true, confirmSend: true, memberWords: true, tableTools: true, memberPages: true, memberShortlist: true, reviews: true, waSurveys: true, cardNotices: true, cardFooter: true, sharedCardLanguages: true, stayProvider: true, industryTexts: true, moreIndustryTexts: true, pmsNamed: true, whatsappHandoff: true, turkishCardLanguage: true, contactWords: true, whoToMeet: true, sessionCalendar: true, eventMeetings: true, optionPictures: true, guidePictures: true, layoutInner: true, dishMenu: true, placePictures: true, servicePictures: true, reservations: true, organiserContact: true, customFormsFirst: true, formSlots: true, filipinoCardLanguage: true, mealPlan: true, mealPlanChat: true, menuAsk: true, orderProvider: true, apptProvider: true, quoteProvider: true, activityProvider: true, rentalProvider: true, trackProvider: true, tableProvider: true, eventPictures: true, guideCodes: true, bookingSite: true, stayPictures: true, managerContact: true, calendarOrganiser: true, eventRows: true, eventsFirst: true, layoutAsk: true, eventsMenu: true, eventsHome: true, askMoreHint: true, eventsWindow: true, filtersReset: true, eventPaneClose: true, layoutHome: true, cardCounts: true, activities: true, activityNextSteps: true, orderCheckoutLink: true, challengeDone: true, quickSetup: true, games: true, realtorMenu: true, servicePictureCards: true, servicePages: true, askedNotes: true, leadList: true, askPanel: true, tourPopup: true, followCards: true, propertyList: true, autoGuestCodes: true, defaultForms: true, areaDateChecks: false, marketOutlook: false, areaPictures: true, comingSoon: true, gameKit: true, activityNames: true }
   },
@@ -2496,13 +2496,13 @@ export const LATEST_VERSION = PLUGIN_VERSIONS[PLUGIN_VERSIONS.length - 1].versio
 /** "16 November 2026", for a version's ISO date. */
 export const versionDate = (v: PluginVersion) =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${v.date}T00:00:00Z`));
-/** Plug-ins published before versions were recorded ran this one. */
+/** Plugins published before versions were recorded ran this one. */
 export const FIRST_VERSION = PLUGIN_VERSIONS[0].version;
 
 const parts = (v: string) => v.split(".").map((n) => Number(n) || 0);
 /**
- * One number for a business's published plug-in: the plug-in version with the release as its third part, so
- * release 4 on 0.12.0 reads 0.12.4. Plug-in versions step the second number, which leaves the third for the release.
+ * One number for a business's published plugin: the plugin version with the release as its third part, so
+ * release 4 on 0.12.0 reads 0.12.4. Plugin versions step the second number, which leaves the third for the release.
  */
 export const releaseVersion = (version: string, release: number) => `${parts(version)[0]}.${parts(version)[1] ?? 0}.${release}`;
 /** Negative when a is older than b. */
@@ -2518,7 +2518,7 @@ export const featuresOf = (v: string | undefined): PluginFeatures => (getVersion
 /** The versions newer than `v`, oldest first. */
 export const versionsAfter = (v: string) => PLUGIN_VERSIONS.filter((x) => compareVersions(x.version, v) > 0);
 
-/** What a business's plug-in can use, to tell whether a version changes anything for it. */
+/** What a business's plugin can use, to tell whether a version changes anything for it. */
 export type UpgradeContext = {
   /** The industry has the full rental concierge (industry-functions.ts `concierge: true`), not a hotel's guides. */
   rentals?: boolean;
@@ -2581,13 +2581,13 @@ export type UpgradeContext = {
 };
 
 /**
- * Features that only act for some plug-ins. Every other feature changes every plug-in. A version matters to a
- * plug-in when at least one feature it turns on applies to it; one that does not is not offered as an upgrade.
+ * Features that only act for some plugins. Every other feature changes every plugin. A version matters to a
+ * plugin when at least one feature it turns on applies to it; one that does not is not offered as an upgrade.
  */
 const APPLIES: Partial<Record<keyof PluginFeatures, (c: UpgradeContext) => boolean>> = {
   // Set in a profile by the team only (a profile file, or a team account's push): nothing a client can switch on.
   claudeVersion: () => false,
-  // BizPlug's own 3-minute challenge: only BizPlug's plug-in offers it.
+  // BizPlug's own 3-minute challenge: only BizPlug's plugin offers it.
   quickSetup: () => false,
   homeWords: (c) => c.stays,
   collections: (c) => Boolean(c.collections),
@@ -2636,7 +2636,7 @@ const APPLIES: Partial<Record<keyof PluginFeatures, (c: UpgradeContext) => boole
   ticketTailor: (c) => c.show,
   ticketsCard: (c) => c.show,
   humanitix: (c) => c.show,
-  // The industry-wide plug-ins only: it changes nothing on a business's own plug-in.
+  // The industry-wide plugins only: it changes nothing on a business's own plugin.
   sharedCardLanguages: () => false,
   stayProvider: (c) => c.stays,
   industryTexts: (c) => c.texts === "industryTexts",
@@ -2686,5 +2686,5 @@ export function versionMatters(v: PluginVersion, c: UpgradeContext): boolean {
   return added.some((k) => APPLIES[k]?.(c) ?? true);
 }
 
-/** The versions after `v` that change something for this plug-in. */
+/** The versions after `v` that change something for this plugin. */
 export const relevantVersionsAfter = (v: string, c: UpgradeContext) => versionsAfter(v).filter((x) => versionMatters(x, c));

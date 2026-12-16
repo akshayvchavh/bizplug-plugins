@@ -8,7 +8,7 @@
       "id": "business",
       "file": "business.csv",
       "title": "Business details",
-      "why": "What the plug-in says about the business and where customers can reach it.",
+      "why": "What the plugin says about the business and where customers can reach it.",
       "required": true,
       "single": true,
       "maxRows": 1,
@@ -59,7 +59,7 @@
           "required": false,
           "type": "text",
           "example": "Chambers of Commerce & Business Associations in Charlotte",
-          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plug-in's industry is shown."
+          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."
         },
         {
           "key": "logo",
@@ -67,7 +67,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo.png",
-          "help": "Your own logo as an https image, square if you have one. Shown next to your plug-in in the BizPlug portal, and as its icon in ChatGPT."
+          "help": "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."
         },
         {
           "key": "wordmark",
@@ -75,7 +75,7 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo-wide.png",
-          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plug-in version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
+          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
         },
         {
           "key": "address",
@@ -136,7 +136,7 @@
       "id": "records",
       "file": "records.csv",
       "title": "Reference look-ups",
-      "why": "Statuses customers can look up by reference number. Keep it current; the plug-in shows what is here.",
+      "why": "Statuses customers can look up by reference number. Keep it current; the plugin shows what is here.",
       "required": false,
       "maxRows": 5000,
       "columns": [
@@ -203,7 +203,7 @@
       "id": "faqs",
       "file": "faqs.csv",
       "title": "Questions and answers",
-      "why": "The plug-in answers customer questions only from these, so it never guesses.",
+      "why": "The plugin answers customer questions only from these, so it never guesses.",
       "required": false,
       "maxRows": 100,
       "columns": [
@@ -233,7 +233,7 @@
       "id": "members",
       "file": "members.csv",
       "title": "Member businesses",
-      "why": "The member businesses people can find in the plug-in and contact directly. List only members that agreed to be listed.",
+      "why": "The member businesses people can find in the plugin and contact directly. List only members that agreed to be listed.",
       "required": false,
       "maxRows": 500,
       "columns": [
@@ -315,7 +315,7 @@
           "required": false,
           "type": "text",
           "example": "Corporate",
-          "help": "The member's level or tier as you name it, shown as a badge from plug-in version 0.25.0."
+          "help": "The member's level or tier as you name it, shown as a badge from plugin version 0.25.0."
         },
         {
           "key": "about",
@@ -323,7 +323,7 @@
           "required": false,
           "type": "text",
           "example": "Brand and web design studio working with small businesses since 2015.",
-          "help": "Two to four sentences from the member's own website, shown under More about from plug-in version 0.26.0."
+          "help": "Two to four sentences from the member's own website, shown under More about from plugin version 0.26.0."
         },
         {
           "key": "highlights",
@@ -355,7 +355,7 @@
           "required": false,
           "type": "text",
           "example": "@example",
-          "help": "The member's Instagram handle or link (plug-in 0.71.0)."
+          "help": "The member's Instagram handle or link (plugin 0.71.0)."
         },
         {
           "key": "sources",
@@ -371,11 +371,11 @@
           "required": false,
           "type": "url",
           "example": "https://example.com/logo.png",
-          "help": "The member's own logo as an https PNG, JPEG or WebP image (not SVG). Shown next to its name in the card from plug-in version 0.25.0; without one the card shows its initials."
+          "help": "The member's own logo as an https PNG, JPEG or WebP image (not SVG). Shown next to its name in the card from plugin version 0.25.0; without one the card shows its initials."
         }
       ],
       "collect": [
-        "List only member businesses that agreed to be listed in the plug-in. Ask each one first, and leave out any that did not answer.",
+        "List only member businesses that agreed to be listed in the plugin. Ask each one first, and leave out any that did not answer.",
         "Take each member's details from the member itself or its own website: one sentence on what it does, what it is looking for and what it offers, in its own words.",
         "A logo is optional: the image address of the logo on the member's own website, a PNG, JPEG or WebP file.",
         "Company-level contact details only: a general mailbox and a switchboard number. Never a named person's private email, mobile number or home address; leave the cell empty instead.",
@@ -386,7 +386,7 @@
       "id": "committees",
       "file": "committees.csv",
       "title": "Committees",
-      "why": "The committees and working groups members can join, shown under Committees in the plug-in.",
+      "why": "The committees and working groups members can join, shown under Committees in the plugin.",
       "required": false,
       "maxRows": 60,
       "columns": [
@@ -432,7 +432,7 @@
       "id": "news",
       "file": "news.csv",
       "title": "News and events",
-      "why": "The latest news and the upcoming and recent events, shown under News & events in the plug-in.",
+      "why": "The latest news and the upcoming and recent events, shown under News & events in the plugin.",
       "required": false,
       "maxRows": 60,
       "columns": [
@@ -493,7 +493,7 @@
       "id": "newsletter",
       "file": "newsletter.csv",
       "title": "Newsletter",
-      "why": "The newsletter and where to subscribe, shown under News & events in the plug-in.",
+      "why": "The newsletter and where to subscribe, shown under News & events in the plugin.",
       "required": false,
       "single": true,
       "maxRows": 1,
@@ -547,7 +547,7 @@
       "id": "social",
       "file": "social.csv",
       "title": "Social media",
-      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plug-in. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plug-in version 0.35.0 a YouTube video plays inside the card.",
+      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
       "required": false,
       "maxRows": 60,
       "columns": [
@@ -614,6 +614,6 @@
     "Customers' personal data (names, phone numbers, addresses, health or financial details).",
     "In members.csv: a member business that has not agreed to be listed, or a named person's private email, phone number or address. Company-level contact details only.",
     "Member-only documents, board papers or anything the chamber does not publish to the public.",
-    "The plug-in's own rule: Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat."
+    "The plugin's own rule: Share only what the chamber or association has published about membership, dues, events and programs. Never promise that membership will be approved, or any introduction, business lead or policy outcome, and never take payment of dues in chat."
   ]
 }

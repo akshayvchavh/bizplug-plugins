@@ -1,5 +1,5 @@
 /**
- * The rules a card layout package must follow (plug-in 0.31.0, `menuLayouts`). Shared by scripts/build-layouts.ts,
+ * The rules a card layout package must follow (plugin 0.31.0, `menuLayouts`). Shared by scripts/build-layouts.ts,
  * which builds the layouts into the card, and by the public repository's layouts/check-layout.ts, which developers
  * run on their own layout before proposing it. No imports, so the same file runs in both places.
  *
@@ -9,7 +9,7 @@
  *   `ownFooter`: the layout draws the business's footer (ctx.footer: its picture, line and links) itself, so the card leaves its own out.
  *   `inner`: the layout also styles the screens behind the menu (a guide, a list, a form, a calendar). The card wraps
  *   each of them in `.lay-<id>-inner`, and layout.css styles them with selectors that start there. It is styles only:
- *   a layout draws the menu, never those screens. The card's class names in them can change with a plug-in version.
+ *   a layout draws the menu, never those screens. The card's class names in them can change with a plugin version.
  *   `sample` names the BizPlug sample business the layout is shown with first, as "<industry>/<slug>"
  *   (hospitality/demo-hotel, coffee-shops/demo-cafe or retail/demo-shop), so a shop layout is not shown on a hotel.
  * - layout.css: styles, every selector scoped under `.lay-<id>`, and every @keyframes named `lay-<id>-<name>`

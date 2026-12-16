@@ -4,7 +4,7 @@
 
 ## What this adds
 
-<!-- One or two sentences: the plug-in, theme, layout or industry, and who it is for. -->
+<!-- One or two sentences: the plugin, theme, layout or industry, and who it is for. -->
 
 ## Card theme: `themes/<id>.json`
 
@@ -34,13 +34,13 @@
 - [ ] Only `community/industries/<slug>.json` is added, and the file name matches its `slug`
 - [ ] `npx tsx industries/check-industry.ts community/industries/<slug>.json` passes (output below)
 - [ ] I tried the preview from the bot's comment, in ChatGPT or with `npx tsx industries/test-industry.ts <this pull request's number>`
-- [ ] The industry is not already in [INDUSTRIES.md](https://github.com/msg2ai/bizplug-plugins/blob/main/INDUSTRIES.md), and no existing industry fits it: a business that fits one uses that industry's plug-in under its own name
+- [ ] The industry is not already in [INDUSTRIES.md](https://github.com/msg2ai/bizplug-plugins/blob/main/INDUSTRIES.md), and no existing industry fits it: a business that fits one uses that industry's plugin under its own name
 - The closest existing industry, and what a customer does in mine that it cannot: <!-- e.g. Fitness & Gyms (fitness): ... -->
-- [ ] Everything the file says is true of the plug-in (it answers from the business's profile and sends requests the business confirms)
+- [ ] Everything the file says is true of the plugin (it answers from the business's profile and sends requests the business confirms)
 - [ ] If the file has `collections` or `forms`: the sample rows are made up, a list holds things and not people's details, and I tried each one in the preview
 - [ ] I understand that merging publishes this industry on BizPlug, and BizPlug may publish it
 
-## Plug-in: `community/plugins/<name>/`
+## Plugin: `community/plugins/<name>/`
 
 - [ ] Only `community/plugins/<name>/` is added, with `plugin.json`, `mcp.json` and `README.md` ([CONTRIBUTING.md](https://github.com/msg2ai/bizplug-plugins/blob/main/CONTRIBUTING.md))
 - [ ] It works in ChatGPT, added under Plugins with the URL in `mcp.json`
@@ -58,4 +58,4 @@
 
 ## Screenshot
 
-<!-- The card with your theme or layout, or your plug-in answering in ChatGPT. Not needed for an industry file. -->
+<!-- The card with your theme or layout, or your plugin answering in ChatGPT. Not needed for an industry file. -->

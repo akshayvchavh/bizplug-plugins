@@ -15,11 +15,11 @@
 //   data-href="https://..."      open an address (with the host's permission)
 //   data-ask="<text>"            send the text to the chat as the customer's question
 //
-// A game screen (kind "game", plug-in 0.127.0) runs the activity's game.js: `function game(ctx)` returns the game's
+// A game screen (kind "game", plugin 0.127.0) runs the activity's game.js: `function game(ctx)` returns the game's
 // size, its controls and three pure functions, start(rand), step(state, input, rand) and draw(state). The runtime owns
 // the frame loop (60 steps a second), the keyboard and the touch buttons, and paints what draw returns: a list of
 // shapes (rect, circle, poly, line, text) in the game's own units. A game never touches the page, a timer or the network.
-// From plug-in 0.139.0 the card loads GamezPlug's game kit (game-kit.js) first, and every game gets it as ctx.kit: pure
+// From plugin 0.139.0 the card loads GamezPlug's game kit (game-kit.js) first, and every game gets it as ctx.kit: pure
 // helpers for collisions, timers, shapes, effects and 3D. The runtime applies the kit's screen shake (not with reduced
 // motion); the sounds a game asks for with kit.sfx are not played.
 //

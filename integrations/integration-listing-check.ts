@@ -1,6 +1,6 @@
 /**
  * The check of an integration listing file (docs/partner-integrations.md §3): `community/integrations/<id>.json` in the public
- * plug-in repository (github.com/msg2ai/bizplug-plugins, open-source integrations) and `listings/<id>.json` in
+ * plugin repository (github.com/msg2ai/bizplug-plugins, open-source integrations) and `listings/<id>.json` in
  * github.com/msg2ai/bizplug-integrations (paid integrations, listings only). One function with no imports, because
  * its text is copied into each repository's own check and it must agree with what BizPlug reads.
  *
@@ -23,7 +23,7 @@ export type IntegrationListingRules = {
 
 export const INTEGRATION_CONTRACTS: IntegrationListingRules["contracts"] = {
   "stay/1": { spans: ["nights"], capabilities: ["units", "calendar", "quote", "book"], required: ["units", "calendar", "quote"], places: "book" },
-  // DRAFT restaurant contracts: a listing can be checked and merged, but no plug-in connects one yet (integration-listings.ts).
+  // DRAFT restaurant contracts: a listing can be checked and merged, but no plugin connects one yet (integration-listings.ts).
   "order/1": { spans: ["orders"], capabilities: ["location", "menu", "quote", "order"], required: ["menu", "quote"], places: "order" },
   "table/1": { spans: ["tables"], capabilities: ["location", "availability", "quote", "reserve"], required: ["availability", "quote"], places: "reserve", checkout: ["partner_link", "host_confirms", "instant"] },
   // DRAFT contracts from the public repository's kit (December 2026): appointments, quotes, dated activities, rentals, look-ups.

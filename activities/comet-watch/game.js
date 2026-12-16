@@ -1,6 +1,6 @@
 // Comet Watch: an observatory on a hill keeps the town below safe from a field of space rocks drifting down. Slide the
 // telescope, fire light beams, and break up every rock before the field reaches the hill. Rocks throw embers back; a
-// falling star gives two beams at once for a while. BizPlug's own game for the activities kit (plug-in 0.127.0).
+// falling star gives two beams at once for a while. BizPlug's own game for the activities kit (plugin 0.127.0).
 function game(ctx) {
   var W = 240;
   var H = 300;

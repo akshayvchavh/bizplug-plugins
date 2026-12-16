@@ -3,7 +3,7 @@
   "id": "acme-guesty",
   "kind": "paid",
   "name": "Guesty by Acme",
-  "summary": "Your Guesty availability, nightly prices and house rules in your plug-in.",
+  "summary": "Your Guesty availability, nightly prices and house rules in your plugin.",
   "partner": { "name": "Acme Integrations", "url": "https://acme.example", "support_email": "help@acme.example" },
   "contract": "stay/1",
   "systems": ["Guesty"],

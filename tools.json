@@ -1,6 +1,6 @@
 {
   "version": "0.143.0",
-  "note": "Inputs of the industry-wide plug-in (https://mcp.bizplug.ai/plugin/<industry>). A business's own plug-in (https://mcp.bizplug.ai/plugin/<industry>/<business>) takes the same inputs without \"business\". Generated from the BizPlug plug-in server; see TOOLS.md.",
+  "note": "Inputs of the industry-wide plugin (https://mcp.bizplug.ai/plugin/<industry>). A business's own plugin (https://mcp.bizplug.ai/plugin/<industry>/<business>) takes the same inputs without \"business\". Generated from the BizPlug plugin server; see TOOLS.md.",
   "industries": {
     "events": {
       "name": "Events & Conferences",
@@ -10,7 +10,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -720,7 +720,7 @@
             "Use it when the customer asks about tickets, prices, dates or how to buy."
           ],
           "readOnly": true,
-          "when": "Only on events plug-ins whose business connected its Ticket Tailor box office, from version 0.54.0.",
+          "when": "Only on events plugins whose business connected its Ticket Tailor box office, from version 0.54.0.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -748,7 +748,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -1315,7 +1315,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -1651,7 +1651,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -1983,7 +1983,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -2439,7 +2439,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -2775,7 +2775,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -3137,7 +3137,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -3625,7 +3625,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -3961,7 +3961,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -4301,7 +4301,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -4637,7 +4637,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -5002,7 +5002,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -5335,7 +5335,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -5671,7 +5671,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -6007,7 +6007,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -6343,7 +6343,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -6692,7 +6692,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -7033,7 +7033,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -7373,7 +7373,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -7706,7 +7706,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -8046,7 +8046,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -8386,7 +8386,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -8726,7 +8726,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -9066,7 +9066,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -9406,7 +9406,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -9749,7 +9749,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -10084,7 +10084,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -10424,7 +10424,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -10764,7 +10764,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -11104,7 +11104,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -11494,7 +11494,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -11859,7 +11859,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -12192,7 +12192,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -12554,7 +12554,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -12916,7 +12916,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -13278,7 +13278,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -13640,7 +13640,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -14002,7 +14002,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -14364,7 +14364,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -14726,7 +14726,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -15088,7 +15088,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -15450,7 +15450,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -15816,7 +15816,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -16178,7 +16178,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -16511,7 +16511,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -16844,7 +16844,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -17177,7 +17177,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -17510,7 +17510,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -17843,7 +17843,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -18176,7 +18176,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -18509,7 +18509,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -18846,7 +18846,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -19174,7 +19174,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -19514,7 +19514,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -19863,7 +19863,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -20203,7 +20203,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -20543,7 +20543,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -20957,7 +20957,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -21433,7 +21433,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -21769,7 +21769,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -22105,7 +22105,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -22445,7 +22445,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -22781,7 +22781,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -23109,7 +23109,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -23474,7 +23474,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -23907,7 +23907,7 @@
           "description": "Which of the host's homes fits a group: adults, children, dogs and what they want (needs, e.g. \"pool table, near the beach\"), with the reasons from the published details and, with dates, the price for the stay. Read-only; check_rental_availability confirms the dates.",
           "rules": [],
           "readOnly": true,
-          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "when": "Only on vacation rental plugins from version 0.48.0.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -23955,7 +23955,7 @@
           "description": "A day-by-day plan for the guest's dates (start, end) and group (adults, children, dogs), from the host's own local picks, shaped by interests and pace, with the events on those dates, rainy-day options, partner offers, and the homes that fit priced for the stay. Optional picks (names the guest saved) and home. Read-only: nothing is booked or held. Afterwards offer to check availability and book, or to continue on WhatsApp.",
           "rules": [],
           "readOnly": true,
-          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "when": "Only on vacation rental plugins from version 0.48.0.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -24213,7 +24213,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -24676,7 +24676,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -25107,7 +25107,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -25480,7 +25480,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -25845,7 +25845,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -26210,7 +26210,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -26638,7 +26638,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -27003,7 +27003,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -27368,7 +27368,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -27704,7 +27704,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -28032,7 +28032,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -28360,7 +28360,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -28693,7 +28693,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -29029,7 +29029,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -29357,7 +29357,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -29693,7 +29693,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -30029,7 +30029,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -30365,7 +30365,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -30700,7 +30700,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -31028,7 +31028,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -31616,7 +31616,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -31988,7 +31988,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -32364,7 +32364,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -32760,7 +32760,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -33233,7 +33233,7 @@
           "description": "Which of the host's homes fits a group: adults, children, dogs and what they want (needs, e.g. \"pool table, near the beach\"), with the reasons from the published details and, with dates, the price for the stay. Read-only; check_rental_availability confirms the dates.",
           "rules": [],
           "readOnly": true,
-          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "when": "Only on vacation rental plugins from version 0.48.0.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -33281,7 +33281,7 @@
           "description": "A day-by-day plan for the guest's dates (start, end) and group (adults, children, dogs), from the host's own local picks, shaped by interests and pace, with the events on those dates, rainy-day options, partner offers, and the homes that fit priced for the stay. Optional picks (names the guest saved) and home. Read-only: nothing is booked or held. Afterwards offer to check availability and book, or to continue on WhatsApp.",
           "rules": [],
           "readOnly": true,
-          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "when": "Only on vacation rental plugins from version 0.48.0.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -33539,7 +33539,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -33882,7 +33882,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -34333,7 +34333,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",
@@ -34839,7 +34839,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "rules": [
             "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
             "ChatGPT shows the menu as a card with a button and a short form for each option.",

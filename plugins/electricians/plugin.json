@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-electricians",
   "version": "0.143.0",
-  "description": "The electricians plug-in from BizPlug. Main function: estimate and book an electrician. It works from the business's own published profile, covering services, licensing, EV chargers and quotes, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The electricians plugin from BizPlug. Main function: estimate and book an electrician. It works from the business's own published profile, covering services, licensing, EV chargers and quotes, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Electricians",
         "shortDescription": "Estimate and book an electrician for electricians businesses.",
-        "longDescription": "The electricians plug-in from BizPlug. Main function: estimate and book an electrician. It works from the business's own published profile, covering services, licensing, EV chargers and quotes, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The electricians plugin from BizPlug. Main function: estimate and book an electrician. It works from the business's own published profile, covering services, licensing, EV chargers and quotes, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Estimate and book an electrician",
           "Do you install EV chargers, and are you licensed?",
@@ -37,7 +37,7 @@
         "commerce": false,
         "test_cases": [
           {
-            "prompt": "What can this plug-in do?",
+            "prompt": "What can this plugin do?",
             "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
             "shouldTrigger": true
           },
@@ -73,7 +73,7 @@
         {
           "name": "show_menu",
           "title": "Menu",
-          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
           "readOnly": true,
           "inputs": [],
           "required": []

@@ -1,14 +1,14 @@
 /**
- * Ready-made colour themes for a plug-in's ChatGPT card (widgets/plugin-widget.ts). A client picks one when
- * adding a plug-in in the portal, or later on the plug-in's page; a profile file may name one in `cardTheme`.
+ * Ready-made colour themes for a plugin's ChatGPT card (widgets/plugin-widget.ts). A client picks one when
+ * adding a plugin in the portal, or later on the plugin's page; a profile file may name one in `cardTheme`.
  * "Business colours" (DEFAULT_CARD_THEME) means the business's own `theme` from its profile, or the neutral
  * palette when it has none.
  *
  * A theme only sets the five colours the card already reads (`plugin.theme` in cardInfo, plugin-mcp.ts), so
- * picking one changes no behaviour and works on every plug-in version. The industry-wide plug-ins keep
+ * picking one changes no behaviour and works on every plugin version. The industry-wide plugins keep
  * BizPlug's colours.
  *
- * Published in the public plug-in repository (source/card-themes.ts, themes/<id>.json and THEMES.md, written
+ * Published in the public plugin repository (source/card-themes.ts, themes/<id>.json and THEMES.md, written
  * by scripts/export-plugins.ts), where others can propose a theme. Keep this file pure data: no imports of
  * server code. A new theme must pass themeProblems(); `pnpm plugins:check` checks every theme here.
  */
@@ -72,13 +72,13 @@ export type CardDecor = {
 };
 
 export type CardTheme = {
-  /** Lower-case letters and hyphens. Stored on the client's plug-in, so never rename one. */
+  /** Lower-case letters and hyphens. Stored on the client's plugin, so never rename one. */
   id: string;
   name: string;
   /**
    * The theme's own version, "1.0.0" style. Raise it when the theme changes: the last number for a fix, the middle
    * one for an addition (a decoration), the first for a new look. A theme file without one reads as 1.0.0. It is a
-   * label only: a business always gets the current theme, and it has nothing to do with the plug-in's version.
+   * label only: a business always gets the current theme, and it has nothing to do with the plugin's version.
    */
   version?: string;
   /** One sentence: the look, and the kind of business it suits. */
@@ -94,7 +94,7 @@ export type CardTheme = {
   decor?: CardDecor;
 };
 
-/** Where others read how to propose a theme (THEMES.md in the public plug-in repository). */
+/** Where others read how to propose a theme (THEMES.md in the public plugin repository). */
 export const THEMES_URL = "https://github.com/msg2ai/bizplug-plugins/blob/main/THEMES.md";
 
 /** The choice that keeps the business's own colours (or the neutral palette). Not a theme of its own. */

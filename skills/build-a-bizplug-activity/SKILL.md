@@ -1,6 +1,6 @@
 ---
 name: build-a-bizplug-activity
-description: Build an activity for a BizPlug plug-in's card in ChatGPT and Claude (a poll, a scored check, a clip player, a timed build or the like) as an open-source folder in the bizplug-plugins repository. Use when someone wants customers to do something in the card beyond reading and asking, or asks to add, change or check a BizPlug activity. Writes activity.json and sample.json (and screen.js only when no ready-made screen fits), tries it in the local playground, runs the checker and takes the pictures. Opens a pull request only when asked.
+description: Build an activity for a BizPlug plugin's card in ChatGPT and Claude (a poll, a scored check, a clip player, a timed build or the like) as an open-source folder in the bizplug-plugins repository. Use when someone wants customers to do something in the card beyond reading and asking, or asks to add, change or check a BizPlug activity. Writes activity.json and sample.json (and screen.js only when no ready-made screen fits), tries it in the local playground, runs the checker and takes the pictures. Opens a pull request only when asked.
 ---
 
 # Build a BizPlug activity

@@ -1,8 +1,8 @@
-// Go live in 3 minutes: one screen that follows the plug-in from the website read to a working answer in ChatGPT.
+// Go live in 3 minutes: one screen that follows the plugin from the website read to a working answer in ChatGPT.
 // Nothing is pressed here but the portal link and the ChatGPT link: every step is ticked from what the platform
 // reports (get_live, asked again while the screen is open), and the clock runs from the start of the reading to the
-// first tool ChatGPT ran on the new plug-in's test address. The proof shown is the platform's own record of those
-// calls and the plug-in's menu as its test address gives it: no screenshot is taken of anyone's ChatGPT.
+// first tool ChatGPT ran on the new plugin's test address. The proof shown is the platform's own record of those
+// calls and the plugin's menu as its test address gives it: no screenshot is taken of anyone's ChatGPT.
 function render(ctx) {
   var h = ctx.h;
   var read = (ctx.results.get_setup && ctx.results.get_setup.result) || {};
@@ -20,7 +20,7 @@ function render(ctx) {
     var s = Math.floor((t1 - t0) / 1000);
     var shown = Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
     clock = '<div class="act-three-minute-clock won">' + ctx.icon("check") + "<b>" + shown + "</b><span>" + (s <= 180 ? "3-minute challenge completed: live in ChatGPT in " + shown + "." : "Live in ChatGPT in " + shown + ".") + "</span></div>";
-  } else if (t0) clock = '<div class="act-three-minute-clock"><b data-act-clock="' + h(t0) + '">0:00</b><span>The clock stops when ChatGPT first answers from your plug-in.</span></div>';
+  } else if (t0) clock = '<div class="act-three-minute-clock"><b data-act-clock="' + h(t0) + '">0:00</b><span>The clock stops when ChatGPT first answers from your plugin.</span></div>';
 
   var at = function (ms) {
     var d = new Date(Number(ms));
@@ -38,26 +38,26 @@ function render(ctx) {
     },
     {
       on: started,
-      title: "Start your plug-in",
-      text: started ? "Started in the BizPlug portal." : "Sign in to the BizPlug portal (or create your account) and press Start my plug-in. Everything is filled in." + (st.code || saved.code ? " Your code: " + (st.code || saved.code) + "." : ""),
+      title: "Start your plugin",
+      text: started ? "Started in the BizPlug portal." : "Sign in to the BizPlug portal (or create your account) and press Start my plugin. Everything is filled in." + (st.code || saved.code ? " Your code: " + (st.code || saved.code) + "." : ""),
       button: !started && portal ? '<button class="act-btn primary" data-href="' + h(portal) + '">Open the portal</button>' : "",
     },
     {
       on: isTest,
       title: "On its test address",
-      text: isTest ? "Your plug-in's test address:" : started ? "Publishing to its test address…" : "Your plug-in goes onto its own test address as soon as it is started.",
+      text: isTest ? "Your plugin's test address:" : started ? "Publishing to its test address…" : "Your plugin goes onto its own test address as soon as it is started.",
       extra: isTest ? '<code class="act-three-minute-url">' + h(live.test_url) + "</code>" : "",
     },
     {
       on: Boolean(done.chatgpt),
       title: "Added in ChatGPT",
-      text: done.chatgpt ? "ChatGPT reached your plug-in at " + at(done.chatgpt) + "." : "In ChatGPT, open Plugins, press Add and add your plug-in with its test address.",
+      text: done.chatgpt ? "ChatGPT reached your plugin at " + at(done.chatgpt) + "." : "In ChatGPT, open Plugins, press Add and add your plugin with its test address.",
       button: !done.chatgpt && isTest ? '<button class="act-btn" data-href="https://chatgpt.com/plugins">Open Plugins in ChatGPT</button>' : "",
     },
     {
       on: Boolean(done.working),
       title: "Working in ChatGPT",
-      text: done.working ? "Your plug-in first answered in ChatGPT at " + at(done.working) + "." : done.chatgpt ? 'In a new chat, ask "' + (live && live.name ? live.name : b.name || "your plug-in") + ': show me the menu".' : "Once it is added, ask it something in a new chat.",
+      text: done.working ? "Your plugin first answered in ChatGPT at " + at(done.working) + "." : done.chatgpt ? 'In a new chat, ask "' + (live && live.name ? live.name : b.name || "your plugin") + ': show me the menu".' : "Once it is added, ask it something in a new chat.",
     },
   ];
   var next = -1;
@@ -80,7 +80,7 @@ function render(ctx) {
       (done.working ? "Working in ChatGPT since " + at(done.working) : done.chatgpt ? "Added in ChatGPT at " + at(done.chatgpt) : "On its test address") +
       "</small></div>" +
       live.menu.map(function (o) { return '<div class="act-three-minute-opt"><b>' + h(o.title) + "</b><small>" + h(o.description) + "</small></div>"; }).join("") +
-      '<p class="act-three-minute-note">This is your plug-in’s menu as its test address answers it. The times come from BizPlug’s record of the calls ChatGPT made to it.</p></div>';
+      '<p class="act-three-minute-note">This is your plugin’s menu as its test address answers it. The times come from BizPlug’s record of the calls ChatGPT made to it.</p></div>';
   }
   return clock + '<div class="act-three-minute-list">' + list + "</div>" + proof;
 }

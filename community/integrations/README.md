@@ -18,7 +18,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [kit/CHANGELOG.md](kit/CHANGELOG.md), [kit/COMPATIBILITY.md](kit/COMPATIBILITY.md) | The kit's version and what changed in it; which plug-in version calls which contract. |
+| [kit/CHANGELOG.md](kit/CHANGELOG.md), [kit/COMPATIBILITY.md](kit/COMPATIBILITY.md) | The kit's version and what changed in it; which plugin version calls which contract. |
 | [mcp-servers/](mcp-servers/README.md) | For a business system that is reached by an MCP server instead of a REST API (a support desk, a CRM, a parcel tracker), whatever the industry: the rules for such an adapter and the MCP servers worth one. One adapter is in it, not listed: [mcp-servers/shopify-storefront/](mcp-servers/shopify-storefront/README.md), over a Shopify store's own MCP endpoint (`order/1`, a checkout link), which ran against Shopify's demo store. |
 | [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [hospitality/channex/](hospitality/channex/README.md), [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
@@ -46,32 +46,32 @@ The [implementation guide](kit/GUIDE.md) goes through it step by step, to a depl
 
 ## Connecting an adapter: onboarding for a business
 
-Each adapter speaks one contract, and a plug-in connects only the contracts made for it:
+Each adapter speaks one contract, and a plugin connects only the contracts made for it:
 
 | Contract | For | In the BizPlug portal |
 | --- | --- | --- |
-| `stay/1` | plug-ins booked by the night (vacation rentals, hotels) | From plug-in version 0.77.0, under **Property management systems (PMS)** |
-| `order/1` | plug-ins that take orders (restaurants, cafés, shops) | From plug-in version 0.99.0, under **Ordering and shop systems (POS, e-commerce)** |
-| `table/1` | restaurants that take table reservations (beside their ordering system) | From plug-in version 0.102.0, under **Table reservation systems** |
-| `appt/1` | plug-ins booked by the appointment (salons, clinics, studios, consultants) | From plug-in version 0.100.0, under **Scheduling systems** |
-| `quote/1` | home and field services that send estimates | From plug-in version 0.101.0, under **Job and quoting systems (field service)** |
-| `activity/1` | tours, activities and tickets on a date or at a time | From plug-in version 0.101.0, under **Tour, ticket and activity booking systems** |
-| `rental/1` | equipment and other rentals by the hour or the day | From plug-in version 0.101.0, under **Rental and booking systems** |
-| `track/1` | associations and other plug-ins that look up members or records and take applications | From plug-in version 0.101.0, under **Membership and records systems** |
+| `stay/1` | plugins booked by the night (vacation rentals, hotels) | From plugin version 0.77.0, under **Property management systems (PMS)** |
+| `order/1` | plugins that take orders (restaurants, cafés, shops) | From plugin version 0.99.0, under **Ordering and shop systems (POS, e-commerce)** |
+| `table/1` | restaurants that take table reservations (beside their ordering system) | From plugin version 0.102.0, under **Table reservation systems** |
+| `appt/1` | plugins booked by the appointment (salons, clinics, studios, consultants) | From plugin version 0.100.0, under **Scheduling systems** |
+| `quote/1` | home and field services that send estimates | From plugin version 0.101.0, under **Job and quoting systems (field service)** |
+| `activity/1` | tours, activities and tickets on a date or at a time | From plugin version 0.101.0, under **Tour, ticket and activity booking systems** |
+| `rental/1` | equipment and other rentals by the hour or the day | From plugin version 0.101.0, under **Rental and booking systems** |
+| `track/1` | associations and other plugins that look up members or records and take applications | From plugin version 0.101.0, under **Membership and records systems** |
 
-Where a plug-in connects the contract, the first steps are the same for every adapter:
+Where a plugin connects the contract, the first steps are the same for every adapter:
 
-1. In the BizPlug portal, add a plug-in of the kind the contract is for and publish it to test.
-2. Open the plug-in under **My plug-ins**, open **Integrations**, and under the heading named above open **Partner integrations**.
-3. Pick the integration and connect it, as described for each adapter below. BizPlug sends what you enter once, signed, to the adapter. A key you enter is kept readable by neither side: the adapter seals it inside the connection token it answers and keeps no copy, and BizPlug's plug-in server stores that token and cannot open it. Where you sign in at your own system instead (Hospitable, Jobber, Lightspeed Restaurant), the adapter keeps the access it was given there, sealed, until you disconnect (Hospitable's no longer than 100 days after it was last renewed).
+1. In the BizPlug portal, add a plugin of the kind the contract is for and publish it to test.
+2. Open the plugin under **My plugins**, open **Integrations**, and under the heading named above open **Partner integrations**.
+3. Pick the integration and connect it, as described for each adapter below. BizPlug sends what you enter once, signed, to the adapter. A key you enter is kept readable by neither side: the adapter seals it inside the connection token it answers and keeps no copy, and BizPlug's plugin server stores that token and cannot open it. Where you sign in at your own system instead (Hospitable, Jobber, Lightspeed Restaurant), the adapter keeps the access it was given there, sealed, until you disconnect (Hospitable's no longer than 100 days after it was last renewed).
 4. Press **Check the connection**. Then choose how customers book or order, where the integration offers more than one way.
-5. Ask the plug-in on test what a customer would ask (below, per contract), and check the answer against your own system before you request production.
+5. Ask the plugin on test what a customer would ask (below, per contract), and check the answer against your own system before you request production.
 
 An adapter that is **not listed yet** cannot be picked in the portal: its listing file is added here only once the adapter is deployed. Until then these steps say what connecting will ask for. A listed adapter's README says what has not yet been checked against a live account of its system; step 5 is where you check it. BizPlug is not affiliated with any of these systems.
 
 ### Stays: `stay/1`
 
-For plug-ins booked by the night (vacation rentals, hotels). Connected under **Property management systems (PMS)**. On test, ask for a stay, and check the homes, the open nights and the price.
+For plugins booked by the night (vacation rentals, hotels). Connected under **Property management systems (PMS)**. On test, ask for a stay, and check the homes, the open nights and the price.
 
 #### Guesty
 
@@ -108,7 +108,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 **You need**
 
-- For prices that bind: an active Hospitable Direct plan. Without it the plug-in still shows your homes, open nights and the calendar's nightly prices, and no quote.
+- For prices that bind: an active Hospitable Direct plan. Without it the plugin still shows your homes, open nights and the calendar's nightly prices, and no quote.
 - Access that covers `property:read`, `calendar:read` and `quote:write`.
 - Properties priced in one currency.
 
@@ -300,7 +300,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [hospita
 5. **Channex rate plan IDs** (optional): the rate plan to offer for each room type, separated by commas, at most 25. Empty offers each room type that has one rate plan of its own.
 6. Press **Connect**. The adapter checks the key, the property, the rate plans and their currency with Channex before it answers.
 
-**How guests book:** On your own booking page with the stay filled in, and only for a stay whose total was quoted. Without a total the plug-in offers to ask you. No booking is made in Channex by the adapter.
+**How guests book:** On your own booking page with the stay filled in, and only for a stay whose total was quoted. Without a total the plugin offers to ask you. No booking is made in Channex by the adapter.
 
 **Good to know**
 
@@ -337,11 +337,11 @@ Listed: it can be connected in the portal. Code and details: [vacation-rentals/o
 - The quoted total is the sum of the charges of OwnerRez's own quote for the stay (rent, fees and taxes); OwnerRez's quote names no total. The adapter asks for a test quote, which OwnerRez prices and does not save. That your booking page shows the same total is yours to make sure of.
 - A personal access token is for an account's own use: OwnerRez lets one address use the tokens of two accounts in 24 hours. An adapter that many businesses share needs OwnerRez's own sign-in for apps: it is written (msg2ai/bizplug-plugins#95), not yet run against OwnerRez, and waits for an app of the adapter's operator at OwnerRez.
 - Disconnecting does not end the personal access token: delete it in OwnerRez.
-- The adapter has not yet been run against a live OwnerRez account: connect it on a test plug-in first and check its homes, open nights and prices against OwnerRez.
+- The adapter has not yet been run against a live OwnerRez account: connect it on a test plugin first and check its homes, open nights and prices against OwnerRez.
 
 ### Orders: `order/1`
 
-For plug-ins that take orders (restaurants, cafés, shops). Connected under **Ordering and shop systems (POS, e-commerce)**. On test, ask for the menu or a product and a basket, and check the items, the options and the total.
+For plugins that take orders (restaurants, cafés, shops). Connected under **Ordering and shop systems (POS, e-commerce)**. On test, ask for the menu or a product and a basket, and check the items, the options and the total.
 
 #### Tilby
 
@@ -492,7 +492,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 - Not listed yet: nothing is deployed, and the adapter has not been run against a real Lightspeed account: it is built from Lightspeed's public documentation and tested against a stand-in.
 - Pickup only: no delivery, combos, table orders, discounts or tips, and no payment in BizPlug. At most 10 locations and 500 items per menu.
 - No price is quoted while the location is not ready for online orders, or where tax is added at the till (North American menus, usually).
-- An order cannot be withdrawn through the plug-in: the customer calls the restaurant. Its state comes only from Lightspeed's notifications; if none comes, it stays requested.
+- An order cannot be withdrawn through the plugin: the customer calls the restaurant. Its state comes only from Lightspeed's notifications; if none comes, it stays requested.
 
 #### Shopify
 
@@ -523,7 +523,7 @@ Listed: it can be connected in the portal. Code and details: [retail/shopify/](r
 
 **Good to know**
 
-- The adapter has run on one Shopify development store only (11 December 2026), and not yet with a customer in ChatGPT or Claude: connect it on a test plug-in first. Its README says what that run showed and what is still to verify.
+- The adapter has run on one Shopify development store only (11 December 2026), and not yet with a customer in ChatGPT or Claude: connect it on a test plugin first. Its README says what that run showed and what is still to verify.
 - Pickup only: no shipping or local delivery, no discount codes or automatic discounts, gift cards or subscriptions.
 - Quotes are in the shop's currency only. Stock is the total over all locations, and the pickup address is the shop's address.
 - Products with more than 25 variants are not shown in full in the menu, but can still be ordered.
@@ -554,7 +554,7 @@ Listed: it can be connected in the portal. Code and details: [retail/woocommerce
 
 **Good to know**
 
-- The adapter has not been run against a real store yet: connect it on a test plug-in first. Its README lists what is still to verify on a test store.
+- The adapter has not been run against a real store yet: connect it on a test plugin first. Its README lists what is still to verify on a test store.
 - The adapter works out the tax itself from your tax settings; an order whose WooCommerce total differs from the signed total is deleted and refused. Compound tax rates are not priced.
 - Pickup only: no shipping or local delivery, coupons, product add-ons, bundles, grouped products or variations with an "any" attribute.
 - A store that redirects (for example from `http` to `https`, or to `www.`) is refused.
@@ -588,7 +588,7 @@ Listed: it can be connected in the portal. Code and details: [retail/bigcommerce
 
 **Good to know**
 
-- The adapter has not been run against a real BigCommerce store yet: connect it on a test plug-in first. Its README lists what is still to verify against a real account.
+- The adapter has not been run against a real BigCommerce store yet: connect it on a test plugin first. Its README lists what is still to verify against a real account.
 - Orders made this way send no order email (BigCommerce documents this). An order whose BigCommerce total differs from the signed total, for example from a price list or customer group price, is archived at once and refused.
 - Pickup only: no shipping or delivery, coupons, promotions, bulk pricing, gift wrapping or digital products. A product with a required text, date, file, checkbox or product-list option cannot be ordered.
 - Quotes are in the store's default currency. The menu shows up to 100 products without a search, 50 with one. A location's special opening hours (holidays) are not read.
@@ -621,7 +621,7 @@ Listed: it can be connected in the portal. Code and details: [retail/odoo/](reta
 
 **Good to know**
 
-- The adapter has not been run against a real Odoo database yet: connect it on a test plug-in first. Its README lists what is still to verify against a real account.
+- The adapter has not been run against a real Odoo database yet: connect it on a test plugin first. Its README lists what is still to verify against a real account.
 - API keys last at most three months: make a new one and connect again before it runs out.
 - Only simple percentage taxes are priced; a fixed, group or code tax, or a basket mixing included and added taxes, gets no quote. A quotation whose Odoo total differs from the signed total is deleted and refused.
 - Pickup only: no delivery or shipping, pricelists, discounts, optional products, product images or stock counts. Odoo Point of Sale and Odoo 16 or earlier are not served.
@@ -692,7 +692,7 @@ Listed: it can be connected in the portal. Code and details: [restaurants/resos/
 
 ### Appointments: `appt/1`
 
-For plug-ins booked by the appointment (salons, clinics, studios, consultants). Connected under **Scheduling systems**. On test, ask for an appointment, and check the services, the open slots and the price.
+For plugins booked by the appointment (salons, clinics, studios, consultants). Connected under **Scheduling systems**. On test, ask for an appointment, and check the services, the open slots and the price.
 
 #### Cal.com
 
@@ -718,7 +718,7 @@ Listed: it can be connected in the portal. Code and details: [appointments/calco
 
 **Good to know**
 
-- Seated and recurring event types are shown but not booked through the plug-in, and a host cannot be chosen for team or round-robin event types. An event type that is not paid shows no price.
+- Seated and recurring event types are shown but not booked through the plugin, and a host cannot be chosen for team or round-robin event types. An event type that is not paid shows no price.
 - Cal.com allows 120 API requests a minute per key; each open-times lookup is one request.
 - The adapter has not been run against a live Cal.com account yet: it is tested against a stand-in built from Cal.com's API reference.
 
@@ -748,7 +748,7 @@ Listed: it can be connected in the portal. Code and details: [appointments/acuit
 **Good to know**
 
 - Acuity has no step where you confirm a booking, and the customer's note is not passed on: only an admin may set notes.
-- Classes and series are shown but not booked through the plug-in; add-ons, coupons and packages are not used.
+- Classes and series are shown but not booked through the plugin; add-ons, coupons and packages are not used.
 - The adapter has not been run against a live Acuity account yet. Whether Acuity accepts an unpaid booking of a priced type through its API (the `visit` option) is still to verify.
 
 #### Calendly
@@ -778,7 +778,7 @@ Listed: it can be connected in the portal. Code and details: [appointments/calen
 
 - Calendly says personal access tokens are for internal applications, so the adapter is to move to signing in with Calendly before it goes live.
 - Paid event types are not offered (Calendly's API cannot book them), no prices are shown, and only an event type's default length can be booked. Group events are shown, not booked.
-- A booking cannot be moved through the plug-in: the customer moves it on Calendly's own reschedule page.
+- A booking cannot be moved through the plugin: the customer moves it on Calendly's own reschedule page.
 - Calendly allows 50 API requests a minute per user on the Free plan and 500 on paid plans.
 - The adapter has not been run against a live Calendly account yet: it is tested against a stand-in built from Calendly's API reference.
 
@@ -789,7 +789,7 @@ Listed: it can be connected in the portal. Code and details: [appointments/simpl
 **You need**
 
 - A SimplyBook.me company with the API Custom Feature turned on. Which plans include it has not been confirmed.
-- For customers to cancel through the plug-in: an API User Key of one of your users.
+- For customers to cancel through the plugin: an API User Key of one of your users.
 
 **In SimplyBook.me**
 
@@ -801,7 +801,7 @@ Listed: it can be connected in the portal. Code and details: [appointments/simpl
 
 1. **Company login** (required): `yourcompany` in `yourcompany.simplybook.me`.
 2. **API key** and **API secret key** (required). The secret key lets the adapter read a booking's state and move it.
-3. **User login (optional)** and **API User Key (optional)**: give both to let customers cancel through the plug-in. Without them, customers cancel by contacting you.
+3. **User login (optional)** and **API User Key (optional)**: give both to let customers cancel through the plugin. Without them, customers cancel by contacting you.
 4. **Time zone (optional)**: default is your SimplyBook.me company's time zone.
 5. Press **Connect**. The adapter checks the credentials with SimplyBook.me and reads your company, services and Custom Features. The secret key cannot be checked then: a wrong one shows at the first state read, which asks you to connect again.
 
@@ -842,7 +842,7 @@ Listed: it can be connected in the portal. Code and details: [appointments/zoho-
 
 **Good to know**
 
-- When the day's API calls run out, the adapter gives no open times until Zoho's day resets, and the plug-in falls back to your published hours.
+- When the day's API calls run out, the adapter gives no open times until Zoho's day resets, and the plugin falls back to your published hours.
 - Classes, resources and collective bookings are shown but not booked. One workspace per connection. Custom booking fields are not sent and prepaid services are not detected (both to verify).
 - The adapter has not been run against a live Zoho account yet: it is tested against a stand-in built from Zoho's API reference.
 
@@ -876,7 +876,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plugins connect `appt/1` from 0.100.0, once a listing is published.
 - Appointments only: classes, enrollments and courses are not covered. No price is shown and no pass is applied: you settle payment as usual.
 - A site that requires more client fields than name, email and phone may refuse new clients (to verify); existing clients book as usual.
 - The adapter has not been run against a live Mindbody site yet: it is tested against a stand-in built from Mindbody's Public API v6.
@@ -907,7 +907,7 @@ Listed: it can be connected in the portal. Code and details: [appointments/hubsp
 
 **Good to know**
 
-- A meeting cannot be cancelled or moved through the plug-in: HubSpot's API does neither, so the customer contacts you. No prices are shown, and group or round-robin members cannot be chosen.
+- A meeting cannot be cancelled or moved through the plugin: HubSpot's API does neither, so the customer contacts you. No prices are shown, and group or round-robin members cannot be chosen.
 - The customer's note and guests are not passed to HubSpot.
 - The adapter has not been run against a live HubSpot account yet: it is tested against a stand-in built from HubSpot's API reference. Among other things, the units of the booking's start time and length are to verify.
 
@@ -933,7 +933,7 @@ Listed: it can be connected in the portal. Code and details: [wellness/zenoti/](
 3. **Time zone (optional)**: such as `Europe/Amsterdam`. Default: read from the center's time zone in Zenoti; a zone the adapter cannot map must be given here.
 4. Press **Connect**. The adapter checks the key by listing your centers; the center must have at least one service customers can book online.
 
-**How customers book:** In Zenoti at once, as a confirmed appointment on an open invoice the center collects at the visit; the customer can also move or cancel it through the plug-in.
+**How customers book:** In Zenoti at once, as a confirmed appointment on an open invoice the center collects at the visit; the customer can also move or cancel it through the plugin.
 
 **Good to know**
 
@@ -971,7 +971,7 @@ Listed: it can be connected in the portal. Code and details: [wellness/boulevard
 **Good to know**
 
 - Add-ons, options, group bookings, classes, packages and memberships are not offered. A moved appointment keeps the same person.
-- Cancelling through the plug-in is assumed not to charge your Boulevard cancellation fee; this is still to verify, as is whether the app's scopes cover every call.
+- Cancelling through the plugin is assumed not to charge your Boulevard cancellation fee; this is still to verify, as is whether the app's scopes cover every call.
 - The adapter has not been run against a live Boulevard business yet: it is built from Boulevard's public developer documentation and tested against a stand-in.
 
 #### Vagaro
@@ -996,13 +996,13 @@ Listed: it can be connected in the portal. Code and details: [wellness/vagaro/](
 4. **Your booking page (optional)**: where customers book. Default: your Vagaro listing page.
 5. Press **Connect**. The adapter checks the credentials with Vagaro and reads your services.
 
-**How customers book:** The plug-in shows your services, staff and real open times; the customer books the chosen time on your own Vagaro page, where Vagaro takes any card or deposit you ask for.
+**How customers book:** The plugin shows your services, staff and real open times; the customer books the chosen time on your own Vagaro page, where Vagaro takes any card or deposit you ask for.
 
 **Good to know**
 
 - Read-only: Vagaro's API cannot make, move or cancel an appointment, so the booking page opens on your business, not on the chosen time.
 - A price is shown only when Vagaro shows it online and every person charges the same.
-- The adapter has not been run against a live Vagaro business yet: every test runs against a stand-in built from Vagaro's published documentation. Connect it on a test plug-in first.
+- The adapter has not been run against a live Vagaro business yet: every test runs against a stand-in built from Vagaro's published documentation. Connect it on a test plugin first.
 
 #### NexHealth
 
@@ -1032,7 +1032,7 @@ Listed: it can be connected in the portal. Code and details: [dental/nexhealth/]
 
 **Good to know**
 
-- No prices are shown (NexHealth states none), and appointments cannot be moved through the plug-in.
+- No prices are shown (NexHealth states none), and appointments cannot be moved through the plugin.
 - A cancellation is written back to every system except OrthoTrac and PracticeWorks; on those two it stays in NexHealth and your office does not see it. A booking NexHealth fails to write into your system stays a request until your office acts.
 - The adapter has not been run against a live NexHealth account yet: it is tested against a stand-in built from NexHealth's API reference.
 
@@ -1065,7 +1065,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plugins connect `appt/1` from 0.100.0, once a listing is published.
 - No prices are shown, and practices with several clinics are not supported. Insurance, birth date and other intake questions are not asked: you ask them when you confirm.
 - Open Dental allows one API request a second per customer key; each open-times lookup is one request, and each appointment three or four.
 - The adapter has not been run against a live Open Dental database yet: it is tested against a stand-in built from Open Dental's API documentation.
@@ -1123,7 +1123,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [home-se
 
 **In the BizPlug portal**
 
-1. Open the plug-in, **Integrations**, the Jobber integration, and press **Connect**. There are no fields to fill in the portal.
+1. Open the plugin, **Integrations**, the Jobber integration, and press **Connect**. There are no fields to fill in the portal.
 2. On the adapter's own page, choose the currency of your Jobber prices (USD, CAD, GBP, AUD, NZD, EUR or ZAR), your time zone and, optionally, the postal codes you serve (`787*` for every code that starts with 787). Estimates for other postal codes answer "outside the service area".
 3. Sign in to Jobber as an admin and approve the app's access, then check that your services appear.
 
@@ -1290,7 +1290,7 @@ Listed: it can be connected in the portal. Code and details: [rentals/checkfront
 
 ### Members and look-ups: `track/1`
 
-For associations and other plug-ins that look up members or records and take applications. Connected under **Membership and records systems**. On test, look up a member or a record, and check what it shows.
+For associations and other plugins that look up members or records and take applications. Connected under **Membership and records systems**. On test, look up a member or a record, and check what it shows.
 
 #### Wild Apricot
 
@@ -1351,7 +1351,7 @@ Listed: it can be connected in the portal. Code and details: [associations/airta
 
 **Good to know**
 
-- Plug-ins can connect `track/1` from 0.100.0 but do not read from it yet. The adapter has not been run against a live account yet: connect it on a test plug-in first.
+- Plugins can connect `track/1` from 0.100.0 but do not read from it yet. The adapter has not been run against a live account yet: connect it on a test plugin first.
 - The directory shows at most 500 opted-in members with an active status. A member look-up needs the member number and the email on record, and answers only status, level and renewal date.
 - Without a Levels table there are no membership applications (enquiries still); without a Requests table no requests are taken.
 - No events and no payment of dues. Renaming a field in Airtable breaks the connection until you connect again or name it in your field names.
@@ -1379,9 +1379,9 @@ Not listed yet: it cannot be connected in the portal. Code and details: [startup
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
+- Not listed yet: nothing is deployed, and plugins can connect `track/1` from 0.100.0 but do not read from it yet.
 - No member directory. A registration look-up needs the event (its ID or link) and the email the person registered with, and answers only the registration's state.
-- Someone already on the guest list is never added again. A seat request cannot be withdrawn through the plug-in, and the person's message is not passed on: Luma's API has no field for it.
+- Someone already on the guest list is never added again. A seat request cannot be withdrawn through the plugin, and the person's message is not passed on: Luma's API has no field for it.
 - The adapter is a DRAFT and has not been run against a real Luma calendar yet: every test runs against a stand-in built from Luma's API reference.
 
 #### Glue Up
@@ -1409,7 +1409,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [associa
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
+- Not listed yet: nothing is deployed, and plugins can connect `track/1` from 0.100.0 but do not read from it yet.
 - The directory shows active company memberships by name only. A member look-up needs the member ID and the email on record, and answers only that the membership is active and its type.
-- An enquiry's state always reads received, and it cannot be withdrawn through the plug-in: Glue Up's API cannot read or undo it.
+- An enquiry's state always reads received, and it cannot be withdrawn through the plugin: Glue Up's API cannot read or undo it.
 - The adapter is a DRAFT and has not been run against a real Glue Up account yet: every test runs against a stand-in built from Glue Up's open API v2 document.
