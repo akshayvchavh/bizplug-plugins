@@ -13,7 +13,7 @@ function render(ctx) {
         // data-act-ui remembers which clip; data-act-go opens the player screen.
         '<button class="act-watch-and-listen-tile" data-act-ui="clip:' + i + ';play:" data-act-go="play">' +
         '<span class="act-watch-and-listen-art">' + art + '<span class="act-watch-and-listen-badge">' + ctx.icon(c.kind === "audio" ? "note" : "play") + "</span></span>" +
-        "<b>" + h(c.title) + "</b>" +
+        "<b>" + h(c.title) + (c.live ? ' <span class="act-live">Live stream</span>' : "") + "</b>" +
         "<small>" + h(c.about || (c.kind === "audio" ? "Audio" : "Video")) + (c.chapters.length ? " · " + c.chapters.length + " chapters" : "") + "</small>" +
         "</button>"
       );

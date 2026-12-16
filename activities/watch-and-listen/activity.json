@@ -2,7 +2,7 @@
   "$schema": "../activity.schema.json",
   "id": "watch-and-listen",
   "name": "Watch and listen",
-  "summary": "The business's own video and audio clips, played inside the card on a tap, with chapters to jump to.",
+  "summary": "The business's own videos, audio and live streams, played inside the card on a tap, with chapters to jump to.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
   "needs": "0.122.0",
   "uses": ["media"],
@@ -11,19 +11,20 @@
     {
       "file": "clips.csv",
       "title": "Your clips",
-      "why": "The videos and audio your customers can play. Upload a file in the portal, or give a YouTube address.",
+      "why": "The videos, audio and live streams your customers can play: a YouTube, Vimeo or Mux address, or the https address of your own file or stream.",
       "maxRows": 8,
       "columns": [
         { "key": "title", "label": "Title", "type": "text", "required": true, "example": "The product in 90 seconds" },
         { "key": "about", "label": "One line about it", "type": "text", "example": "A tour of the three things people use most" },
         { "key": "kind", "label": "Kind", "type": "choice", "options": ["video", "audio"], "example": "video" },
         { "key": "address", "label": "The clip", "type": "url", "required": true, "example": "https://www.youtube.com/watch?v=..." },
+        { "key": "live", "label": "Is it a live stream?", "type": "choice", "options": ["no", "yes"], "example": "no" },
         { "key": "poster", "label": "Picture shown before it plays", "type": "url" },
         { "key": "chapters", "label": "Chapters, as time and title, separated by |", "type": "text", "example": "0:00 Welcome | 0:40 Pricing" }
       ]
     }
   ],
-  "tools": [{ "name": "get_clips", "title": "Clips", "does": "List the business's video and audio clips, each with its chapters.", "capability": "media", "op": "list", "dataset": "clips", "reads": true }],
+  "tools": [{ "name": "get_clips", "title": "Clips", "does": "List the business's videos, audio and live streams, each with its chapters. A live stream may be off air: say it is the business's live stream, not that it is on now.", "capability": "media", "op": "list", "dataset": "clips", "reads": true }],
   "start": "shelf",
   "cover": "shelf",
   "screens": [

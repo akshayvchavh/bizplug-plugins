@@ -896,10 +896,10 @@ const ACTIVITY_ADDONS: Addon[] = [
   },
   {
     id: "activity-watch-and-listen", name: "Watch and listen", group: "card", status: "included",
-    what: "Your own clips in your card: YouTube videos, or video and audio at your own https address, with chapters.",
-    needs: ["Up to eight clips: YouTube links, or video or audio files at https addresses."],
-    value: "Customers watch your how-tos and tours without leaving the chat.",
-    steps: activitySteps("your clips, a line about each and their chapters", "A clip plays only when the customer taps it. YouTube clips play in YouTube's privacy-enhanced player."),
+    what: "Your own clips and live streams in your card: YouTube, Vimeo or Mux, or video, audio and streams at your own https address, with chapters.",
+    needs: ["Up to eight clips: YouTube, Vimeo or Mux links, or video, audio or live streams (.m3u8) at https addresses."],
+    value: "Customers watch your how-tos, tours and live events without leaving the chat.",
+    steps: activitySteps("your clips, a line about each and their chapters", "A clip plays only when the customer taps it, in YouTube's, Vimeo's or Mux's own player, or in BizPlug's for your own files. Live streams, Vimeo and Mux need plugin version 0.145.0."),
     link: ACTIVITIES_KIT,
   },
   {

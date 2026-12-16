@@ -1,6 +1,6 @@
 # BizPlug Events & Conferences
 
-Version 0.143.0. Venue availability, pricing and date holds for events & conferences businesses.
+Version 0.145.0. Venue availability, pricing and date holds for events & conferences businesses.
 
 - Main function: Venue availability, pricing and date holds
 - MCP server URL: `https://mcp.bizplug.ai/plugin/events` (streamable HTTP, no sign-in)
@@ -40,6 +40,7 @@ Version 0.143.0. Venue availability, pricing and date holds for events & confere
 
 ## Changes
 
+- **0.145.0** (16 December 2026): Watch and listen plays live streams, and videos from Vimeo, Mux and your own address, next to YouTube.
 - **0.143.0** (16 December 2026): A Market outlook activity: your card can show what prediction markets expect on up to 4 questions you choose.
 - **0.142.0** (16 December 2026): The area guide's What's on dates start from today, and an end date before the start date is caught before the search.
 - **0.141.0** (16 December 2026): Check availability & book opens the booking screen on the home your guest chose, with its prices for their dates and the request button in view.

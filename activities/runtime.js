@@ -227,7 +227,7 @@
         return (
           '<div class="act-clips">' +
           clips.map(function (c, i) {
-            return '<button class="act-clip" data-act-ui="clip:' + i + '"><span class="act-clip-ic">' + (c.kind === "audio" ? ICON.note : ICON.play) + "</span><span><b>" + h(c.title) + "</b><small>" + h(c.about || (c.kind === "audio" ? "Audio" : "Video")) + "</small></span></button>";
+            return '<button class="act-clip" data-act-ui="clip:' + i + '"><span class="act-clip-ic">' + (c.kind === "audio" ? ICON.note : ICON.play) + "</span><span><b>" + h(c.title) + live(c) + "</b><small>" + h(c.about || (c.kind === "audio" ? "Audio" : "Video")) + "</small></span></button>";
           }).join("") +
           "</div>"
         );
@@ -237,6 +237,11 @@
       // Nothing loads and nothing sounds until the person taps Play.
       if (st.ui.play !== "1") {
         stage = '<button class="act-stage ' + h(c.kind) + '" data-act-ui="play:1" aria-label="Play ' + h(c.title) + '">' + (c.poster ? '<img src="' + h(c.poster) + '" alt="">' : "") + '<span class="act-playbtn">' + (c.kind === "audio" ? ICON.note : ICON.play) + "</span></button>";
+      } else if (c.kind === "embed") {
+        // Another service's player, or BizPlug's player page: one frame, at the address the server built.
+        stage = st.ui.blocked === "1"
+          ? '<div class="act-stage ' + (c.audio ? "audio" : "") + '"><p class="act-note act-blocked">This chat does not allow the player here. Open it in your browser instead.</p></div>'
+          : '<div class="act-stage on' + (c.audio ? " audio" : "") + '" data-act-embed="' + h(c.frame) + '" data-act-title="' + h(c.title) + '"></div>';
       } else if (c.kind === "youtube") {
         stage = '<div class="act-stage youtube" data-act-youtube="' + h(c.youtube) + '"></div>';
       } else if (c.kind === "audio") {
@@ -246,12 +251,13 @@
       }
       return (
         stage +
-        '<div class="act-clip-title"><b>' + h(c.title) + "</b>" + (c.about ? "<small>" + h(c.about) + "</small>" : "") + "</div>" +
+        '<div class="act-clip-title"><b>' + h(c.title) + live(c) + "</b>" + (c.about ? "<small>" + h(c.about) + "</small>" : "") + "</div>" +
         (c.chapters && c.chapters.length
           ? '<div class="act-chapters">' + c.chapters.map(function (ch) { return '<button class="act-chapter" data-act-seek="' + ch.t + '"><span>' + clock(ch.t) + "</span>" + h(ch.label) + "</button>"; }).join("") + "</div>"
           : "") +
         (c.kind === "youtube" ? '<button class="act-link" data-href="' + h(c.url) + '">Open on YouTube</button>' : "") +
-        (clips.length > 1 ? '<button class="act-link" data-act-ui="clip:;play:">' + ICON.back + " All clips</button>" : "")
+        (c.kind === "embed" && c.url ? '<button class="act-link" data-href="' + h(c.url) + '">' + (c.provider ? "Open on " + h(c.provider) : "Open in browser") + "</button>" : "") +
+        (clips.length > 1 ? '<button class="act-link" data-act-ui="clip:;play:;blocked:">' + ICON.back + " All clips</button>" : "")
       );
     },
     form: function (sc, st) {
@@ -384,6 +390,15 @@
 
   var REASONS = { unreachable: "We could not reach that website.", blocked_by_site: "That website asks robots not to read it.", not_a_web_page: "That address is not a web page.", not_https: "Give a website address that starts with https.", private_address: "Give a public website address.", too_large: "That page is too large to read.", needs_name: "That page does not state a business name.", too_many_today: "Too many builds today. Try again tomorrow." };
 
+  // A row that says it is a live stream. It names what it is, not whether it is on air at this moment.
+  function live(c) { return c.live ? ' <span class="act-live">Live stream</span>' : ""; }
+  // The same player from another second: each service has its own word for it.
+  function seekIn(src, sec) {
+    var at = src.split("#")[0].replace(/([?&])(start|start-time|t)=\d+&?/, "$1").replace(/[?&]$/, "");
+    if (/^https:\/\/player\.vimeo\.com\//.test(at)) return at + "#t=" + sec + "s";
+    var key = /youtube-nocookie\.com\//.test(at) ? "start" : /^https:\/\/player\.mux\.com\//.test(at) ? "start-time" : "t";
+    return at + (at.indexOf("?") < 0 ? "?" : "&") + key + "=" + sec;
+  }
   function mount(el, opts) {
     var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", custom: opts.custom || null, game: opts.game || null, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
     var startedAt = 0;
@@ -395,7 +410,7 @@
 
     function draw() {
       // A clip that is playing is left alone when the card draws again for something else.
-      var playing = el.querySelector("[data-act-media], [data-act-youtube] iframe");
+      var playing = el.querySelector("[data-act-media], [data-act-youtube] iframe, [data-act-embed] iframe");
       if (playing && st.ui.play === "1" && st.keepStage) { st.keepStage = false; return; }
       st.fresh = st.screen !== st.drawn;
       st.drawn = st.screen;
@@ -409,6 +424,17 @@
         f.src = "https://www.youtube-nocookie.com/embed/" + yt.getAttribute("data-act-youtube") + "?playsinline=1&rel=0&autoplay=1";
         yt.appendChild(f);
       }
+      var em = el.querySelector("[data-act-embed]");
+      // Only an https address is framed (or this computer, while developing); the host allows only the origins the
+      // plugin declared.
+      if (em && opts.embeds !== false && /^(https:\/\/|http:\/\/localhost[:\/])/.test(em.getAttribute("data-act-embed"))) {
+        var ef = document.createElement("iframe");
+        ef.title = em.getAttribute("data-act-title") || "Player";
+        ef.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        ef.referrerPolicy = "strict-origin-when-cross-origin";
+        ef.src = em.getAttribute("data-act-embed");
+        em.appendChild(ef);
+      }
       clocks();
       var gsc = screenOf(st.activity, st.screen);
       if (gsc && gsc.kind === "game") wireGame(gsc);
@@ -421,6 +447,12 @@
         if (from > 0) c.textContent = clock((Date.now() - from) / 1000);
       });
     }
+    // A host that does not allow the player's frame says so with this event: the screen then says it, with the link.
+    document.addEventListener("securitypolicyviolation", function (e) {
+      if (!el.isConnected || !el.querySelector("[data-act-embed] iframe") || !/^(frame|child)-src/.test(String(e.effectiveDirective || e.violatedDirective || ""))) return;
+      st.ui.blocked = "1";
+      draw();
+    });
     var clockTick = setInterval(function () {
       if (el.isConnected === false) return clearInterval(clockTick);
       clocks();
@@ -749,10 +781,12 @@
       if (t.hasAttribute("data-act-seek")) {
         var media = el.querySelector("[data-act-media]");
         var frame = el.querySelector("[data-act-youtube] iframe");
+        var embed = el.querySelector("[data-act-embed] iframe");
         var sec = Number(t.getAttribute("data-act-seek")) || 0;
         if (media) { media.currentTime = sec; media.play(); }
+        else if (embed) embed.src = seekIn(embed.src, sec);
         else if (frame) frame.src = frame.src.replace(/[?&]start=\d+/, "").replace(/\?/, "?start=" + sec + "&");
-        else { st.ui.play = "1"; draw(); var m = el.querySelector("[data-act-media]"); if (m) m.addEventListener("loadedmetadata", function () { m.currentTime = sec; }, { once: true }); }
+        else { st.ui.play = "1"; draw(); var e2 = el.querySelector("[data-act-embed] iframe"); if (e2) e2.src = seekIn(e2.src, sec); var m = el.querySelector("[data-act-media]"); if (m) m.addEventListener("loadedmetadata", function () { m.currentTime = sec; }, { once: true }); }
         return;
       }
       if (t.hasAttribute("data-act-cancel")) { st.confirm = null; return draw(); }

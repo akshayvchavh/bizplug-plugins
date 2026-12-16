@@ -45,6 +45,9 @@ button.act-stage{cursor:pointer}
 .act-stage audio{width:100%}
 .act-playbtn{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .act-clip-title b{font-size:15px}
+.act-live{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#d92d20;color:#fff;font-size:11px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.act-blocked{max-width:34ch;padding:14px;text-align:center}
+.act-stage.audio[data-act-embed]{min-height:110px}
 .act-chapters{display:grid;gap:6px}
 .act-chapter{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--fg)}
 .act-chapter:hover,.act-chapter:focus-visible{background:var(--card2)}

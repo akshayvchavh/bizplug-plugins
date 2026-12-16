@@ -11,7 +11,7 @@
  *   tally.vote       record this person's choice, once, and return the totals
  *   score.questions  the questions and the answer scale
  *   score.compute    add the answers up by weight: a score from 0 to 100, its band, the weakest points
- *   media.list       the business's clips: video, audio or a YouTube address, with chapters
+ *   media.list       the business's clips and live streams: video, audio, YouTube, Vimeo or Mux, with chapters
  *   job.start        start a background job; returns at once with its code
  *   job.status       the job's steps, the time so far and, when ready, its result
  *   share.create     a page for one result, to pass on
@@ -115,7 +115,7 @@ export const CAPABILITIES: Record<string, { ops: Record<string, { reads: boolean
   data: { what: "The rows of one of the activity's data files.", ops: { rows: { reads: true, needs: ["dataset"] } } },
   tally: { what: "Counts choices: one per chat session, totals on request.", ops: { read: { reads: true, needs: ["dataset"] }, vote: { reads: false, needs: ["dataset"] } } },
   score: { what: "Adds answers up by weight into a score and a band.", ops: { questions: { reads: true, needs: ["dataset", "scale"] }, compute: { reads: true, needs: ["dataset", "scale", "bands"] } } },
-  media: { what: "A business's own video and audio clips, played in the card on a tap.", ops: { list: { reads: true, needs: ["dataset"] } } },
+  media: { what: "A business's own video, audio and live streams, played in the card on a tap.", ops: { list: { reads: true, needs: ["dataset"] } } },
   job: { what: "A background task with named steps and a status the card follows.", ops: { start: { reads: false, needs: ["runner", "steps"] }, status: { reads: true, needs: ["of"] } } },
   share: { what: "A page for one result, to pass on: not indexed, gone after 7 days.", ops: { create: { reads: false, needs: ["of"] } } },
   handoff: { what: "Sends a result to the business, once the person has seen it and said yes.", ops: { send: { reads: false, needs: [] } } },
@@ -126,6 +126,51 @@ export const CAPABILITIES: Record<string, { ops: Record<string, { reads: boolean
 /** Runners only BizPlug's own activities may name at first. */
 export const RESTRICTED_RUNNERS = ["page-reader"];
 export const YOUTUBE_ID = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})(?:[?&#/]|$)/;
+
+/** A clip that plays in its own service's player, in a frame: whose player it is, the frame's address and the page to open instead. */
+export type Player = { provider: "YouTube" | "Vimeo" | "Mux"; frame: string; url: string };
+/**
+ * The player of a clip's address, or null for anything else (a file or a stream of the business's own). The address is
+ * never framed as it is: its host must be the service's and its ids are read out and put into the service's own player
+ * address. YouTube: a video, a live stream (/live/<id>) or a channel's current live stream (/channel/<id>/live).
+ * Vimeo: a video (with the key of an unlisted one) or a live event. Mux: a playback id, of a video or a live stream.
+ */
+export function playerOf(address: string): Player | null {
+  let u: URL;
+  try {
+    u = new URL(address);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:") return null;
+  const host = u.hostname.toLowerCase().replace(/^(www|m)\./, "");
+  const path = u.pathname.split("/").filter(Boolean);
+  if (host === "youtu.be" || host === "youtube.com" || host === "youtube-nocookie.com") {
+    const channel = path[0] === "channel" && path[2] === "live" ? path[1] : path[0] === "embed" && path[1] === "live_stream" ? u.searchParams.get("channel") ?? "" : "";
+    if (/^UC[\w-]{22}$/.test(channel)) return { provider: "YouTube", frame: `https://www.youtube-nocookie.com/embed/live_stream?channel=${channel}&playsinline=1&rel=0&autoplay=1`, url: `https://www.youtube.com/channel/${channel}/live` };
+    const id = host === "youtu.be" ? path[0] : path[0] === "watch" ? u.searchParams.get("v") ?? "" : ["shorts", "embed", "live"].includes(path[0]) ? path[1] : "";
+    return /^[\w-]{11}$/.test(id ?? "") ? { provider: "YouTube", frame: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0&autoplay=1`, url: `https://www.youtube.com/watch?v=${id}` } : null;
+  }
+  if (host === "vimeo.com" || host === "player.vimeo.com") {
+    const key = (v: string | null | undefined) => (v && /^[0-9a-f]{6,20}$/i.test(v) ? v : "");
+    if (path[0] === "event" && /^\d{4,15}$/.test(path[1] ?? "")) {
+      const k = key(path[2]);
+      return { provider: "Vimeo", frame: `https://vimeo.com/event/${path[1]}/embed${k ? `/${k}` : ""}?autoplay=1`, url: `https://vimeo.com/event/${path[1]}${k ? `/${k}` : ""}` };
+    }
+    const at = path[0] === "video" ? 1 : 0;
+    if (!/^\d{4,15}$/.test(path[at] ?? "")) return null;
+    const k = key(u.searchParams.get("h")) || key(path[at + 1]);
+    return { provider: "Vimeo", frame: `https://player.vimeo.com/video/${path[at]}?${k ? `h=${k}&` : ""}dnt=1&playsinline=1&autoplay=1`, url: `https://vimeo.com/${path[at]}${k ? `/${k}` : ""}` };
+  }
+  if (host === "player.mux.com" || host === "stream.mux.com") {
+    const at = host === "player.mux.com" && path[0] === "watch" ? 1 : 0;
+    const id = (path[at] ?? "").replace(/\.m3u8$/, "");
+    return path.length === at + 1 && /^[A-Za-z0-9]{20,80}$/.test(id) ? { provider: "Mux", frame: `https://player.mux.com/${id}?autoplay=true`, url: `https://player.mux.com/${id}` } : null;
+  }
+  return null;
+}
+/** A live stream, as the clip's row says it: a word about what it is, not whether it is on air now. */
+export const isLiveRow = (r: Row) => /^(yes|true|1|live)$/i.test((r.live || "").trim());
 
 const code = (n = 6) => randomBytes(n).toString("base64url").replace(/[-_]/g, "x").slice(0, n).toLowerCase();
 const today = () => new Date().toISOString().slice(0, 10);
@@ -283,9 +328,11 @@ export class Kit {
 
       case "media.list": {
         const clips = this.rows(tool).map((r) => {
-          const yt = YOUTUBE_ID.exec(r.address || "");
-          const kind = yt ? "youtube" : r.kind === "audio" || /\.(mp3|wav|m4a|ogg)(\?|$)/i.test(r.address || "") ? "audio" : "video";
-          return { title: r.title, about: r.about || "", kind, ...(yt ? { youtube: yt[1], url: "https://www.youtube.com/watch?v=" + yt[1] } : { src: r.address }), poster: r.poster || "", chapters: chapters(r.chapters) };
+          const player = playerOf(r.address || "");
+          const live = isLiveRow(r);
+          const kind = player ? "embed" : r.kind === "audio" || /\.(mp3|wav|m4a|ogg)(\?|$)/i.test(r.address || "") ? "audio" : "video";
+          // A live stream has no chapters: there is nothing fixed to jump to.
+          return { title: r.title, about: r.about || "", kind, ...(live ? { live } : {}), ...(player ?? { src: r.address }), poster: r.poster || "", chapters: live ? [] : chapters(r.chapters) };
         });
         return { clips };
       }
