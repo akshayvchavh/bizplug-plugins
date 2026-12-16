@@ -49,6 +49,7 @@ The first version with a number of its own to follow.
 
 - [architecture.svg](architecture.svg) shows every contract the kit serves and both ways to reach a business's
   system (its API, or its MCP server), where it showed `stay/1` and a booking system's API only.
+  It names `lead/1` beside `payment/1` and `identity/1` as not called yet.
 
 - The pages of `order/1`, `appt/1`, `quote/1`, `activity/1`, `rental/1` and `track/1` said "not served"; each now names
   the plug-in version that calls it.
