@@ -91,7 +91,7 @@
     <text x="632" y="479">money in minor units</text>
     <text x="816" y="479">server · dev mode · demo</text>
     <text x="331" y="517">every contract: stay/1 · order/1 · table/1 · appt/1 · quote/1 · activity/1 · rental/1 · track/1</text>
-    <text x="767" y="517">drafts, not called yet: payment/1 · identity/1</text>
+    <text x="767" y="517">not called yet: payment/1 · identity/1 · lead/1</text>
     <text x="196" y="555">one offer, one booking · local time · hours</text>
     <text x="632" y="555"><tspan font-weight="700" fill="#065f46">McpClient</tspan> for a system that is an MCP server: its tools listed and called</text>
     <text x="261" y="593"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">bin/new.ts</tspan> a complete starter adapter for each contract</text>
