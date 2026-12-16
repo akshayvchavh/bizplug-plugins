@@ -61,6 +61,7 @@ export const PLUGIN_WIDGET_MIME = "text/html+skybridge";
 export const PLUGIN_APP_MIME = "text/html;profile=mcp-app";
 
 const ICONS: Record<string, string> = {
+  slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/>',
   // 0.122.0: an activity (activities.ts): a poll, a check, clips, a build, steps.
   activity: '<path d="M5 12h3l2-6 4 12 2-6h3"/>',
   // 0.31.0: icons the menu layouts use (card-layouts.ts, layouts/<id>/).
@@ -279,6 +280,20 @@ body:has(:is(.player iframe,.act-stage iframe,.act-stage video)) [class*="lay-"]
 .head .s{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
 @media (max-width:520px){.grid{grid-template-columns:1fr}}
+.mxs{margin-bottom:12px}.mwall{position:relative;direction:ltr;overflow:hidden;margin:0 0 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mwt{display:flex;width:max-content;animation:mwall var(--d) linear infinite}.mwall:hover .mwt,.mwall:focus-within .mwt,.mwall:active .mwt{animation-play-state:paused}
+@keyframes mwall{to{transform:translateX(-50%)}}
+.mwi{all:unset;box-sizing:border-box;flex:none;width:96px;margin-right:10px;padding:8px 4px;display:grid;justify-items:center;align-content:start;gap:6px;border-radius:14px;text-align:center}
+button.mwi{cursor:pointer}button.mwi:hover,button.mwi:focus-visible{background:var(--card2)}button.mwi:focus-visible{outline:2px solid var(--a1);outline-offset:-2px}
+.mwp{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:19px}.mwp svg{width:24px;height:24px;fill:none;stroke:var(--a1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mwp.img{background:#fff}.mwp img{width:100%;height:100%;object-fit:contain}
+.mwi span{font-size:11.5px;line-height:1.3;color:var(--muted);max-width:88px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deck{outline:none;display:flex;flex-direction:column;gap:10px}.deck.fs{min-height:calc(100vh - 40px)}
+.dkp{height:4px;border-radius:99px;background:var(--card2);overflow:hidden}.dkp i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .25s ease}
+.dks{position:relative;flex:1;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:var(--card2);touch-action:pan-y}.deck:not(.fs) .dks{aspect-ratio:var(--r)}
+.dks img{display:block;max-width:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}.deck:not(.fs) .dks img{width:100%;height:100%}.deck.fs .dks img{max-height:calc(100vh - 118px);width:100%}
+.dkm{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--muted)}.dkm[hidden]{display:none}
+.dkn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dkn b{flex:1;min-width:0;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dkn span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.dkn .btn[disabled]{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){.mwt{animation:none;width:auto;overflow-x:auto}.mwt .dup{display:none!important}.dkp i{transition:none}}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .15s ease,border-color .15s ease}
 .tile:hover,.tile:focus-visible{transform:translateY(-2px);border-color:var(--a2)}
 .ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2))}
@@ -1420,17 +1435,101 @@ function wireLayoutFilter(root, input) {
   root.querySelectorAll("[data-lay-askbtn]").forEach((b) => b.addEventListener("click", () => { const q = input.value.trim(); if (q) ask(q); else { const r = rows()[0]; if (r) r.click(); } }));
   apply();
 }
+// ---- 0.147.0: scrolling icons and a presentation on the menu (menu-extras.ts) ----
+const menuExtras = () => {
+  const a = iconWall(), b = p().deck && p().deck.count ? '<button class="btn go" data-deck="0">' + icon("slides") + esc(tr(p().deck.title)) + "</button>" : "";
+  return a || b ? '<div class="mxs">' + a + b + "</div>" : "";
+};
+function iconWall() {
+  const w = p().icons;
+  if (!w) return "";
+  const list = w.from === "menu"
+    ? state.options.map((o, i) => (o.hidden ? null : { name: o.title, act: 'data-open="' + i + '"', face: '<div class="mwp">' + icon(o.icon || o.kind) + "</div>" })).filter(Boolean)
+    : (w.items || []).map((x, i) => ({ name: x.name, act: x.url ? 'data-href="' + esc(x.url) + '"' : "", face: '<div class="mwp' + (x.pic ? " img" : "") + '" data-init="' + esc(x.name.charAt(0).toUpperCase()) + '">' + (x.pic ? '<img alt="" loading="lazy" src="' + esc(w.src + i) + '" data-mwi>' : esc(x.name.charAt(0).toUpperCase())) + "</div>" }));
+  if (!list.length) return "";
+  const one = (x, dup) => (x.act ? "<button " + x.act + (dup ? ' tabindex="-1"' : "") : "<div") + ' class="mwi">' + x.face + "<span>" + esc(x.name) + "</span>" + (x.act ? "</button>" : "</div>");
+  // The row is drawn twice, so it comes round without a gap; a short list is repeated first, so one row is wider than
+  // the card. Only the first of each is for the keyboard and a screen reader.
+  const times = Math.max(1, Math.ceil(10 / list.length));
+  const again = list.map((x) => one(x, true)).join("");
+  return '<div class="mwall"><div class="mwt" style="--d:' + Math.round(list.length * times * 3) + 's">' + list.map((x) => one(x, false)).join("") + '<div class="dup" aria-hidden="true" style="display:contents">' + again.repeat(times * 2 - 1) + "</div></div></div>";
+}
+function openDeck() {
+  state.deck = { i: 0, from: state.view, mode: curMode() };
+  state.view = "deck"; state.error = "";
+  if (canMode() && curMode() !== "fullscreen") displayMode("fullscreen");
+  render();
+}
+function closeDeck() {
+  const g = state.deck;
+  if (!g) return;
+  state.deck = null; state.view = g.from;
+  if (canMode() && curMode() === "fullscreen" && g.mode !== "fullscreen") { displayMode(g.mode); setTimeout(render, 250); }
+  render();
+}
+const slideSrc = (i) => p().deck.src + i;
+function deckView() {
+  const d = p().deck, i = state.deck.i;
+  return '<div class="deck' + (curMode() === "fullscreen" ? " fs" : "") + '" tabindex="-1" style="--r:' + Math.max(0.75, Number(d.ratio) || 1.778) + '"><div class="dkp"><i></i></div>' +
+    '<div class="dks"><img data-slide alt=""><div class="dkm" role="status" hidden>' + esc(tr("This slide could not be shown. Open the menu again.")) + "</div></div>" +
+    '<div class="dkn"><button class="btn" data-dkx>' + esc(tr("Close")) + "</button><b>" + esc(tr(d.title)) + '</b><span aria-live="polite" data-dkc></span><button class="btn" data-dk="-1">' + esc(tr("Previous")) + '</button><button class="btn go" data-dk="1">' + esc(tr("Next")) + "</button></div></div>";
+}
+// A step changes the slide in place, so the card does not blink between slides; the next one is loaded ahead.
+function showSlide(app) {
+  const box = app.querySelector(".deck"), d = p().deck, g = state.deck;
+  if (!box || !d || !g) return;
+  const img = box.querySelector("[data-slide]"), msg = box.querySelector(".dkm");
+  msg.hidden = true; img.hidden = false;
+  img.onerror = () => { img.hidden = true; msg.hidden = false; };
+  img.src = slideSrc(g.i);
+  img.alt = tr(d.title) + " " + (g.i + 1) + " / " + d.count;
+  box.querySelector(".dkp i").style.width = ((g.i + 1) / d.count) * 100 + "%";
+  box.querySelector("[data-dkc]").textContent = g.i + 1 + " / " + d.count;
+  box.querySelector('[data-dk="-1"]').toggleAttribute("disabled", g.i === 0);
+  box.querySelector('[data-dk="1"]').toggleAttribute("disabled", g.i >= d.count - 1);
+  if (g.i + 1 < d.count) new Image().src = slideSrc(g.i + 1);
+}
+function stepDeck(by) {
+  const g = state.deck;
+  if (!g || !p().deck) return;
+  const i = Math.max(0, Math.min(p().deck.count - 1, g.i + by));
+  if (i !== g.i) { g.i = i; showSlide(document.getElementById("app")); }
+}
+document.addEventListener("keydown", (e) => {
+  if (state.view !== "deck" || !state.deck || e.altKey || e.ctrlKey || e.metaKey) return;
+  const by = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
+  if (by) { e.preventDefault(); stepDeck(by); }
+  else if (e.key === "Escape") { e.preventDefault(); closeDeck(); }
+});
+function wireDeck(app) {
+  const box = app.querySelector(".deck");
+  showSlide(app);
+  box.querySelector("[data-dkx]").addEventListener("click", closeDeck);
+  box.querySelectorAll("[data-dk]").forEach((b) => b.addEventListener("click", () => stepDeck(Number(b.dataset.dk))));
+  // A swipe, or a tap on the right or left part of the slide.
+  const pane = box.querySelector(".dks");
+  let x0 = null;
+  pane.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  pane.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, at = (e.clientX - pane.getBoundingClientRect().left) / pane.clientWidth;
+    x0 = null;
+    if (Math.abs(dx) > 40) stepDeck(dx < 0 ? 1 : -1);
+    else if (Math.abs(dx) < 8) stepDeck(at < 0.3 ? -1 : 1);
+  });
+  try { box.focus({ preventScroll: true }); } catch (e) {}
+}
 function menuView() {
   const opts = state.options.filter((o) => !o.hidden);
   const pick = picker();
   // 0.31.0: the business's own layout, when it picked one (a business's card only; the industry-wide card keeps the tiles).
   const lay = !pick && p().bound ? activeLayout() : "";
   const drawn = lay ? layoutMenu(lay) : "";
-  if (drawn) return drawn + actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
+  if (drawn) return drawn + menuExtras() + actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
   // 0.93.0 (menuAsk): a search box above the tiles. Typing narrows the buttons; Ask hands the words to the
   // assistant, which answers in the chat and fills in the form that fits (customFormsFirst does the routing).
   const find = p().menuAsk && opts.length ? '<div class="find"><input type="search" data-mfind placeholder="' + esc(tr("Search")) + '" aria-label="' + esc(tr("Search")) + '"><button class="btn" data-mask>' + esc(tr("Ask")) + "</button></div>" : "";
-  return pick + find + '<div class="grid">' + opts.map((o, i) =>
+  return pick + find + (pick ? "" : menuExtras()) + '<div class="grid">' + opts.map((o, i) =>
     '<button class="tile' + (i === 0 ? " hero" : "") + (i > 0 && opts.length % 2 === 0 && i === opts.length - 1 ? " wide" : "") + '" data-open="' + state.options.indexOf(o) + '" data-mtext="' + esc((o.title + " " + o.description).toLowerCase()) + '"><span class="ic">' + icon(o.icon || o.kind) + "</span><span>" +
     '<div class="tt">' + esc(o.title) + (i === 0 ? '<span class="badge">Start here</span>' : "") + '</div><div class="dd">' + esc(o.description) + "</div></span></button>").join("") + "</div>" +
     (p().bound || pick ? "" : '<div class="note">This plugin serves every business in its industry: the assistant will ask which business you mean.</div>') +
@@ -3657,9 +3756,12 @@ function render() {
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
   const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView };
+  // 0.147.0: the presentation takes the whole card, also in full screen, where the menu is otherwise on the left.
+  if (state.view === "deck" && !(state.deck && p().deck)) { state.view = "menu"; state.deck = null; }
+  if (state.view === "deck") { app.classList.remove("is-split"); app.innerHTML = deckView(); wireDeck(app); return; }
   // 0.113.0 (eventsHome): the home screen is the events list.
   const homeNow = state.plugin && evHome() && (state.view === "menu" || state.view === "events");
-  const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : homeNow ? (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();
+  const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : homeNow ? (layHome() || state.ev ? "" : menuExtras()) + (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();
   const ownHead = layoutOwnHead(homeNow);
   // 0.87.0 (layoutInner): a layout that styles the screens behind the menu gets each of them inside its own class.
   const inner = state.plugin && state.view !== "menu" && state.view !== "loading" && views[state.view] && p().layoutInner && p().bound && activeLayout() && LAYOUTS[activeLayout()].inner;
@@ -3671,7 +3773,7 @@ function render() {
   if (splitOn() && state.view !== "loading") {
     // 0.49.0, full screen on a computer: the menu stays on the left, and what the customer opened shows on the right.
     const menuHead = p().layoutHome && evHome() ? layHome() && Boolean(LAYOUTS[activeLayout()].own) : p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
-    const left = (menuHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + (nav() && state.busy && state.view === "menu" ? '<div class="note">Working…</div>' : "") + (state.view === "menu" ? errLine() : "") + (evHome() ? evHomeLeft() : menuView() + menuEvents()) + cardFooter() + contactBar();
+    const left = (menuHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + (nav() && state.busy && state.view === "menu" ? '<div class="note">Working…</div>' : "") + (state.view === "menu" ? errLine() : "") + (evHome() ? (layHome() ? "" : menuExtras()) + evHomeLeft() : menuView() + menuEvents()) + cardFooter() + contactBar();
     // 0.113.0: beside the events list, the event that was opened, or the hint.
     const opened = evHome() && (state.view === "menu" || state.view === "events") ? evAll(state.data.events || state.menuEv).filter((e) => e.id === (state.efly || state.ev))[0] : null;
     const right = opened ? '<div class="epane">' + evSheet(opened) + "</div>" : evHome() && (state.view === "menu" || state.view === "events") ? '<div class="splithint"><b>Choose an event on the left</b><span>Its details open here. Questions you send to ' + esc(AI()) + " are answered in the chat beside the card.</span></div>" : state.view === "menu"
@@ -3711,6 +3813,8 @@ function render() {
   const on = (sel, fn) => app.querySelectorAll(sel).forEach((el) => { if (!el.closest(".actbox")) el.addEventListener("click", () => fn(el)); });
   const lookup = opt("lookup"), request = opt("request"), status = opt("status");
   const guard = (fn) => { try { fn(); } catch (e) { state.error = (e && e.message) || "Check the form."; render(); } };
+  on("[data-deck]", openDeck);
+  app.querySelectorAll("img[data-mwi]").forEach((img) => img.addEventListener("error", () => { const f = img.parentElement; f.classList.remove("img"); f.textContent = f.dataset.init; }, { once: true }));
   on("[data-open]", (b) => { const o = state.options[Number(b.dataset.open)]; if (o) tap("menu", o.title); openOption(Number(b.dataset.open)); });
   // 0.92.0: a form offered on a request screen opens the form screen the menu option opens.
   on("[data-cform]", (b) => { const f = cform(b.dataset.cform || ""); if (!inCard() || !f) return; state.cf = f.key; state.rf = null; state.view = "cform"; render(); });

@@ -1,6 +1,6 @@
 # BizPlug Cybersecurity
 
-Version 0.146.0. Book a security assessment call for cybersecurity businesses.
+Version 0.147.0. Book a security assessment call for cybersecurity businesses.
 
 - Main function: Book a security assessment call
 - MCP server URL: `https://mcp.bizplug.ai/plugin/cybersecurity` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.146.0. Book a security assessment call for cybersecurity businesses.
 
 ## Changes
 
+- **0.147.0** (16 December 2026): Scrolling icons and a presentation on your card's menu: turn your buttons or your partners' logos into a moving row, and upload a PDF to show as slides on the full screen.
 - **0.146.0** (16 December 2026): BizPlug's own microphone test, to see where ChatGPT and Claude let a card hear a customer. Nothing changes in your plugin.
 - **0.145.0** (16 December 2026): Watch and listen plays live streams, and videos from Vimeo, Mux and your own address, next to YouTube.
 - **0.143.0** (16 December 2026): A Market outlook activity: your card can show what prediction markets expect on up to 4 questions you choose.
