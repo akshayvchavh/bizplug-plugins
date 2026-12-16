@@ -4367,13 +4367,20 @@ export const VIDEO_FRAME_ORIGIN = "https://www.youtube-nocookie.com";
  * YouTube's and the origins of the business's own tours (`tourPopup`). `false` or an empty list frames nothing.
  */
 export type Frames = boolean | readonly string[];
-export const frameOrigins = (frames: Frames = false): string[] => (frames === true ? [VIDEO_FRAME_ORIGIN] : frames ? [...new Set(frames)] : []);
+/**
+ * 0.146.0: not an origin but the microphone, in the same list, because it too is a permission a host keeps with the
+ * card's address: a card that asks for it has its own address ("m"), and its resource says so (ui.permissions).
+ */
+export const MICROPHONE = "permission:microphone";
+const asksMic = (frames: Frames) => Array.isArray(frames) && frames.includes(MICROPHONE);
+const permissions = (frames: Frames) => (asksMic(frames) ? { permissions: { microphone: {} } } : {});
+export const frameOrigins = (frames: Frames = false): string[] => (frames === true ? [VIDEO_FRAME_ORIGIN] : frames ? [...new Set(frames)].filter((o) => o !== MICROPHONE) : []);
 /** The part of the card's address that names what it may frame: "yt" for YouTube's player, "t" and a hash for tours. */
 function frameTag(frames: Frames): string {
   const all = frameOrigins(frames), rest = all.filter((o) => o !== VIDEO_FRAME_ORIGIN).sort();
   let h = 0x811c9dc5;
   for (const c of rest.join(" ")) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
-  return (all.includes(VIDEO_FRAME_ORIGIN) ? "yt" : "") + (rest.length ? "t" + h.toString(16).padStart(8, "0") : "");
+  return (asksMic(frames) ? "m" : "") + (all.includes(VIDEO_FRAME_ORIGIN) ? "yt" : "") + (rest.length ? "t" + h.toString(16).padStart(8, "0") : "");
 }
 export const pluginCardUri = (app = false, frames: Frames = false) => (app ? PLUGIN_APP_URI : PLUGIN_WIDGET_URI).replace(/^(ui:\/\/bizplug\/plugin-[0-9a-f]+)/, "$1" + frameTag(frames));
 
@@ -4403,7 +4410,7 @@ const IMAGE_ORIGINS = [...CARD_IMAGE_ORIGINS, ...siteOrigins()];
  * (`tourPopup`). It frames nothing else, and without `frames` the host allows no frame at all.
  */
 export const pluginWidgetMeta = (frames: Frames = false) => ({
-  ui: { prefersBorder: true, csp: { connectDomains: [], resourceDomains: IMAGE_ORIGINS, ...(frameOrigins(frames).length ? { frameDomains: frameOrigins(frames) } : {}) } },
+  ui: { prefersBorder: true, ...permissions(frames), csp: { connectDomains: [], resourceDomains: IMAGE_ORIGINS, ...(frameOrigins(frames).length ? { frameDomains: frameOrigins(frames) } : {}) } },
   "openai/widgetPrefersBorder": true,
   // 0.49.0: the card may float (picture-in-picture) while the assistant answers, or open full screen.
   "openai/ui": { availableDisplayModes: ["inline", "pip", "fullscreen"] },
@@ -4412,4 +4419,4 @@ export const pluginWidgetMeta = (frames: Frames = false) => ({
   "openai/widgetCSP": { connect_domains: [], resource_domains: IMAGE_ORIGINS, ...(frameOrigins(frames).length ? { frame_domains: frameOrigins(frames) } : {}), redirect_domains: ["https://wa.me", "https://api.whatsapp.com", new URL(siteConfig.url).origin, "https://checkout.stripe.com"] },
 });
 /** resources/read _meta for an MCP Apps host: a border, no network, images from IMAGE_ORIGINS only, as in ChatGPT. */
-export const pluginAppMeta = (frames: Frames = false) => ({ ui: { prefersBorder: true, csp: { connectDomains: [], resourceDomains: IMAGE_ORIGINS, ...(frameOrigins(frames).length ? { frameDomains: frameOrigins(frames) } : {}) } } });
+export const pluginAppMeta = (frames: Frames = false) => ({ ui: { prefersBorder: true, ...permissions(frames), csp: { connectDomains: [], resourceDomains: IMAGE_ORIGINS, ...(frameOrigins(frames).length ? { frameDomains: frameOrigins(frames) } : {}) } } });

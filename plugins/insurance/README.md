@@ -1,6 +1,6 @@
 # BizPlug Insurance
 
-Version 0.145.0. Quote request intake for insurance businesses.
+Version 0.146.0. Quote request intake for insurance businesses.
 
 - Main function: Quote request intake
 - MCP server URL: `https://mcp.bizplug.ai/plugin/insurance` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.145.0. Quote request intake for insurance businesses.
 
 ## Changes
 
+- **0.146.0** (16 December 2026): BizPlug's own microphone test, to see where ChatGPT and Claude let a card hear a customer. Nothing changes in your plugin.
 - **0.145.0** (16 December 2026): Watch and listen plays live streams, and videos from Vimeo, Mux and your own address, next to YouTube.
 - **0.143.0** (16 December 2026): A Market outlook activity: your card can show what prediction markets expect on up to 4 questions you choose.
 - **0.142.0** (16 December 2026): The area guide's What's on dates start from today, and an end date before the start date is caught before the search.

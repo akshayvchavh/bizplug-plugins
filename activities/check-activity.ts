@@ -22,7 +22,7 @@ const KEY = /^[a-z][a-z0-9_]{0,39}$/;
 const TAKEN = ["show_menu", "get_business_info", "get_contact", "open_form", "my_registration"];
 /** Data files every plugin already has. */
 const TAKEN_FILES = ["business.csv", "services.csv", "faqs.csv", "social.csv"];
-const KINDS = ["choices", "bars", "questions", "score", "player", "form", "steps-timer", "note", "custom", "game"];
+const KINDS = ["choices", "bars", "questions", "score", "player", "form", "steps-timer", "note", "custom", "game", "microphone"];
 /** What no activity may ask for in the chat or the card (CONTRIBUTING.md, Data handling). */
 const SENSITIVE = /pass(word|code)|\bcard\b|cvv|cvc|iban|bank|routing|ssn|social.?security|passport|national.?id|\bpin\b/i;
 const SECRET = /(sk_live_|sk_test_|ghp_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
@@ -103,7 +103,10 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
   const tools = Array.isArray(a.tools) ? a.tools : [];
   // A game needs no tool: it runs in the card alone (0.127.0).
   const isGame = Array.isArray(a.screens) && a.screens.some((s) => s && s.kind === "game");
-  if (!tools.length && !isGame) say("at least one tool is required.");
+  // Nor does a microphone test (0.146.0): it runs on the person's device, and only BizPlug's own activities may ask for it.
+  const hasMic = Array.isArray(a.screens) && a.screens.some((s) => s && s.kind === "microphone");
+  if (hasMic && !own) say('a "microphone" screen is for BizPlug\'s own activities for now.');
+  if (!tools.length && !isGame && !hasMic) say("at least one tool is required.");
   if (tools.length > LIMITS.tools) say(`${tools.length} tools; at most ${LIMITS.tools}.`);
   const names = new Set<string>();
   const needed = new Set<string>();

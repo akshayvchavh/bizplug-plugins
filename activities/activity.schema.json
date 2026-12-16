@@ -357,9 +357,10 @@
               "steps-timer",
               "note",
               "custom",
-              "game"
+              "game",
+              "microphone"
             ],
-            "description": "game (plugin 0.127.0): the activity's game.js, played in the card. A game needs no tools."
+            "description": "game (plugin 0.127.0): the activity's game.js, played in the card. A game needs no tools. microphone (plugin 0.146.0): a test of the microphone on the person's own device; BizPlug's own activities only."
           },
           "title": {
             "type": "string"

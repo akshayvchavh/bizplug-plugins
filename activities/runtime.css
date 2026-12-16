@@ -101,3 +101,7 @@ button.act-stage{cursor:pointer}
 .act-game-key.on,.act-game-key:active{background:var(--card2);border-color:var(--a2)}
 .act-game-key.act-game-a{min-width:76px;color:var(--ink);background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent}
 @media (hover:hover) and (pointer:fine){.act-game-pad{opacity:.85}}
+.act-mic{display:grid;gap:14px}
+.act-mic-level{height:14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.act-mic-level i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .08s linear}
+.act-mic.done.heard .act-mic-level i{width:100%}

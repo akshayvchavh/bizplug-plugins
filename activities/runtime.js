@@ -291,6 +291,28 @@
     note: function () {
       return "";
     },
+    // 0.146.0: a test of the microphone, on this device alone. mount() listens, measures and plays it back.
+    microphone: function (sc, st) {
+      var m = st.mic || { step: "idle" };
+      var says = {
+        idle: "",
+        asking: "Waiting for the microphone. If you are asked to allow it, choose Allow.",
+        listening: "Listening: say something.",
+        done: m.heard ? "It works: this card heard you." : "The microphone opened, but it heard nothing. Check that it is not muted and that the right one is chosen, then try again.",
+        failed: m.why || "",
+      }[m.step];
+      var busy = m.step === "asking" || m.step === "listening";
+      return (
+        '<div class="act-mic ' + h(m.step) + (m.heard ? " heard" : "") + '"><div class="act-mic-level" role="meter" aria-label="Level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-act-level></i></div>' +
+        '<p class="act-text" role="status">' + h(says) + ' <span data-act-left></span></p>' +
+        '<div class="act-buttons">' +
+        (busy ? "" : '<button class="act-btn primary" data-act-mic="start">' + (m.step === "idle" ? "Start" : "Try again") + "</button>") +
+        (m.step === "done" && m.clip ? '<button class="act-btn" data-act-mic="play">Play it back</button>' : "") +
+        "</div>" +
+        (m.step === "done" || m.step === "failed" ? '<div class="act-list"><div class="act-kicker">What this chat says</div>' + (m.facts || []).map(function (f) { return "<div><b>" + h(f[0]) + ":</b> " + h(f[1]) + "</div>"; }).join("") + "</div>" : "") +
+        "</div>"
+      );
+    },
     // 0.127.0: a game from the activity's game.js. Before Play it shows the game's first frame; mount() runs it.
     game: function (sc, st) {
       var g = gameOf(st);
@@ -412,6 +434,8 @@
       // A clip that is playing is left alone when the card draws again for something else.
       var playing = el.querySelector("[data-act-media], [data-act-youtube] iframe, [data-act-embed] iframe");
       if (playing && st.ui.play === "1" && st.keepStage) { st.keepStage = false; return; }
+      // Leaving the microphone's screen closes it and forgets what it heard.
+      if (st.mic && st.screen !== st.drawn) stopMic(true);
       st.fresh = st.screen !== st.drawn;
       st.drawn = st.screen;
       el.innerHTML = render(st);
@@ -446,6 +470,101 @@
         var from = Number(c.getAttribute("data-act-clock"));
         if (from > 0) c.textContent = clock((Date.now() - from) / 1000);
       });
+    }
+    // ---- The microphone test (0.146.0). What it hears is kept in this variable only and never leaves the device. ----
+    var open = null;
+    function stopMic(forget) {
+      if (open) {
+        clearInterval(open.timer);
+        open.stream.getTracks().forEach(function (x) { x.stop(); });
+        if (open.rec && open.rec.state !== "inactive") { open.rec.onstop = null; open.rec.stop(); }
+        if (open.ctx) open.ctx.close();
+        open = null;
+      }
+      if (forget) st.mic = null;
+    }
+    // Whether the chat's frame lets the card ask: the browser's own answer, where it gives one.
+    function allowedHere() {
+      var p = document.permissionsPolicy || document.featurePolicy;
+      try { return p && p.allowsFeature ? p.allowsFeature("microphone") : null; } catch { return null; }
+    }
+    function facts(result) {
+      var a = allowedHere();
+      return [["May this card ask for the microphone", a === null ? "this browser does not say" : a ? "yes" : "no"], ["Result", result]];
+    }
+    async function listen() {
+      stopMic(true);
+      var mine = (st.mic = { step: "asking" });
+      draw();
+      var fail = function (why, name) { if (st.mic === mine) { st.mic = { step: "failed", why: why, facts: facts(name) }; draw(); } };
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail("There is no microphone for a card here.", "not offered to this card");
+      var stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        var name = (e && e.name) || "Error";
+        if (name === "NotFoundError") return fail("No microphone was found on this device.", name);
+        if (name !== "NotAllowedError") return fail("The microphone could not be opened. Another app may be using it.", name);
+        return fail(allowedHere() === false ? "This chat does not let a card use the microphone." : "The microphone was not allowed: by the chat, by you, or by this device's settings.", name);
+      }
+      // The person left the screen while being asked: close it at once.
+      if (st.mic !== mine || !el.isConnected) return stream.getTracks().forEach(function (x) { x.stop(); });
+      var peak = 0, parts = [], started = Date.now(), seconds = 5;
+      var now = (open = { stream: stream, ctx: null, rec: null, timer: null });
+      mine.step = "listening";
+      draw();
+      try {
+        now.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (now.ctx.state === "suspended") now.ctx.resume();
+        var meter = now.ctx.createAnalyser(), wave = new Uint8Array(meter.fftSize);
+        now.ctx.createMediaStreamSource(stream).connect(meter);
+        if (window.MediaRecorder) {
+          now.rec = new MediaRecorder(stream);
+          now.rec.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
+          now.rec.start();
+        }
+      } catch (e) {
+        stopMic(false);
+        return fail("The microphone opened, but this chat does not let the card listen to it.", (e && e.name) || "Error");
+      }
+      var finish = async function () {
+        var clip = null;
+        try { if (parts.length) clip = await new Blob(parts, { type: parts[0].type }).arrayBuffer(); } catch { clip = null; }
+        if (open === now) stopMic(false);
+        if (st.mic !== mine) return;
+        // Below about one hundredth of full scale is the hiss of an open microphone, not a voice.
+        st.mic = { step: "done", heard: peak >= 0.02, clip: clip, facts: facts("opened; loudest level " + Math.round(peak * 100) + " out of 100") };
+        draw();
+      };
+      now.timer = setInterval(function () {
+        if (open !== now) return;
+        if (!el.isConnected) return stopMic(true);
+        meter.getByteTimeDomainData(wave);
+        var top = 0;
+        for (var i = 0; i < wave.length; i++) top = Math.max(top, Math.abs(wave[i] - 128) / 128);
+        peak = Math.max(peak, top);
+        var bar = el.querySelector("[data-act-level]"), left = el.querySelector("[data-act-left]");
+        if (bar) { bar.style.width = Math.min(100, Math.round(top * 100)) + "%"; bar.parentNode.setAttribute("aria-valuenow", Math.min(100, Math.round(top * 100))); }
+        if (left) left.textContent = Math.max(1, Math.ceil(seconds - (Date.now() - started) / 1000)) + " s";
+        if (Date.now() - started < seconds * 1000) return;
+        clearInterval(now.timer);
+        if (now.rec && now.rec.state !== "inactive") { now.rec.onstop = finish; now.rec.stop(); } else finish();
+      }, 80);
+    }
+    async function playBack() {
+      if (!st.mic || !st.mic.clip) return;
+      try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var sound = ctx.createBufferSource();
+        sound.buffer = await ctx.decodeAudioData(st.mic.clip.slice(0));
+        sound.connect(ctx.destination);
+        sound.onended = function () { ctx.close(); };
+        sound.start();
+      } catch {
+        st.mic.clip = null;
+        st.mic.facts = (st.mic.facts || []).concat([["Playing it back", "this chat could not play it"]]);
+        draw();
+      }
     }
     // A host that does not allow the player's frame says so with this event: the screen then says it, with the link.
     document.addEventListener("securitypolicyviolation", function (e) {
@@ -776,8 +895,9 @@
     }
 
     el.addEventListener("click", async function (e) {
-      var t = e.target.closest ? e.target.closest("[data-act-go],[data-act-call],[data-act-ui],[data-act-seek],[data-href],[data-ask],[data-act-confirm],[data-act-cancel]") : null;
+      var t = e.target.closest ? e.target.closest("[data-act-go],[data-act-call],[data-act-ui],[data-act-seek],[data-href],[data-ask],[data-act-confirm],[data-act-cancel],[data-act-mic]") : null;
       if (!t || !el.contains(t) || st.busy) return;
+      if (t.hasAttribute("data-act-mic")) return t.getAttribute("data-act-mic") === "play" ? playBack() : listen();
       if (t.hasAttribute("data-act-seek")) {
         var media = el.querySelector("[data-act-media]");
         var frame = el.querySelector("[data-act-youtube] iframe");

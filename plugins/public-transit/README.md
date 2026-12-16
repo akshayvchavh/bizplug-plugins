@@ -1,6 +1,6 @@
 # BizPlug Public Transit & Mobility
 
-Version 0.145.0. Service alerts and issue reports for public transit & mobility businesses.
+Version 0.146.0. Service alerts and issue reports for public transit & mobility businesses.
 
 - Main function: Service alerts and issue reports
 - MCP server URL: `https://mcp.bizplug.ai/plugin/public-transit` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.145.0. Service alerts and issue reports for public transit & mobility 
 
 ## Changes
 
+- **0.146.0** (16 December 2026): BizPlug's own microphone test, to see where ChatGPT and Claude let a card hear a customer. Nothing changes in your plugin.
 - **0.145.0** (16 December 2026): Watch and listen plays live streams, and videos from Vimeo, Mux and your own address, next to YouTube.
 - **0.143.0** (16 December 2026): A Market outlook activity: your card can show what prediction markets expect on up to 4 questions you choose.
 - **0.142.0** (16 December 2026): The area guide's What's on dates start from today, and an end date before the start date is caught before the search.

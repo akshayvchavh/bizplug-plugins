@@ -1,0 +1,20 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "microphone-test",
+  "name": "Microphone test",
+  "summary": "Shows whether this chat lets a card use the microphone: five seconds of your voice, its level, and playing it back. It all stays on your device.",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "needs": "0.146.0",
+  "uses": [],
+  "menu": { "title": "Microphone test", "description": "See whether a card can hear you in this chat.", "ask": "Can this card use my microphone?" },
+  "tools": [],
+  "start": "test",
+  "screens": [
+    {
+      "id": "test",
+      "kind": "microphone",
+      "title": "Can this card hear you?",
+      "text": "Press Start, allow the microphone if you are asked, and say something for five seconds. Your voice stays on this device: it is not sent to anyone and is gone when you leave this screen."
+    }
+  ]
+}
