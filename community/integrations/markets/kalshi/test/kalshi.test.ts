@@ -46,12 +46,13 @@ test("sports, elections, politics and crypto are left out, however they are aske
   for (const c of Object.values(CATEGORIES)) assert.ok((MARKET_CATEGORIES as readonly string[]).includes(c));
 });
 
-test("a market: its shape, its answers and their chances, never a guessed figure and never a link", async () => {
+test("a market: its shape, its answers and their chances, never a guessed figure, and its own page at Kalshi", async () => {
   const { get } = makeApp();
   const fed = (await get("/v1/markets/KXFEDDECISION-27MAR")).json.market;
   assert.deepEqual([fed.title, fed.subtitle, fed.category, fed.shape, fed.status, fed.closes_at, fed.volume, fed.source, fed.read_at], ["Fed decision in Mar 2027?", "On Mar 17, 2027", "economy", "one_of", "open", "2027-03-17T17:59:00.000Z", 302, "Kalshi", new Date(NOW).toISOString()]);
   assert.deepEqual(fed.outcomes.map((o: { name: string; chance: number }) => [o.name, o.chance]), [["Cut 25bps", 0.005], ["Fed maintains rate", 0.41], ["Hike 25bps", 0.5]], "far apart: the last trade");
-  assert.ok(!/https?:/.test(JSON.stringify(fed)));
+  assert.equal(fed.url, "https://kalshi.com/events/KXFEDDECISION-27MAR");
+  assert.ok(!/https?:/.test(JSON.stringify({ ...fed, url: undefined })), "no address in any other field");
   const cpi = (await get("/v1/markets/KXCPIYOY-27JAN")).json.market;
   assert.deepEqual([cpi.shape, cpi.outcomes.map((o: { name: string }) => o.name)], ["levels", ["Above 2.9%", "Above 3.1%"]], "in order of the level");
   const spx = (await get("/v1/markets/KXINXY-27")).json.market;
