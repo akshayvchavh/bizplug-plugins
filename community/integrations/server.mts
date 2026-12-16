@@ -11,6 +11,7 @@
  *   activity/1  /bokun, /rezdy
  *   rental/1    /booqable, /checkfront
  *   track/1     /wildapricot, /airtable-members
+ *   market/1    /kalshi
  *
  * Every contract but stay/1 is a DRAFT (kit/contracts/README.md). BizPlug calls stay/1, order/1 and appt/1 when a
  * business has connected an adapter (plug-in 0.100.0); the others can be connected, not called yet. `GET /` lists what runs.
@@ -35,6 +36,7 @@ import { tilbyTables } from "./restaurants/tilby/src/tables.ts";
 import { shopify } from "./retail/shopify/src/orders.ts";
 import { woocommerce } from "./retail/woocommerce/src/orders.ts";
 import { bokun } from "./tours-activities/bokun/src/app.ts";
+import { adapter as kalshi } from "./markets/kalshi/src/app.ts";
 import { guesty } from "./vacation-rentals/guesty/src/app.ts";
 import { hospitable } from "./vacation-rentals/hospitable/src/app.ts";
 import { lodgify } from "./vacation-rentals/lodgify/src/app.ts";
@@ -97,6 +99,7 @@ await main([
   bigcommerce,
   odoo,
   resos,
+  kalshi,
   calcom,
   simplybook,
   acuity,

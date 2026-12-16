@@ -31,6 +31,7 @@ published and sends requests by email, as before.
 | [`payment/1`](contracts/payment-1.md) | Not called | 0.1.0 | DRAFT 0.1.0 |
 | [`identity/1`](contracts/identity-1.md) | Not called | 0.1.0; its sign-in page from 0.2.0 | DRAFT 0.2.0 |
 | [`lead/1`](contracts/lead-1.md) | Not called | 0.2.0 | DRAFT 0.1.0 |
+| [`market/1`](contracts/market-1.md) | 0.143.0, for the Market outlook activity (flag `marketOutlook`) | 0.3.0 | DRAFT 0.1.0 |
 
 The plug-in versions are BizPlug's own (`src/lib/plugin-versions.ts` there, the flags `stayProvider`,
 `orderProvider`, `apptProvider`, `quoteProvider`, `activityProvider`, `rentalProvider`, `trackProvider` and
@@ -45,6 +46,7 @@ as a request by email. `bizplug_checkout` is not used for orders.
 
 | Kit | Works with plug-ins | What changed for a plug-in |
 | --- | --- | --- |
+| 0.3.0 | 0.77.0 and later, each for the contracts its version calls (above) | Nothing for the contracts it had. `market/1` is new, for the Market outlook activity. |
 | 0.2.0 | 0.77.0 and later, each for the contracts its version calls (above) | Nothing. `McpClient` is how an adapter reaches its own system; BizPlug calls the adapter as before. |
 | 0.1.0 | 0.77.0 and later, each for the contracts its version calls (above) | |
 

@@ -22,6 +22,8 @@
  *   createLeadApp    lead/1 (DRAFT): a person who asked for something, handed to the business's own system as their
  *                    record with one message, once per lead id; nothing read back (lead.ts)
  *   parseHours ...   pickup hours a business types, local time in its zone (hours.ts)
+ *   createMarketApp  market/1 (DRAFT): what a prediction market expects, read only; public data, so no connection, no
+ *                    offer and no way to trade (market.ts)
  *   contractOffers   signed offers of every contract after stay/1 (OFFER_CONTRACTS); placeOnce: one offer makes one
  *                    order (offers.ts, once.ts); local times across daylight-saving changes (zone.ts)
  *   McpClient        for an adapter whose business system is an MCP server: tools listed and called over Streamable
@@ -61,6 +63,7 @@ export { ACTION_NAME, CHALLENGE_MS, CLAIM_NAME, CREDENTIAL_TYP, DELEGATION_TYP, 
 export { ADDRESS_PARTS, PROFILE_FIELDS, SESSION_CODE_MS, SESSION_ID, SESSION_MS, SESSION_REFUSALS, cleanProfile, identitySessions, pageOnHosts, readSession, type IdentitySessions, type Profile, type ProfileField, type SessionRefusal, type SessionRequest, type SignedIn } from "./identity-session.ts";
 export { MAX_REFERENCE, ORDER_REF, PAYMENT_MODES, PAYMENT_STATES, REFUND_ID, createPaymentApp, readCheckout, readRefund, receiptState, type Checkout, type CheckoutRequest, type PaymentAdapter, type PaymentMode, type PaymentState, type Reported } from "./payment.ts";
 export { LEAD_CONSENT_MS, LEAD_ID, LEAD_RECORDS, LEAD_REFERENCE, MAX_LEAD_CONSENT, MAX_LEAD_MESSAGE, MAX_LEAD_SOURCE, createLeadApp, leadMark, readLead, type Lead, type LeadAdapter, type LeadRecord } from "./lead.ts";
+export { MARKET_CATEGORIES, MARKET_DAYS, MARKET_ID, MARKET_LIMIT, MARKET_SHAPES, createMarketApp, readHistoryQuery, readMarketSearch, type HistoryQuery, type Market, type MarketAdapter, type MarketCategory, type MarketOutcome, type MarketPoint, type MarketSearch, type MarketShape } from "./market.ts";
 export { delegate, issueCredential, present } from "./identity-holder.ts";
 export { MCP_LEGACY, MCP_MAX_BYTES, MCP_MAX_PAGES, MCP_MAX_TOOLS, MCP_MODERN, MCP_READ_MS, MCP_TOOL_NAME, MCP_WRITE_MS, McpClient, McpRefused, McpToolError, type McpOptions, type McpResult, type McpState, type McpTool } from "./mcp.ts";
 export { listener, main, missingNeeds, mount, run, type AdapterModule, type Running } from "./server.ts";

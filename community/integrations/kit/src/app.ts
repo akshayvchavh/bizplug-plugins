@@ -90,6 +90,11 @@ export type ContractRoutes<T extends object> = {
   hooks?: (req: Request, url: URL, path: string) => Promise<Response | null>;
   mayForward?: (target: URL) => boolean;
   deadlines?: { read: number; write: number };
+  /**
+   * A contract over public data only (market/1): no business account is behind it, so there is no connection token and
+   * nothing to connect. Every /v1 call must then carry BizPlug's signature, and is answered here instead of by `route`.
+   */
+  open?: (method: string, path: string, url: URL, deadlines: { read: number; write: number }) => Promise<Response> | null;
   /** One of the contract's calls with a connection, or null when the method and path are none of its calls. */
   route: (conn: Conn<T>, method: string, path: string, url: URL, body: Record<string, unknown>, deadlines: { read: number; write: number }) => Promise<Response> | null;
 };
@@ -162,8 +167,14 @@ export function createContractApp<T extends object>(kit: Kit<T>, routes: Contrac
         if (!body || typeof body !== "object" || Array.isArray(body)) throw bad("The body must be a JSON object.");
       }
       // Every contract demands the signature on connect and on its writes. On the read calls it is on unless switched off.
-      const signed = path.startsWith("/v1/connect") || routes.signed.some((p) => path.startsWith(p));
+      const signed = Boolean(routes.open) || path.startsWith("/v1/connect") || routes.signed.some((p) => path.startsWith(p));
       if (signed || cfg.requireSignedReads) await kit.signatures.verify(m, url, req.headers.get("bizplug-signature"), raw);
+
+      if (routes.open) {
+        const answer = routes.open(m, path, url, deadlines);
+        if (!answer) throw notFound();
+        return await answer;
+      }
 
       if (path === "/v1/connect" && m === "POST") {
         if (!routes.connect) throw new AdapterError("not_found", "This adapter connects with a sign-in, not a form.");
