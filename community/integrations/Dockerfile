@@ -100,6 +100,16 @@ COPY rentals/checkfront/package.json rentals/checkfront/
 COPY rentals/checkfront/src rentals/checkfront/src
 COPY associations/airtable-members/package.json associations/airtable-members/
 COPY associations/airtable-members/src associations/airtable-members/src
+COPY markets/kalshi/package.json markets/kalshi/
+COPY markets/kalshi/src markets/kalshi/src
+COPY vacation-rentals/hostfully/package.json vacation-rentals/hostfully/
+COPY vacation-rentals/hostfully/src vacation-rentals/hostfully/src
+COPY hospitality/apaleo/package.json hospitality/apaleo/
+COPY hospitality/apaleo/src hospitality/apaleo/src
+COPY hospitality/mews/package.json hospitality/mews/
+COPY hospitality/mews/src hospitality/mews/src
+COPY vacation-rentals/direct-api/package.json vacation-rentals/direct-api/
+COPY vacation-rentals/direct-api/src vacation-rentals/direct-api/src
 COPY server.mts ./
 # Vercel sends traffic to port 80 unless PORT says otherwise.
 ENV PORT=80
