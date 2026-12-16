@@ -1,6 +1,6 @@
 # BizPlug Crypto & Fintech
 
-Version 0.147.0. Fee estimate and onboarding request for crypto & fintech businesses.
+Version 0.148.0. Fee estimate and onboarding request for crypto & fintech businesses.
 
 - Main function: Fee estimate and onboarding request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/crypto` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.147.0. Fee estimate and onboarding request for crypto & fintech busine
 
 ## Changes
 
+- **0.148.0** (16 December 2026): Market outlook shows the source's logo and links to each market's page there.
 - **0.147.0** (16 December 2026): Scrolling icons and a presentation on your card's menu: turn your buttons or your partners' logos into a moving row, and upload a PDF to show as slides on the full screen.
 - **0.146.0** (16 December 2026): BizPlug's own microphone test, to see where ChatGPT and Claude let a card hear a customer. Nothing changes in your plugin.
 - **0.145.0** (16 December 2026): Watch and listen plays live streams, and videos from Vimeo, Mux and your own address, next to YouTube.

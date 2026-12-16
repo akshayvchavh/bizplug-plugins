@@ -164,10 +164,11 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plugin. Questions: info@bizplug.ai.
 
-## Version 0.147.0
+## Version 0.148.0
 
 All 94 plugins share one version. What changed in each:
 
+- **0.148.0** (16 December 2026): Market outlook shows the source's logo and links to each market's page there.
 - **0.147.0** (16 December 2026): Scrolling icons and a presentation on your card's menu: turn your buttons or your partners' logos into a moving row, and upload a PDF to show as slides on the full screen.
 - **0.146.0** (16 December 2026): BizPlug's own microphone test, to see where ChatGPT and Claude let a card hear a customer. Nothing changes in your plugin.
 - **0.145.0** (16 December 2026): Watch and listen plays live streams, and videos from Vimeo, Mux and your own address, next to YouTube.

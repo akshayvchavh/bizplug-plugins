@@ -43,7 +43,7 @@ export const INTEGRATION_CONTRACTS: IntegrationListingRules["contracts"] = {
 /** The checkout methods of a contract that names none (stay/1, order/1). `instant` is only for contracts that list it. */
 const CHECKOUT = ["partner_link", "bizplug_checkout", "host_confirms"];
 const FIELD_TYPES = ["text", "url", "select", "secret"];
-const KEYS = ["schema", "id", "kind", "name", "summary", "partner", "contract", "systems", "spans", "capabilities", "base_url", "jwks_url", "checkout", "booking_hosts", "payment_hosts", "connect", "pricing", "source", "license", "docs_url", "logo", "countries", "added"];
+const KEYS = ["schema", "id", "kind", "name", "summary", "partner", "contract", "systems", "spans", "capabilities", "base_url", "jwks_url", "checkout", "booking_hosts", "payment_hosts", "source_hosts", "connect", "pricing", "source", "license", "docs_url", "logo", "countries", "added"];
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HOST = /^(?=.{1,253}$)(?:(?!-)[a-z0-9-]{1,63}(?<!-)\.)+[a-z]{2,63}$/;
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,63}$/i;
@@ -165,6 +165,11 @@ export function integrationListingProblems(l: Record<string, unknown>, rules: In
     const hosts = list("booking_hosts", l.booking_hosts, null, 1, 5);
     for (const h of hosts) if (!HOST.test(h)) bad("booking_hosts", `"${h}" is not a host name`);
   } else if (l.booking_hosts !== undefined) bad("booking_hosts", "is only for partner_link");
+  // The hosts a read-only source's own pages are on: BizPlug links a figure to no other.
+  if (l.source_hosts !== undefined) {
+    if (!contract?.readOnly) bad("source_hosts", "is only for a read-only contract");
+    else for (const h of list("source_hosts", l.source_hosts, null, 1, 5)) if (!HOST.test(h)) bad("source_hosts", `"${h}" is not a host name`);
+  }
 
   // Connect.
   const connect = l.connect as Record<string, unknown> | undefined;

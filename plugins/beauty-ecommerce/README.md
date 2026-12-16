@@ -1,6 +1,6 @@
 # BizPlug Beauty E-commerce
 
-Version 0.147.0. Shop products and place an order for beauty e-commerce businesses.
+Version 0.148.0. Shop products and place an order for beauty e-commerce businesses.
 
 - Main function: Shop products and place an order
 - MCP server URL: `https://mcp.bizplug.ai/plugin/beauty-ecommerce` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.147.0. Shop products and place an order for beauty e-commerce business
 
 ## Changes
 
+- **0.148.0** (16 December 2026): Market outlook shows the source's logo and links to each market's page there.
 - **0.147.0** (16 December 2026): Scrolling icons and a presentation on your card's menu: turn your buttons or your partners' logos into a moving row, and upload a PDF to show as slides on the full screen.
 - **0.146.0** (16 December 2026): BizPlug's own microphone test, to see where ChatGPT and Claude let a card hear a customer. Nothing changes in your plugin.
 - **0.145.0** (16 December 2026): Watch and listen plays live streams, and videos from Vimeo, Mux and your own address, next to YouTube.

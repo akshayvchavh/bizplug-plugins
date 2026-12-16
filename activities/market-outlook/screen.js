@@ -26,7 +26,7 @@ function render(ctx) {
   function kept(t) { return String(t).replace(/;/g, ","); }
 
   function number(m) {
-    return '<div class="mo-number"><b>' + h(pct(m.lead.chance)) + "</b><span>" + h(m.single ? m.lead.question : m.lead.name) + '</span></div><div class="act-track"><i style="width:' + width(m.lead.chance) + '%"></i></div>';
+    return '<div class="mo-number"><b>' + h(pct(m.lead.chance)) + "</b><span>" + h(m.answer || (m.single ? m.lead.question : m.lead.name)) + '</span></div><div class="act-track"><i style="width:' + width(m.lead.chance) + '%"></i></div>';
   }
   function bars(m, mine) {
     return '<div class="act-bars">' + m.outcomes.map(function (o, i) {
@@ -63,12 +63,12 @@ function render(ctx) {
     );
   }
   function settled(m) {
-    return '<div class="mo-settled">' + ctx.icon("check") + "<span><small>Settled " + h(day(m.settled_at)) + "</small><b>" + h(m.result) + "</b></span></div>" + (m.single ? '<p class="act-note">' + h(m.lead.question) + "</p>" : "");
+    return '<div class="mo-settled">' + ctx.icon("check") + "<span><small>Settled " + h(day(m.settled_at)) + "</small><b>" + h(m.result) + "</b></span></div>" + (m.single ? '<p class="act-note">' + h(m.answer || m.lead.question) + "</p>" : "");
   }
   function ask(m, i) {
     var options = m.guess === "pick" ? m.order.map(function (n) { return [String(n), m.outcomes[n].name]; }) : [["yes", "Yes"], ["no", "No"]];
     return (
-      '<p class="act-q">' + h(m.guess === "pick" ? "What do you expect?" : m.lead.question) + '</p><div class="act-choices">' +
+      '<p class="act-q">' + h(m.guess === "pick" ? "What do you expect?" : m.answer ? "Do you expect this: " + m.answer + "?" : m.lead.question) + '</p><div class="act-choices">' +
       options.map(function (o) { return '<button class="act-choice" data-act-ui="g' + i + ":" + o[0] + '">' + h(o[1]) + "</button>"; }).join("") +
       '</div><p class="act-note">Guess first, then see what the market expects. Just for you: your guess stays in this card, and there is nothing to win.</p>'
     );
@@ -85,7 +85,10 @@ function render(ctx) {
       main += '<p class="mo-guess">' + ctx.icon("check") + " Your guess: " + h(said) + (m.guess === "yes_no" && !m.single ? " (" + h(m.lead.name) + ")" : "") + "</p>";
     }
     var when = m.status === "settled" ? "" : m.status === "closed" ? " Trading has closed; the result is not in yet." : " Closes " + h(day(m.closes_at)) + ".";
-    return main + why + button + '<p class="mo-source">' + h(m.source) + ", read " + h(day(m.read_at, true)) + "." + when + "</p>";
+    // The source's page shows the figure, so it waits for the guess.
+    var page = m.url && !guessing ? '<button class="act-link" data-href="' + h(m.url) + '">See the source on ' + h(m.source) + "</button>" : "";
+    var logo = m.logo ? '<span class="mo-logo"><img src="' + h(m.logo) + '" alt="" loading="lazy"></span>' : "";
+    return main + why + button + '<div class="mo-from">' + logo + '<p class="mo-source">' + h(m.source) + ", read " + h(day(m.read_at, true)) + "." + when + "</p>" + page + "</div>";
   }
   function head(m, i) {
     if (m.unavailable) return "No figure now";
@@ -100,7 +103,7 @@ function render(ctx) {
       var title = '<span class="mo-title"><b>' + h(m.title) + "</b>" + (m.subtitle ? "<small>" + h(m.subtitle) + "</small>" : "") + "</span>";
       return (
         '<section class="mo-market' + (on ? " on" : "") + '">' +
-        (list.length === 1 ? '<div class="mo-head">' + title + "</div>" : '<button class="mo-head" aria-expanded="' + on + '" data-act-ui="m:' + (on ? -1 : i) + '">' + title + (on ? "" : '<span class="mo-lead">' + h(head(m, i)) + (m.lead && !m.single && m.status === "open" && !(m.guess && ctx.ui["g" + i] === undefined) ? "<small>" + h(m.lead.name) + "</small>" : "") + "</span>") + "</button>") +
+        (list.length === 1 ? '<div class="mo-head">' + title + "</div>" : '<button class="mo-head" aria-expanded="' + on + '" data-act-ui="m:' + (on ? -1 : i) + '">' + title + (on ? "" : '<span class="mo-lead">' + h(head(m, i)) + (m.lead && (m.answer || !m.single) && m.status === "open" && !(m.guess && ctx.ui["g" + i] === undefined) ? "<small>" + h(m.lead.name) + "</small>" : "") + "</span>") + "</button>") +
         (on ? '<div class="mo-body">' + body(m, i) + "</div>" : "") +
         "</section>"
       );

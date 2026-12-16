@@ -22,6 +22,10 @@ export type SourceMarket = {
   outcomes_total?: number;
   volume: number;
   source: string;
+  /** The market's own page at the source. */
+  url?: string;
+  /** The source's logo, for a black background. BizPlug adds it: an adapter does not send one. */
+  logo?: string;
   read_at: string;
 };
 export type MarketPoint = { at: string; chance: number };
@@ -47,6 +51,8 @@ export type ShownMarket = {
   lead?: { name: string; question: string; chance: number | null };
   /** One answer is in view, so its question can be answered with yes or no. */
   single?: boolean;
+  /** The name of the one answer the business chose of several: what the figure is about. */
+  answer?: string;
   outcomes?: { name: string; chance: number | null; result?: "yes" | "no" }[];
   /** How many answers the source has beside `outcomes`. */
   more?: number;
@@ -58,6 +64,8 @@ export type ShownMarket = {
   /** pick: the places of `outcomes` by name, so the order to choose from does not give the likeliest away. */
   order?: number[];
   source?: string;
+  url?: string;
+  logo?: string;
   read_at?: string;
 };
 
@@ -124,14 +132,26 @@ export function shownMarket(row: MarketRow, m: SourceMarket | null, points: Mark
     closes_at: m.closes_at,
     ...(m.status === "settled" ? { result, settled_at: m.settled_at ?? m.closes_at } : {}),
     ...(lead ? { lead: { name: lead.name, question: lead.question, chance: lead.chance === null ? null : round(lead.chance) } } : {}),
+    ...(one && m.outcomes.length > 1 ? { answer: one.name } : {}),
     ...(single ? { single: true } : { outcomes: some.map(short), more: Math.max(0, (m.outcomes_total ?? m.outcomes.length) - some.length) }),
     ...(display === "spread" ? { bands: m.outcomes.map((o) => ({ name: o.name, chance: round(o.chance ?? 0) })) } : {}),
     ...(display === "trend" ? { trend: points.map((p): [number, number] => [Math.round((now - Date.parse(p.at)) / DAY), round(p.chance)]) } : {}),
     ...(guess ? { guess } : {}),
     ...(guess === "pick" ? { order: some.map((_, i) => i).sort((a, b) => (m.shape === "range" ? a - b : some[a].name.localeCompare(some[b].name))) } : {}),
     source: m.source,
+    ...(m.url ? { url: m.url } : {}),
+    ...(m.logo ? { logo: m.logo } : {}),
     read_at: m.read_at,
   };
+}
+
+/** A market as a card before plugin version 0.148.0 draws it: without the source's logo and page, or the answer's name. */
+export function plainMarket(m: ShownMarket): ShownMarket {
+  const out = { ...m };
+  delete out.url;
+  delete out.logo;
+  delete out.answer;
+  return out;
 }
 
 /** The tool's whole answer. `note` is said with every figure, by the card and by the assistant. */
