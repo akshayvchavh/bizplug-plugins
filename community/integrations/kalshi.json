@@ -10,10 +10,12 @@
   "capabilities": ["search", "market", "history"],
   "base_url": "https://adapters.bizplug.ai/kalshi",
   "jwks_url": "https://adapters.bizplug.ai/kalshi/.well-known/jwks.json",
+  "source_hosts": ["kalshi.com"],
   "connect": { "kind": "none" },
   "pricing": { "model": "free" },
   "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/markets/kalshi",
   "license": "MIT",
+  "logo": "https://www.bizplug.ai/logos/integrations/kalshi.png",
   "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/markets/kalshi/README.md",
   "added": "2026-12-16"
 }
