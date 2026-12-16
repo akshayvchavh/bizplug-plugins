@@ -1,6 +1,6 @@
 # BizPlug Bicycle Shops & Repair
 
-Version 0.141.0. Repair bookings for bicycle shops & repair businesses.
+Version 0.142.0. Repair bookings for bicycle shops & repair businesses.
 
 - Main function: Repair bookings
 - MCP server URL: `https://mcp.bizplug.ai/plugin/bicycle-shops` (streamable HTTP, no sign-in)
@@ -35,6 +35,7 @@ Version 0.141.0. Repair bookings for bicycle shops & repair businesses.
 
 ## Changes
 
+- **0.142.0** (16 December 2026): The area guide's What's on dates start from today, and an end date before the start date is caught before the search.
 - **0.141.0** (16 December 2026): Check availability & book opens the booking screen on the home your guest chose, with its prices for their dates and the request button in view.
 - **0.140.0** (15 December 2026): Activities and games you turn on later open from the card's menu in ChatGPT and Claude without adding the plug-in again.
 - **0.139.0** (15 December 2026): Games: GamezPlug's game kit in the card, and Canyon Glide, a 3D flight through 45 gates.

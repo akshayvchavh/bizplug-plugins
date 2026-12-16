@@ -1520,7 +1520,12 @@ const shortDay = (d) => { const x = String(d || "").split("-"); return x.length 
 function stayQ() {
   const a = (state.data.availability || {}).stay || {};
   const q = a.query || {};
-  if (!state.sq || state.sq.v !== a) state.sq = { v: a, start: q.start || "", end: q.end || "", adults: q.adults || 2, children: q.children || 0, rooms: q.rooms || 1, month: q.month || (a.calendar || {}).month || "" };
+  if (!state.sq || state.sq.v !== a) {
+    // A check-in tapped before moving to another month stays chosen, so a stay can end in the next month.
+    const keep = state.sqKeep && !q.start ? state.sqKeep : "";
+    state.sqKeep = "";
+    state.sq = { v: a, start: q.start || keep, end: q.start ? q.end || "" : "", adults: q.adults || 2, children: q.children || 0, rooms: q.rooms || 1, month: q.month || (a.calendar || {}).month || "" };
+  }
   return state.sq;
 }
 function stayArgsOf(q, over) {
@@ -2339,7 +2344,8 @@ function areaView() {
     '<div class="acts">' + (e.url ? '<button class="btn go" data-href="' + esc(e.url) + '">Its page</button>' : "") + '<button class="btn" data-own="1" data-ask="' + esc("Tell me more about " + e.name + " (" + e.when + (e.place ? ", " + e.place : "") + "): what to expect, tickets and how to get there. Tell me which parts are not from " + possOf(hostName(d)) + " list.") + '">Ask ' + esc(AI()) + "</button></div></div>").join("");
   return top(o ? o.title : "Area guide") + '<div class="cgrid">' + tiles + "</div>" +
     '<div class="bar-top" style="margin-top:16px"><h3 style="font-size:15px">What&rsquo;s on · ' + esc(d.range || "") + "</h3></div>" +
-    '<div class="row">' + field("cstart", "From", { type: "date" }) + field("cend", "To", { type: "date" }) + '</div><div class="actions" style="margin-top:6px"><button class="btn" data-act="cevents">Show events for these dates</button></div>' +
+    // 0.142.0 (areaDateChecks): neither date before today (min on both inputs), and the range is checked before the search.
+    '<div class="row">' + field("cstart", "From", { type: "date", min: d.checkDates ? isoDay(new Date()) : "" }) + field("cend", "To", { type: "date", min: d.checkDates ? isoDay(new Date()) : "" }) + '</div><div class="actions" style="margin-top:6px"><button class="btn" data-act="cevents">Show events for these dates</button></div>' + (d.checkDates ? errLine() : "") +
     '<div class="list" style="margin-top:10px">' + (ev || '<div class="empty">No events listed for these dates.</div>') + "</div>" +
     '<div class="note">As written by ' + esc(hostName(d)) + ".</div>" + (open && wideNow() ? areaSheet(open, d) : "");
 }
@@ -2504,7 +2510,17 @@ function conciergeHandlers(on, app, guard) {
     houseCode = code; state.f.hcode = ""; state.f.hq = "";
     run(tool("house"), houseArgs({}), "");
   });
-  on('[data-act="cevents"]', () => run(tool("area"), clean({ start: v("cstart"), end: v("cend") }), ""));
+  on('[data-act="cevents"]', () => {
+    if ((state.data.area || {}).checkDates) {
+      const today = isoDay(new Date());
+      save();
+      try {
+        need(!v("cstart") || !v("cend") || v("cend") >= v("cstart"), "End date must be after the start date.");
+        need((!v("cstart") || v("cstart") >= today) && (!v("cend") || v("cend") >= today), "Choose dates from today on.");
+      } catch (e) { state.error = e.message; state.retry = null; render(); return; }
+    }
+    run(tool("area"), clean({ start: v("cstart"), end: v("cend") }), "");
+  });
   on("[data-cint]", (b) => { const s = (state.f.cints || "").split(",").filter(Boolean), i = s.indexOf(b.dataset.cint); if (i >= 0) s.splice(i, 1); else s.push(b.dataset.cint); state.f.cints = s.join(","); render(); });
   on("[data-cpace]", (b) => { state.f.cpace = b.dataset.cpace; render(); });
   on("[data-cgo]", (b) => { if (b.dataset.home) state.f.chome = b.dataset.home; state.error = ""; state.view = b.dataset.cgo === "plan" ? "planform" : "matchform"; render(); });
@@ -3907,7 +3923,13 @@ function render() {
   });
   // 0.141.0 (homeFocus): See all homes puts every home back in the list, below the calendar, and shows the list.
   on('[data-act="allhomes"]', () => { state.homePick = ""; render(); const l = document.querySelector(".stay .list"); if (l && l.scrollIntoView) l.scrollIntoView({ block: "start" }); });
-  on("[data-smonth]", (b) => { if (!b.dataset.smonth) return; const q = stayQ(); q.month = b.dataset.smonth; stayAsk({ month: b.dataset.smonth }); });
+  on("[data-smonth]", (b) => {
+    if (!b.dataset.smonth) return;
+    const q = stayQ(); q.month = b.dataset.smonth;
+    // A check-in waiting for its check-out is kept across the month change (stayQ); a whole stay is chosen again.
+    state.sqKeep = q.start && !q.end ? q.start : "";
+    stayAsk({ month: b.dataset.smonth });
+  });
   on("[data-g]", (b) => {
     const q = stayQ(), k = b.dataset.g, pol = (state.data.availability.stay || {}).policies || {};
     const max = { adults: pol.maxAdults || 12, children: pol.maxChildren || 9, rooms: pol.maxRooms || 3 }[k], min = k === "children" ? 0 : 1;
