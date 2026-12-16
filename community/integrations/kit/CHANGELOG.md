@@ -10,6 +10,18 @@ what an adapter built on an older copy has to do. The version is also `KIT_VERSI
   changes in a way an existing adapter would fail; a DRAFT one may, and its entry here says so.
 - Every change to the kit adds to the newest entry, or starts a new one, in the same pull request.
 
+## 0.3.0 (2026-12-16)
+
+**Added**
+
+- DRAFT [`market/1`](contracts/market-1.md) (`createMarketApp`, `readMarketSearch`, `readHistoryQuery`,
+  `src/market.ts`): what a prediction market expects, read only, for the Market outlook activity. Its first adapter is
+  [Kalshi](../markets/kalshi/README.md).
+- `open` in `ContractRoutes` (`src/app.ts`), for a contract over public data that has no connection: every `/v1` call
+  then needs BizPlug's signature, and there is no `/v1/connect`.
+
+**For your adapter:** nothing to do. No other contract changed.
+
 ## 0.2.0 (2026-12-11)
 
 The first version with a number of its own to follow.

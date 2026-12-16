@@ -17,6 +17,7 @@ business sells, not by its software: a salon on any scheduling tool is `appt/1`;
 | [`payment/1`](payment-1.md) ([OpenAPI](payment-1.openapi.json)) | A payment: a page on the business's own payment account, a signed receipt, a refund | None yet: BizPlug does not call it, and the listing check does not accept it | [example/payment.ts](../example/payment.ts) (a stand-in payment system) | none | DRAFT 0.1.0 |
 | [`identity/1`](identity-1.md) ([OpenAPI](identity-1.openapi.json)) | Proof, not a sale: an agent's credential, the person's delegation to it and a fresh presentation, checked against one challenge; or a person's sign-in on a page behind the adapter, with the profile fields asked; a signed result | None yet: BizPlug does not call it, and the listing check does not accept it | [example/identity.ts](../example/identity.ts), [example/identity-signin.ts](../example/identity-signin.ts), [OpenID Connect](../../identity/oidc/) (a stand-in provider only) | none | DRAFT 0.2.0 |
 | [`lead/1`](lead-1.md) ([OpenAPI](lead-1.openapi.json)) | Nothing: a person who asked for something, handed to the business's own system (a CRM, a help desk) as their record with one message, once, with nothing read back | None yet: BizPlug does not call it, and the listing check does not accept it. BizPlug sends requests to some systems itself, by destinations a business sets up in the portal; `lead/1` is for a system it has no destination for | [Twenty](../../mcp-servers/twenty/) (over Twenty's own MCP server; stand-in only), [example/lead.ts](../example/lead.ts) (a stand-in system) | none | DRAFT 0.1.0 |
+| [`market/1`](market-1.md) ([OpenAPI](market-1.openapi.json)) | Nothing: what a prediction market expects, read only, with no connection and no way to trade; no sports, elections or politics | Any: the Market outlook activity a business turns on (from plug-in 0.143.0) | [Kalshi](../../markets/kalshi/) (not listed yet) | none | DRAFT 0.1.0 |
 
 **Reference adapters** are the ones in this repository, each in its industry's folder, all merged. BizPlug runs them at
 `https://adapters.bizplug.ai/<id>`; a listed one has its listing published as `community/integrations/<id>.json` (see
@@ -52,6 +53,7 @@ offer (`placeOnce`, `kit/src/once.ts`). Local times across daylight-saving chang
 | `payment/1` | `src/payment.ts` | `createPaymentApp` | none (a signed receipt) |
 | `identity/1` | `src/identity.ts`, `src/identity-session.ts` | `createIdentityApp` | none (a signed result) |
 | `lead/1` | `src/lead.ts` | `createLeadApp` | none (nothing is priced) |
+| `market/1` | `src/market.ts` | `createMarketApp` | none (nothing is sold) |
 
 **The other side may be an MCP server.** A contract says how BizPlug calls an adapter, not how the adapter reaches the
 business's system. Where that system offers an MCP server instead of a REST API, the adapter calls its tools with the
