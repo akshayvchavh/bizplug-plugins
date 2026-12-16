@@ -28,6 +28,7 @@ A card theme is five colours for a plug-in's card in ChatGPT. A business picks o
 | [`qatar.json`](qatar.json) | Qatar | 1.0.0 | Bart Cant - Rethink Labs |
 | [`south-carolina-beaches.json`](south-carolina-beaches.json) | South Carolina Beaches | 1.0.0 | Bart Cant - Rethink Labs |
 | [`symphonys.json`](symphonys.json) | Symphonys | 1.0.0 | Bart Cant - Rethink Labs |
+| [`urban-living.json`](urban-living.json) | Urban Living | 1.0.0 | Bart Cant - Rethink Labs |
 | [`usa.json`](usa.json) | USA | 1.0.0 | Bart Cant - Rethink Labs |
 
 `check-theme.ts` checks a theme the way BizPlug does: valid colours, a unique id, and readable contrast. `preview.ts` draws it on the real card with the sample businesses.
