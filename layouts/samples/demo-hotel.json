@@ -69,6 +69,7 @@
     "askMore": true,
     "askHint": true,
     "homeFocus": true,
+    "homeCalendars": true,
     "askMoreHint": true,
     "askedNotes": true,
     "askPanel": true,

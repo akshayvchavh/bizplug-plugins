@@ -319,7 +319,7 @@
       "id": "blocked",
       "file": "blocked-dates.csv",
       "title": "Dates not available",
-      "why": "Dates the plugin should not offer for an option.",
+      "why": "Dates the plugin should not offer for an option. With several homes, rooms or vehicles, add the dates of each one: its calendar shows every date not listed here as available.",
       "required": false,
       "maxRows": 2000,
       "columns": [
@@ -345,10 +345,11 @@
           "required": true,
           "type": "date",
           "example": "2026-12-27",
-          "help": "YYYY-MM-DD, the day after the last blocked night or day."
+          "help": "YYYY-MM-DD, the last night or day that is not available (for a stay that ends on 28 December: 2026-12-27)."
         }
       ],
       "collect": [
+        "Give every option its own rows, one row per period: an option without rows shows as available on every date.",
         "Add closures and sold-out periods the owner knows about. This is not a live calendar; BizPlug confirms each request with the business."
       ],
       "engine": true

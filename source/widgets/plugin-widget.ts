@@ -471,7 +471,8 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .cd small{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cd.past,.cd.closed{opacity:.3;cursor:default}
 .cd.soldout{opacity:.45;cursor:default;text-decoration:line-through}
-.cd.in{background:var(--glow);border-color:var(--a2)}
+.cal.hc .cd.soldout{opacity:.5;text-decoration:none;background:var(--line);border-color:transparent;color:var(--muted)}.cal.hc .cd.soldout[data-ends]{cursor:pointer;opacity:.75}
+.cd.in,.cal.hc .cd.in{background:var(--glow);border-color:var(--a2)}
 .cd.start,.cd.end{color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2));border-color:transparent}
 .cd.start small,.cd.end small{color:var(--ink);opacity:.8}
 .cd.blank{visibility:hidden}
@@ -492,6 +493,7 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .room details{margin-top:8px;font-size:12.5px;color:var(--muted)}
 .room details summary{cursor:pointer}
 .room details div{display:flex;justify-content:space-between;padding:2px 0}
+.room details.hcal{color:var(--fg)}.room details.hcal summary{color:var(--muted);margin-bottom:4px}.room details.hcal .cal{display:grid;padding:0}.room details.hcal .calhd{align-items:center}
 .pol{font-size:12.5px;color:var(--muted);margin-top:4px}
 .testtag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;background:#f5b94233;color:#f5b942;vertical-align:middle}
 .about{color:var(--muted);font-size:13.5px;margin-top:8px}
@@ -887,7 +889,8 @@ function mountActivity() {
   }
   if (actMount.el.parentNode !== host) host.appendChild(actMount.el);
 }
-function openLink(href) {
+// back (0.150.0): the page leads back here, so ChatGPT may add the conversation's address to it (stay-return.ts).
+function openLink(href, back) {
   if (!href) return;
   if (/^mailto:/i.test(href)) {
     const m = href.slice(7).split("?");
@@ -895,7 +898,7 @@ function openLink(href) {
     const subject = new URLSearchParams(m[1] || "").get("subject") || "";
     href = MAIL_PAGE + "#to=" + encodeURIComponent(to) + (subject ? "&subject=" + encodeURIComponent(subject) : "");
   }
-  if (oa() && oa().openExternal) oa().openExternal({ href, redirectUrl: false });
+  if (oa() && oa().openExternal) oa().openExternal(back ? { href } : { href, redirectUrl: false });
   else window.open(href, "_blank", "noopener");
 }
 // 0.67.0: a tool that sends the customer's details takes a required confirmed. The card's first call is the preview,
@@ -1667,11 +1670,35 @@ function stayWords(sp) {
   if (p().homeWords) return { title: "Book your stay", pick: ["Tap your check-in day.", "Now tap your check-out day."], unit: "night", units: "nights", per: "avg per night", list: plural(noun), breakdown: "Night by night", none: "Nothing is free on every night for your party. Try other dates." };
   return { title: "Book your stay", pick: ["Tap your check-in day.", "Now tap your check-out day."], unit: "night", units: "nights", per: "avg per night", list: "Rooms", breakdown: "Night by night", none: "No room is free on every night for your party. Try other dates." };
 }
+// ---- 0.150.0 (homeCalendars): one calendar of all the homes, then each free home with its own ----
+// stay.homes holds one row per home: for every day of the month shown, its price ("" when free without one), null when
+// it is not free. Missing when the booking page could not say: then only the calendar of them all shows.
+const homeCal = (s) => Boolean(p().homeCalendars && p().homeWords && (s.span || "nights") === "nights");
+// The days of the month for one home (or all): a day can end the stay when a home is free on every night before it.
+function homeDays(s, id) {
+  const q = stayQ(), days = (s.calendar || {}).days || [], list = (s.homes || []).filter((h) => !id || h.id === id);
+  const open = (h, i) => (h ? h.free[i] !== null && h.free[i] !== undefined : days[i].state === "open");
+  return days.map((d, i) => {
+    const own = id ? list[0] : null, free = open(own, i) && d.state !== "past" && d.state !== "closed";
+    const ends = Boolean(q.start && !q.end && d.date > q.start) && (list.length ? list : [null]).some((h) => days.every((x, j) => j >= i || x.date < q.start || open(h, j)));
+    return { date: d.date, state: d.state === "past" || d.state === "closed" ? d.state : free ? "open" : "soldout", from: free ? (own ? own.free[i] : d.from) : "", ends };
+  });
+}
+function homeGrid(s, id) {
+  const q = stayQ(), cal = s.calendar || {}, days = homeDays(s, id), first = days.length ? new Date(days[0].date + "T00:00:00Z").getUTCDay() : 0;
+  const nav = (m, sign, label) => '<button class="calnav" data-smonth="' + esc(m || "") + '" data-shome="' + esc(id) + '"' + (m ? "" : " disabled") + ' aria-label="' + label + '">' + sign + "</button>";
+  return '<div class="calhd">' + nav(cal.prev, "‹", "Previous month") + "<b>" + esc(monthName(cal.month)) + "</b>" + nav(cal.next, "›", "Next month") + '</div><div class="cal hc">' +
+    DOW.map((d) => '<span class="dw">' + d + "</span>").join("") + Array.from({ length: first }, () => '<span class="cd blank"></span>').join("") +
+    days.map((d) => {
+      const cls = ["cd", d.state, d.date === q.start ? "start" : "", d.date === q.end ? "end" : "", q.start && q.end && d.date > q.start && d.date < q.end ? "in" : ""].join(" ");
+      return '<button class="' + cls + '" data-sday="' + esc(d.date) + '" data-shome="' + esc(id) + '"' + (d.ends ? ' data-ends="1"' : "") + (d.state === "open" || d.ends ? "" : " disabled") + "><b>" + Number(d.date.slice(8)) + "</b>" + (d.state === "open" && d.from ? "<small>" + esc(String(d.from).replace(/\.00$/, "")) + "</small>" : d.state === "soldout" ? "<small>Full</small>" : "") + "</button>";
+    }).join("") + "</div>";
+}
 function stayScreen() {
   const s = state.data.availability.stay, q = stayQ(), pol = s.policies || {}, cal = s.calendar || { days: [] };
   const lookup = opt("lookup"), request = opt("request");
   const sp = s.span || "nights", w = stayWords(sp);
-  const homes = Boolean(p().homeWords);
+  const homes = Boolean(p().homeWords), hc = homeCal(s);
   const intro = '<div class="sum"><div><b>' + esc(w.title) + "</b><span>" + (pol.ratePlan ? esc(pol.ratePlan) + " · " : "") + esc(pol.tax || "") +
     (s.checkout && s.checkout.testMode ? '<span class="testtag">' + esc(s.checkout.label) + " TEST</span>" : "") + "</span></div></div>";
   // Calendar: the first tap is check-in, the next one after it check-out.
@@ -1685,7 +1712,7 @@ function stayScreen() {
     }).join("");
   const n = s.query && s.query.nights;
   const pickNote = !q.start ? w.pick[0] : sp === "single" ? shortDay(q.start) : !q.end ? (sp === "nights" ? "Check-in " : "From ") + shortDay(q.start) + ". " + w.pick[1] : shortDay(q.start) + " to " + shortDay(q.end) + (n ? " · " + n + " " + (n === 1 ? w.unit : w.units) : "");
-  const calendar = "<h4>Dates</h4>" + '<div class="calhd"><button class="calnav" data-smonth="' + esc(cal.prev || "") + '"' + (cal.prev ? "" : " disabled") + ' aria-label="Previous month">‹</button><b>' + esc(monthName(cal.month)) +
+  const plainCalendar = () => "<h4>Dates</h4>" + '<div class="calhd"><button class="calnav" data-smonth="' + esc(cal.prev || "") + '"' + (cal.prev ? "" : " disabled") + ' aria-label="Previous month">‹</button><b>' + esc(monthName(cal.month)) +
     '</b><button class="calnav" data-smonth="' + esc(cal.next || "") + '"' + (cal.next ? "" : " disabled") + ' aria-label="Next month">›</button></div><div class="cal">' + cells + '</div><div class="note">' + esc(pickNote) + "</div>" + (trip1() && q.start ? '<div class="actions"><button class="link" data-act="cleardates">Clear dates</button></div>' : "");
   const stepper = (key, label, n, min, max) => '<div class="guest"><span>' + label + '</span><div class="qty"><button class="step" data-g="' + key + '" data-by="-1"' + (n <= min ? " disabled" : "") + ' aria-label="Fewer ' + label.toLowerCase() + '">−</button><span>' + n + '</span><button class="step" data-g="' + key + '" data-by="1"' + (n >= max ? " disabled" : "") + ' aria-label="More ' + label.toLowerCase() + '">+</button></div></div>';
   const party = trip1() ? "<h4>Guests</h4>" + guestPicker() : sp === "days" ? "<h4>People</h4>" + stepper("adults", "People", q.adults, 1, pol.maxAdults || 12)
@@ -1695,29 +1722,43 @@ function stayScreen() {
   const asked = q.start && q.end && s.query && s.query.start === q.start && s.query.end === q.end;
   // 0.141.0 (homeFocus): the home chosen with Check availability & book shows alone, above the calendar, with its
   // night-by-night price open and a way back to every home. One that is not free for these dates leaves the full list.
+  // 0.150.0 (homeCalendars): before the dates are chosen, the calendar of every home, or of the one home picked in the
+  // listings. Once homes are free for the dates, each shows its own calendar and the first one makes way for them.
+  const own = hc && state.homePick ? (s.homes || []).filter((h) => h.id === state.homePick)[0] : null;
+  const listed = hc && asked && !s.problem && !s.dogsTaken && s.rooms.length > 0;
+  const calendar = !hc ? plainCalendar()
+    : listed ? '<div class="sum"><div><b>' + esc(shortDay(q.start) + " – " + shortDay(q.end)) + "</b><span>" + n + " " + esc(tr(n === 1 ? "night" : "nights")) + '</span></div><button class="btn" style="margin-left:auto" data-act="newdates">Change dates</button></div>'
+    : "<h4>Dates</h4>" + homeGrid(s, own && !asked ? own.id : "") + '<div class="note"><span>' + esc(pickNote) + "</span>" + (!own || asked ? "<br><span>A day is open when at least one home is free.</span>" : "") + "</div>" +
+      (q.start || own ? '<div class="actions">' + (q.start ? '<button class="link" data-act="newdates">Clear dates</button>' : "") + (own && !asked ? '<button class="link" data-act="everyhome">See all homes</button>' : "") + "</div>" : "");
   const focus = p().homeFocus && asked && !s.problem && state.homePick ? s.rooms.filter((r) => r.id === state.homePick)[0] : null;
+  const shown = focus ? [focus] : (trip1() ? sortHomes(s.rooms) : s.rooms.slice()).sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick));
   if (asked) {
     if (s.dogsTaken) rooms = dogsBox(s.dogsTaken);
     else if (s.problem) rooms = '<div class="empty">' + esc(s.problem) + "</div>";
     else if (!s.rooms.length) rooms = '<div class="empty">' + esc(w.none) + "</div>";
-    else rooms = '<div class="list">' + (focus ? [focus] : (trip1() ? sortHomes(s.rooms) : s.rooms.slice()).sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick))).map((r) => {
-      const label = s.book === "pay" ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
+    else rooms = '<div class="list">' + shown.map((r) => {
+      const label = s.book === "pay" || s.payHere ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
       // 0.105.0: the business's own booking site, opened for this home and these dates; nothing is sent from the card.
       const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(r.bookUrl) + '">' + esc(label) + "</button>" : "")
         : s.book === "request" ? '<button class="btn go" data-pick-stay="' + esc(r.id) + '" data-name="' + esc(r.name) + '" data-total="' + esc(r.total) + '">' + esc(label) + "</button>"
         : '<button class="' + (s.book === "whatsapp" ? "btn wa" : "btn go") + '" data-book-room="' + esc(r.id) + '" data-name="' + esc(r.name) + '"' + (state.busy ? " disabled" : "") + ">" + (s.book === "whatsapp" ? icon("whatsapp") : "") + esc(label) + "</button>";
       const chips = [r.view ? r.view + " view" : "", r.bed, r.max ? "Up to " + r.max + " people" : ""].filter(Boolean).map((c) => '<span class="chip">' + esc(c) + "</span>").join("") +
-        (r.left != null && r.left <= 3 ? '<span class="chip left">Only ' + r.left + " left</span>" : "") + (r.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
+        (r.left != null && r.left <= 3 && !hc ? '<span class="chip left">Only ' + r.left + " left</span>" : "") + (r.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
       const nights = w.breakdown && r.nightly && r.nightly.length > 1 ? "<details" + (focus ? " open" : "") + "><summary>" + esc(w.breakdown) + "</summary>" + r.nightly.map((n) => "<div><span>" + esc(shortDay(n.date)) + "</span><span>" + esc(n.rate) + "</span></div>").join("") + "</details>" : "";
+      // 0.150.0 (homeCalendars): the home's own month, at its own prices, open on the first home; a booking that could
+      // not be made says so on the home it was for.
+      const month = hc && (s.homes || []).some((h) => h.id === r.id) ? '<details class="hcal"' + (focus || r === shown[0] ? " open" : "") + "><summary>Calendar and prices</summary>" + homeGrid(s, r.id) + "</details>" : "";
+      const failed = hc && state.error && state.bookTry === r.id ? errLine() : "";
       // 0.106.0 (stayPictures): the home's or room's own picture on top; one that fails to load is taken away.
       const pic = r.image && /^https:\/\//.test(r.image) ? r.image : "";
       return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + (trip1() && !focus && s.rooms.length > 1 && r.id === s.rooms[0].id ? '<span class="bfit">Best fit</span>' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
-        (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
+        (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + month + failed + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
     }).join("") + "</div>" + (focus ? '<div class="actions" style="margin-top:10px"><button class="link" data-act="allhomes">See all homes</button></div>' : "");
     const out = focus ? "" : [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : "", s.noDogs && s.noDogs.length ? fill("Not listed as taking dogs: {names}.", { names: s.noDogs.join(", ") }) : ""].filter(Boolean).join(" ");
     rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + (trip1() && !focus && !s.problem && s.rooms.length > 1 ? sortChips() : "") + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
   }
-  const how = s.book === "pay" ? "Book & pay opens " + (s.checkout ? s.checkout.label : "the hotel") + "'s secure page; the room is held for 30 minutes while you pay. Card details are never entered here."
+  const how = s.book === "pay" ? "Book & pay opens " + (s.checkout ? s.checkout.label : "the hotel") + "'s secure page; the " + (homes && hc ? "dates are" : "room is") + " held for 30 minutes while you pay. Card details are never entered here."
+    : s.payHere ? "Book & pay asks for your name and email, then opens a secure Stripe page. The dates are held for 30 minutes while you pay."
     : s.book === "site" ? "Book online opens " + (p().businessName || "the business") + "'s own booking site with your dates. You book and pay there; the price on that site is the price, and nothing is booked or paid here."
     : s.book === "whatsapp" ? (sp === "nights" && !s.chat && !s.rooms.some((r) => r.per) ? "Book on WhatsApp opens the hotel's concierge with your visit code; nothing is booked until you pay there." : "Book on WhatsApp opens a chat with " + (p().businessName || "the business") + "; nothing is booked or paid until it is confirmed there.")
     : (sp === "nights" && !homes ? "The hotel" : (p().businessName || "The business")) + " confirms your request by email; nothing is held or charged here." + (sp !== "nights" ? " Prices can differ by day." : "");
@@ -1725,7 +1766,14 @@ function stayScreen() {
   const concierge = s.concierge ? '<div class="actions" style="margin-top:12px"><button class="btn wa" data-href="' + esc(s.concierge) + '">' + icon("whatsapp") + "Questions? Chat with the concierge</button></div>" : "";
   // 0.121.0: the home chosen in All property listings, named above the calendar.
   const picked = (p().homeList || []).filter((h) => h.id === state.homePick)[0];
-  const chosen = picked && !focus ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
+  const missed = hc && listed && picked && !focus && !s.rooms.some((r) => r.id === picked.id);
+  const chosen = missed ? '<div class="note">' + esc(fill("{home} is not free on every night you chose.", { home: picked.name })) + "</div>"
+    : picked && !focus && !(hc && asked) ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
+  if (hc) {
+    const top1 = state.error && shown.some((r) => r.id === state.bookTry) && listed ? "" : errLine();
+    return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + (missed ? "" : chosen) + calendar + (missed ? chosen : "") + (state.busy ? '<div class="note">Checking availability and prices…</div>' : "") + top1 +
+      (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + rooms + party + policies + concierge + "</div>";
+  }
   return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + party + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + (focus ? "" : rooms) + policies + concierge + "</div>";
 }
 function availabilityView() {
@@ -2734,7 +2782,7 @@ function tripRequestView() {
     box("name", "Full name", { auto: "name" }) + box("email", "Email", { type: "email", auto: "email" }) + box("phone", "Phone or WhatsApp", { type: "tel", auto: "tel", optional: true, placeholder: "+1 555 010 1234" }) + box("arrival", "Arrival time", { optional: true, placeholder: "e.g. 6 pm" }) + box("notes", "Anything else?", { optional: true, area: true }) +
     (plan ? '<label class="check"><input type="checkbox" data-share' + (state.f.share === "no" ? "" : " checked") + "> <span>" + esc(fill("Share my plan and saved picks with the {host}", W())) + '</span></label><details class="note" style="margin:0"><summary>See what is shared</summary><div style="white-space:pre-line">' + esc(plan) + "</div></details>" : "") +
     (trailLines().length ? '<div class="sum trail"><div><b>Sent with your request</b>' + trailLines().map((l) => "<span>" + esc(l) + "</span>").join("") + '<button class="link" data-act="notrail">Leave these out</button></div></div>' : "") + errLine() +
-    '<div class="actions">' + primary("Send request", "trsend") + '<button class="btn" data-act="unpick">Back</button></div><div class="note">The business confirms every request itself. Nothing is booked, held or charged here.</div></div>';
+    '<div class="actions">' + primary("Send request", "trsend") + '<button class="btn" data-act="unpick">Back</button></div><div class="note">' + (((state.data.availability || {}).stay || {}).payHere ? "Next, you pay on a secure Stripe page. The dates are held for 30 minutes while you pay." : "The business confirms every request itself. Nothing is booked, held or charged here.") + "</div></div>";
 }
 function sendTrip() {
   const e = {}, ph = v("phone");
@@ -2751,7 +2799,7 @@ function tripSentView() {
   const s = state.data.sent, box = payBox(s), others = box ? (s.links || []).filter((l) => !s.pay || l.href !== s.pay.url) : s.links;
   state.sentRef = s.reference;
   return '<div class="sent"><b>' + esc(s.title || "Request sent") + '</b><div class="qty" style="margin:6px 0"><span>Reference</span> <strong>' + esc(s.reference) + '</strong> <button class="btn" data-copy="' + esc(s.reference) + '">' + (state.copied === s.reference ? "✓ Copied" : "Copy") + "</button></div>" + (s.lines || []).map((l) => "<p>" + esc(l) + "</p>").join("") +
-    '<div class="qlabel" style="margin-top:10px">What happens next</div><p>' + esc(s.note) + "</p><p>Keep the reference to check your booking request here.</p></div>" + box +
+    '<div class="qlabel" style="margin-top:10px">What happens next</div><p>' + esc(s.note) + "</p><p>Keep the reference to check your booking request here.</p></div>" + box + errLine() +
     '<div class="actions" style="margin-top:12px">' + (opt("status") ? '<button class="btn go" data-refstatus="' + esc(s.reference) + '">Check booking status</button>' : "") + (s.whatsapp ? '<button class="btn wa" data-href="' + esc(s.whatsapp) + '">' + icon("whatsapp") + "Message on WhatsApp</button>" : "") + linkButtons(others) + contactButton() + '<button class="btn" data-view="menu">← Menu</button></div>';
 }
 function copyText(t) {
@@ -3531,7 +3579,7 @@ function payBox(s) {
   if (!pay || !/^https:\/\//.test(pay.url)) return "";
   state.payRef = s.reference;
   return '<div class="pay"><div class="amt"><div><span>To pay' + (pay.testMode ? '<span class="tag">TEST</span>' : "") + "</span><b>" + esc(pay.total) + "</b></div><span>" + esc(pay.provider) + " checkout</span></div>" +
-    '<div class="actions"><button class="primary" data-href="' + esc(pay.url) + '">Pay now</button>' + (opt("status") && !pay.door ? '<button class="btn" data-act="paid">I\u2019ve paid</button>' : "") + "</div>" +
+    '<div class="actions"><button class="primary" data-href="' + esc(pay.url) + '"' + (pay.back ? ' data-back="1"' : "") + '>Pay now</button>' + (opt("status") && !pay.door ? '<button class="btn" data-act="paid">I\u2019ve paid</button>' : "") + "</div>" +
     "<p>You pay on " + esc(pay.provider) + "\u2019s page, in the business\u2019s name. Card details are never entered in the chat." + (pay.testMode ? " Test mode: no real money; use the test card 4242 4242 4242 4242." : "") + " The page stays open for 30 minutes.</p></div>";
 }
 function sentView() {
@@ -4138,7 +4186,7 @@ function render() {
   });
   const layFilter = app.querySelector(".lay input[data-lay-filter]");
   if (layFilter) wireLayoutFilter(layFilter.closest(".lay"), layFilter);
-  on("[data-href]", (b) => openLink(b.dataset.href));
+  on("[data-href]", (b) => openLink(b.dataset.href, b.dataset.back === "1"));
   // 0.134.0 (tourPopup): the tour opens over the card, and follows the card when the host changes its size.
   on("[data-tour]", (b) => openTour(b.dataset.tour, b.dataset.name || "", b));
   placeTour();
@@ -4240,13 +4288,23 @@ function render() {
     const sp = staySpan();
     // 0.29.0: one date is asked at once; by the day the last day may be the first.
     if (sp === "single") { q.start = d; q.end = d; stayAsk(); return; }
+    // 0.150.0 (homeCalendars): a day on one home's calendar is for that home; a stay ends only where it stays free.
+    if (homeCal((state.data.availability || {}).stay || {})) {
+      if (b.dataset.shome) state.homePick = b.dataset.shome;
+      if (b.dataset.ends) { q.end = d; stayAsk(); return; }
+      q.start = d; q.end = ""; render(); return;
+    }
     if (q.start && !q.end && (sp === "days" ? d >= q.start : d > q.start)) { q.end = d; stayAsk(); return; }
     q.start = d; q.end = ""; render();
   });
   // 0.141.0 (homeFocus): See all homes puts every home back in the list, below the calendar, and shows the list.
   on('[data-act="allhomes"]', () => { state.homePick = ""; render(); const l = document.querySelector(".stay .list"); if (l && l.scrollIntoView) l.scrollIntoView({ block: "start" }); });
+  // 0.150.0 (homeCalendars): other dates, and from one home's calendar back to the one of them all.
+  on('[data-act="newdates"]', () => { const q = stayQ(); q.start = ""; q.end = ""; state.sqKeep = ""; state.f.start = ""; state.f.end = ""; state.homePick = ""; state.error = ""; save(); render(); });
+  on('[data-act="everyhome"]', () => { state.homePick = ""; render(); });
   on("[data-smonth]", (b) => {
     if (!b.dataset.smonth) return;
+    if (b.dataset.shome) state.homePick = b.dataset.shome;
     const q = stayQ(); q.month = b.dataset.smonth;
     // A check-in waiting for its check-out is kept across the month change (stayQ); a whole stay is chosen again.
     state.sqKeep = q.start && !q.end ? q.start : "";
@@ -4262,6 +4320,7 @@ function render() {
   });
   on("[data-book-room]", (b) => {
     const q = stayQ(), r = opt("request");
+    state.bookTry = b.dataset.bookRoom;
     run(r && r.tool, clean({ option: b.dataset.bookRoom, start: q.start, end: q.end, adults: q.adults, children: q.children, rooms: q.rooms, guests: q.adults + q.children }),
       "Book the " + b.dataset.name + " from " + q.start + " to " + q.end + " for " + q.adults + " adults" + (q.children ? " and " + q.children + " children" : "") + (q.rooms > 1 ? ", " + q.rooms + " rooms" : "") + ".");
   });

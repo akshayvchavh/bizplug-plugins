@@ -64,15 +64,16 @@ How to collect it:
 2. Use the rate customers see before discounts. Note in faqs.csv whether taxes and fees are included.
 
 ### blocked-dates.csv (optional, up to 2000 rows)
-Dates the plugin should not offer for an option.
+Dates the plugin should not offer for an option. With several homes, rooms or vehicles, add the dates of each one: its calendar shows every date not listed here as available.
 
 Columns (first row of the file, exactly these names):
 - `id` (required): Option id, text. An id from inventory.csv. Example: full-day-package
 - `start` (required): From, date. YYYY-MM-DD. Example: 2026-12-24
-- `end` (required): To, date. YYYY-MM-DD, the day after the last blocked night or day. Example: 2026-12-27
+- `end` (required): To, date. YYYY-MM-DD, the last night or day that is not available (for a stay that ends on 28 December: 2026-12-27). Example: 2026-12-27
 
 How to collect it:
-1. Add closures and sold-out periods the owner knows about. This is not a live calendar; BizPlug confirms each request with the business.
+1. Give every option its own rows, one row per period: an option without rows shows as available on every date.
+2. Add closures and sold-out periods the owner knows about. This is not a live calendar; BizPlug confirms each request with the business.
 
 ### rates.csv (optional, up to 2000 rows)
 Seasons and holidays with their own rate (from plugin version 0.29.0). A date range here wins over the weekday rates and the standard rate.

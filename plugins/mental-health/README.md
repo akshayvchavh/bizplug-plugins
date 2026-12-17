@@ -1,6 +1,6 @@
 # BizPlug Mental Health & Therapy
 
-Version 0.149.0. Request an intake or session for mental health & therapy businesses.
+Version 0.150.0. Request an intake or session for mental health & therapy businesses.
 
 - Main function: Request an intake or session
 - MCP server URL: `https://mcp.bizplug.ai/plugin/mental-health` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.149.0. Request an intake or session for mental health & therapy busine
 
 ## Changes
 
+- **0.150.0** (16 December 2026): Vacation rentals: one calendar for all your homes, then each free home with its own calendar, prices and booking button.
 - **0.149.0** (16 December 2026): Vacation rentals: one guest picker, a plan made from the home your guest chose, homes by best fit, and a fuller booking request.
 - **0.148.0** (16 December 2026): Market outlook shows the source's logo and links to each market's page there.
 - **0.147.0** (16 December 2026): Scrolling icons and a presentation on your card's menu: turn your buttons or your partners' logos into a moving row, and upload a PDF to show as slides on the full screen.
