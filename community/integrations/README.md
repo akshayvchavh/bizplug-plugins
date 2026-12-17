@@ -20,7 +20,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
 | [kit/CHANGELOG.md](kit/CHANGELOG.md), [kit/COMPATIBILITY.md](kit/COMPATIBILITY.md) | The kit's version and what changed in it; which plugin version calls which contract. |
 | [mcp-servers/](mcp-servers/README.md) | For a business system that is reached by an MCP server instead of a REST API (a support desk, a CRM, a parcel tracker), whatever the industry: the rules for such an adapter and the MCP servers worth one. One adapter is in it, not listed: [mcp-servers/shopify-storefront/](mcp-servers/shopify-storefront/README.md), over a Shopify store's own MCP endpoint (`order/1`, a checkout link), which ran against Shopify's demo store. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [hospitality/channex/](hospitality/channex/README.md), [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [startup-ecosystem/pitchbook/](startup-ecosystem/pitchbook/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [hospitality/channex/](hospitality/channex/README.md), [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
@@ -1383,38 +1383,6 @@ Not listed yet: it cannot be connected in the portal. Code and details: [startup
 - No member directory. A registration look-up needs the event (its ID or link) and the email the person registered with, and answers only the registration's state.
 - Someone already on the guest list is never added again. A seat request cannot be withdrawn through the plugin, and the person's message is not passed on: Luma's API has no field for it.
 - The adapter is a DRAFT and has not been run against a real Luma calendar yet: every test runs against a stand-in built from Luma's API reference.
-
-#### PitchBook
-
-Not listed yet: it cannot be connected in the portal. Code and details: [startup-ecosystem/pitchbook/](startup-ecosystem/pitchbook/README.md).
-
-**You need**
-
-- A PitchBook **API** contract with credits. It is separate from a PitchBook login, and not free.
-- PitchBook's agreement that you may show its data to the public: your plugin does.
-
-**In PitchBook**
-
-1. Ask your account manager for your API key, and whether your contract allows public display.
-2. Note the PitchBook IDs or websites of the startups you list.
-
-**In the BizPlug portal**
-
-1. **PitchBook API key** and **Directory name** (required).
-2. **Startups you list** (required): PitchBook IDs or websites, separated by commas, at most 60.
-3. **What to show** (required): the profile only, or the profile and funding (total raised and the last completed round).
-4. **May you show this data to the public?** (required): without a yes nothing is connected.
-5. **Website (optional)**: your directory's https site.
-6. Press **Connect**. The adapter finds every startup in PitchBook, and names the ones it cannot.
-
-**How requests arrive:** Not through PitchBook. Your plugin sends them to you by email, as before.
-
-**Good to know**
-
-- Only the startups you name are shown or searched, never the rest of PitchBook.
-- Connected, it takes the place of the list published in the portal when people search your startups: its emails, phone numbers and cohorts are then not shown. A shortlist for a thesis still reads the published list.
-- Reading a startup costs credits. A long list fills in over several minutes the first time: PitchBook limits the credits a minute.
-- The adapter is a DRAFT and has not been run with a real PitchBook key yet: every test runs against a stand-in built from PitchBook's API reference.
 
 #### Glue Up
 
