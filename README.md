@@ -40,6 +40,7 @@ Prefer not to write the file? Describe the industry in the [Propose a new indust
 - Industry plugins, and how to propose a new industry: [INDUSTRIES.md](INDUSTRIES.md)
 - Every tool with its inputs, and how to call a plugin yourself: [TOOLS.md](TOOLS.md) ([tools.json](tools.json))
 - Card themes, and how to propose one: [THEMES.md](THEMES.md)
+- Booking systems: how a booking page's links are written, and how to add a system: [booking-systems/README.md](booking-systems/README.md)
 - Menu layouts, with desktop and mobile pictures, and how to code one: [LAYOUTS.md](LAYOUTS.md)
 - Activities and games in the card (a poll, a scored check, clips, a timed build; games: Firefly Maze, Cargo Drop, Comet Watch, Property Ladder, Canyon Glide) and the kit to build your own. Hosted plugins run BizPlug's own; contributions are welcome: [ACTIVITIES.md](ACTIVITIES.md)
 - Contribute a plugin, a theme, a layout or an industry: [Contribute](#contribute-plugins-themes-layouts-and-industries)
@@ -104,6 +105,7 @@ source/
   plugin-versions.ts           every plugin version and what changed in it
   widgets/plugin-widget.ts     the card a plugin shows in ChatGPT
   card-themes.ts               the card's colour themes a business can pick, and their checks
+  booking-systems.ts           how each booking system writes its booking links, their checks and the link maker
 ```
 
 ## Try a plugin in ChatGPT
@@ -164,10 +166,11 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plugin. Questions: info@bizplug.ai.
 
-## Version 0.150.0
+## Version 0.151.0
 
 All 94 plugins share one version. What changed in each:
 
+- **0.151.0** (17 December 2026): Booking sites: pick your booking system, give each home's id, and guests choose add-ons before they book online.
 - **0.150.0** (16 December 2026): Vacation rentals: one calendar for all your homes, then each free home with its own calendar, prices and booking button.
 - **0.149.0** (16 December 2026): Vacation rentals: one guest picker, a plan made from the home your guest chose, homes by best fit, and a fuller booking request.
 - **0.148.0** (16 December 2026): Market outlook shows the source's logo and links to each market's page there.

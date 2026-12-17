@@ -1,0 +1,26 @@
+name: Check booking systems
+
+on:
+  pull_request:
+    paths: ["booking-systems/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every booking system file the pull request adds or changes
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'booking-systems/*.json')
+          if [ -z "$files" ]; then echo "No booking system files changed."; exit 0; fi
+          other=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v '^booking-systems/[a-z0-9-]*\.json$' || true)
+          if [ -n "$other" ]; then echo "A booking system pull request changes only files in booking-systems/. Also changed:"; echo "$other"; exit 1; fi
+          for f in $files; do npx --yes tsx booking-systems/check-booking-system.ts "$f"; done

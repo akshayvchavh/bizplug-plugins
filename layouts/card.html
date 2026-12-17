@@ -352,7 +352,7 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .room details{margin-top:8px;font-size:12.5px;color:var(--muted)}
 .room details summary{cursor:pointer}
 .room details div{display:flex;justify-content:space-between;padding:2px 0}
-.room details.hcal{color:var(--fg)}.room details.hcal summary{color:var(--muted);margin-bottom:4px}.room details.hcal .cal{display:grid;padding:0}.room details.hcal .calhd{align-items:center}
+.room .addons{margin:10px 0 4px;border-top:1px solid var(--line)}.room .addons .ah{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 0 2px}.room .addons .arow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}.room .addons .arow span{display:block;font-size:12px;color:var(--muted)}.room .addons .qty{margin:0}.room .addons .btn.on{border-color:var(--a1);color:var(--fg)}.room .addons .an{font-size:13px;color:var(--muted);white-space:nowrap}.room details.hcal{color:var(--fg)}.room details.hcal summary{color:var(--muted);margin-bottom:4px}.room details.hcal .cal{display:grid;padding:0}.room details.hcal .calhd{align-items:center}
 .pol{font-size:12.5px;color:var(--muted);margin-top:4px}
 .testtag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;background:#f5b94233;color:#f5b942;vertical-align:middle}
 .about{color:var(--muted);font-size:13.5px;margin-top:8px}
@@ -6855,7 +6855,7 @@ function stayScreen() {
     else rooms = '<div class="list">' + shown.map((r) => {
       const label = s.book === "pay" || s.payHere ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
       // 0.105.0: the business's own booking site, opened for this home and these dates; nothing is sent from the card.
-      const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(r.bookUrl) + '">' + esc(label) + "</button>" : "")
+      const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(addonHref(r)) + '">' + esc(label) + "</button>" : "")
         : s.book === "request" ? '<button class="btn go" data-pick-stay="' + esc(r.id) + '" data-name="' + esc(r.name) + '" data-total="' + esc(r.total) + '">' + esc(label) + "</button>"
         : '<button class="' + (s.book === "whatsapp" ? "btn wa" : "btn go") + '" data-book-room="' + esc(r.id) + '" data-name="' + esc(r.name) + '"' + (state.busy ? " disabled" : "") + ">" + (s.book === "whatsapp" ? icon("whatsapp") : "") + esc(label) + "</button>";
       const chips = [r.view ? r.view + " view" : "", r.bed, r.max ? "Up to " + r.max + " people" : ""].filter(Boolean).map((c) => '<span class="chip">' + esc(c) + "</span>").join("") +
@@ -6868,14 +6868,14 @@ function stayScreen() {
       // 0.106.0 (stayPictures): the home's or room's own picture on top; one that fails to load is taken away.
       const pic = r.image && /^https:\/\//.test(r.image) ? r.image : "";
       return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + (trip1() && !focus && s.rooms.length > 1 && r.id === s.rooms[0].id ? '<span class="bfit">Best fit</span>' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
-        (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + month + failed + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
+        (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + month + (s.book === "site" ? addonBox(r) : "") + failed + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
     }).join("") + "</div>" + (focus ? '<div class="actions" style="margin-top:10px"><button class="link" data-act="allhomes">See all homes</button></div>' : "");
     const out = focus ? "" : [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : "", s.noDogs && s.noDogs.length ? fill("Not listed as taking dogs: {names}.", { names: s.noDogs.join(", ") }) : ""].filter(Boolean).join(" ");
     rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + (trip1() && !focus && !s.problem && s.rooms.length > 1 ? sortChips() : "") + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
   }
   const how = s.book === "pay" ? "Book & pay opens " + (s.checkout ? s.checkout.label : "the hotel") + "'s secure page; the " + (homes && hc ? "dates are" : "room is") + " held for 30 minutes while you pay. Card details are never entered here."
     : s.payHere ? "Book & pay asks for your name and email, then opens a secure Stripe page. The dates are held for 30 minutes while you pay."
-    : s.book === "site" ? "Book online opens " + (p().businessName || "the business") + "'s own booking site with your dates. You book and pay there; the price on that site is the price, and nothing is booked or paid here."
+    : s.book === "site" ? "Book online opens " + (p().businessName || "the business") + "'s own booking site with your dates" + ((s.rooms || []).some((r) => r.bookAddons) ? " and the add-ons you chose" : "") + ". You book and pay there; the price on that site is the price, and nothing is booked or paid here."
     : s.book === "whatsapp" ? (sp === "nights" && !s.chat && !s.rooms.some((r) => r.per) ? "Book on WhatsApp opens the hotel's concierge with your visit code; nothing is booked until you pay there." : "Book on WhatsApp opens a chat with " + (p().businessName || "the business") + "; nothing is booked or paid until it is confirmed there.")
     : (sp === "nights" && !homes ? "The hotel" : (p().businessName || "The business")) + " confirms your request by email; nothing is held or charged here." + (sp !== "nights" ? " Prices can differ by day." : "");
   const policies = '<div class="pol">' + (pol.checkIn ? "Check-in from " + esc(pol.checkIn) + " · check-out by " + esc(pol.checkOut) + ". " : "") + (pol.cancellation ? esc(pol.cancellation) + " " : "") + esc(how) + "</div>";
@@ -7772,6 +7772,33 @@ function tripView() {
 // ---- 0.149.0 (stayTrip): one stay across Plan my stay, Which home fits, Homes and rates and the request ----
 // The guests (state.party), the dates (state.f.start, state.f.end) and the home (state.f.cstay) are the card's own, kept
 // in its saved state, so every screen and the request say the same. Texts with {…} are the dictionary's; the names go in after.
+// 0.151.0 (bookingSystems): a home's add-ons on the business's booking site. The guest turns one on, sets how many, or
+// (a pet fee) it follows the Dogs counter; Book online then opens the booking page with them already chosen. The link
+// is made here from what the server sent: each chosen add-on's part, its {count} filled, joined in one parameter.
+const addonCount = (r, x) => {
+  if (x.pick === "dogs" && trip1()) return Math.min(guests().dogs, x.max);
+  const n = ((state.addons || {})[r.id] || {})[x.id] || 0;
+  return Math.max(0, Math.min(n, x.pick === "number" ? x.max : 1));
+};
+function addonHref(r) {
+  const a = r.bookAddons;
+  if (!a || !a.items) return r.bookUrl;
+  const parts = a.items.map((x) => { const n = addonCount(r, x); return n > 0 ? String(x.part).split("{count}").join(String(n)) : ""; }).filter(Boolean);
+  if (!parts.length) return r.bookUrl;
+  try { const u = new URL(r.bookUrl); u.searchParams.set(a.param, parts.join(a.join)); return u.toString(); } catch (e) { return r.bookUrl; }
+}
+function addonBox(r) {
+  const a = r.bookAddons;
+  if (!a || !a.items || !a.items.length) return "";
+  return '<div class="addons"><div class="ah">Add-ons</div>' + a.items.map((x) => {
+    const n = addonCount(r, x);
+    const ids = ' data-addon="' + esc(r.id) + '" data-aid="' + esc(x.id) + '"';
+    const ctl = x.pick === "dogs" && trip1() ? '<span class="an">' + (n ? n + " " + (n === 1 ? "dog" : "dogs") : "Add dogs under Guests") + "</span>"
+      : x.pick === "number" ? '<div class="qty"><button class="step"' + ids + ' data-by="-1"' + (n <= 0 ? " disabled" : "") + ' aria-label="Fewer">−</button><span>' + n + '</span><button class="step"' + ids + ' data-by="1"' + (n >= x.max ? " disabled" : "") + ' aria-label="More">+</button></div>'
+      : '<button class="btn' + (n ? " on" : "") + '"' + ids + ' data-by="' + (n ? -1 : 1) + '" aria-pressed="' + (n ? "true" : "false") + '">' + (n ? "Added" : "Add") + "</button>";
+    return '<div class="arow"><div><b>' + esc(x.name) + "</b>" + (x.note ? "<span>" + esc(x.note) + "</span>" : "") + "</div>" + ctl + "</div>";
+  }).join("") + "</div>";
+}
 const trip1 = () => p().stayTrip || null;
 const fill = (s, o) => Object.keys(o).reduce((t, k) => t.split("{" + k + "}").join(o[k]), tr(s));
 // The words for a home and a host in the card's language; {name} has the English 's, {business} is the name for the other languages.
@@ -9425,6 +9452,13 @@ function render() {
     // A check-in waiting for its check-out is kept across the month change (stayQ); a whole stay is chosen again.
     state.sqKeep = q.start && !q.end ? q.start : "";
     stayAsk({ month: b.dataset.smonth });
+  });
+  // 0.151.0 (bookingSystems): an add-on turned on or off, or one more or fewer.
+  on("[data-addon]", (b) => {
+    state.addons = state.addons || {};
+    const mine = state.addons[b.dataset.addon] = state.addons[b.dataset.addon] || {};
+    mine[b.dataset.aid] = Math.max(0, (mine[b.dataset.aid] || 0) + Number(b.dataset.by || 0));
+    render();
   });
   on("[data-g]", (b) => {
     const q = stayQ(), k = b.dataset.g, pol = (state.data.availability.stay || {}).policies || {};

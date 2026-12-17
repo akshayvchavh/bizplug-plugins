@@ -1,6 +1,6 @@
 # BizPlug Financial Services & Banking
 
-Version 0.150.0. Book a banker or advisor meeting for financial services & banking businesses.
+Version 0.151.0. Book a banker or advisor meeting for financial services & banking businesses.
 
 - Main function: Book a banker or advisor meeting
 - MCP server URL: `https://mcp.bizplug.ai/plugin/financial-services` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.150.0. Book a banker or advisor meeting for financial services & banki
 
 ## Changes
 
+- **0.151.0** (17 December 2026): Booking sites: pick your booking system, give each home's id, and guests choose add-ons before they book online.
 - **0.150.0** (16 December 2026): Vacation rentals: one calendar for all your homes, then each free home with its own calendar, prices and booking button.
 - **0.149.0** (16 December 2026): Vacation rentals: one guest picker, a plan made from the home your guest chose, homes by best fit, and a fuller booking request.
 - **0.148.0** (16 December 2026): Market outlook shows the source's logo and links to each market's page there.

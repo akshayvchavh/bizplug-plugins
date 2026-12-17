@@ -1,0 +1,52 @@
+{
+  "id": "lodgify",
+  "name": "Lodgify",
+  "version": "1.0.0",
+  "description": "Lodgify's checkout: the guest lands on the home's booking page with the dates, the party and any add-ons already chosen, then books and pays there.",
+  "author": "BizPlug",
+  "authorUrl": "https://www.bizplug.ai",
+  "site": "https://www.lodgify.com",
+  "address": "https://checkout.lodgify.com/{account}/{property}/addons",
+  "fields": [
+    {
+      "key": "account",
+      "label": "Account name",
+      "hint": "In your Lodgify booking links, the part right after checkout.lodgify.com/.",
+      "kind": "slug",
+      "example": "your-account"
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "hint": "The currency your booking page shows prices in, such as USD or EUR.",
+      "kind": "currency",
+      "example": "USD",
+      "param": "currency",
+      "optional": true
+    }
+  ],
+  "property": {
+    "label": "Property number",
+    "hint": "In the home's booking link, the number right after your account name.",
+    "kind": "digits",
+    "example": "123456"
+  },
+  "params": {
+    "check_in": "arrival",
+    "check_out": "departure",
+    "adults": "adults",
+    "children": "children"
+  },
+  "addons": {
+    "param": "addons",
+    "item": "{addon}-{count}",
+    "join": ",",
+    "label": "Add-on number",
+    "hint": "Open a home's booking page, add the add-on, and read the number before the dash after addons= in the address.",
+    "kind": "digits",
+    "example": "12345"
+  },
+  "notes": [
+    "An add-on Lodgify charges once, or per night but not per piece (a pet fee, a gate pass), is added once whatever the number: set its most to 1, and the guest adds a second dog or car on the booking page."
+  ]
+}
