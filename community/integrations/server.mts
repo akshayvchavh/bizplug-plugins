@@ -10,7 +10,7 @@
  *   quote/1     /jobber, /servicem8
  *   activity/1  /bokun, /rezdy
  *   rental/1    /booqable, /checkfront
- *   track/1     /wildapricot, /airtable-members
+ *   track/1     /wildapricot, /airtable-members, /pitchbook
  *   market/1    /kalshi
  *
  * Every contract but stay/1 is a DRAFT (kit/contracts/README.md). BizPlug calls stay/1, order/1 and appt/1 when a
@@ -73,6 +73,7 @@ import { adapter as servicem8 } from "./home-services/servicem8/src/app.ts";
 import { adapter as rezdy } from "./tours-activities/rezdy/src/app.ts";
 import { checkfront } from "./rentals/checkfront/src/app.ts";
 import { airtable as airtableMembers } from "./associations/airtable-members/src/app.ts";
+import { adapter as pitchbook } from "./startup-ecosystem/pitchbook/src/app.ts";
 
 await main([
   guesty,
@@ -121,4 +122,5 @@ await main([
   checkfront,
   wildapricot,
   airtableMembers,
+  pitchbook,
 ]);

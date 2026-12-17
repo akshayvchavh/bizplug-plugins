@@ -110,6 +110,8 @@ COPY hospitality/mews/package.json hospitality/mews/
 COPY hospitality/mews/src hospitality/mews/src
 COPY vacation-rentals/direct-api/package.json vacation-rentals/direct-api/
 COPY vacation-rentals/direct-api/src vacation-rentals/direct-api/src
+COPY startup-ecosystem/pitchbook/package.json startup-ecosystem/pitchbook/
+COPY startup-ecosystem/pitchbook/src startup-ecosystem/pitchbook/src
 COPY server.mts ./
 # Vercel sends traffic to port 80 unless PORT says otherwise.
 ENV PORT=80

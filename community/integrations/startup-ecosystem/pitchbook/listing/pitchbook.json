@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "pitchbook",
+  "kind": "open",
+  "name": "PitchBook startups (open-source adapter, DRAFT contract)",
+  "summary": "DRAFT, not connectable yet: the startups you name, with their PitchBook profile and funding. Needs your own PitchBook API contract.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "track/1",
+  "systems": ["PitchBook"],
+  "spans": ["records"],
+  "capabilities": ["directory", "lookup", "submit"],
+  "base_url": "https://adapters.bizplug.ai/pitchbook",
+  "jwks_url": "https://adapters.bizplug.ai/pitchbook/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "PitchBook API key", "type": "secret", "help": "From your PitchBook account manager. The API is a contract of its own, with credits, beside a PitchBook login.", "required": true },
+      { "key": "directory_name", "label": "Directory name", "type": "text", "help": "What your startup directory is called.", "required": true },
+      { "key": "companies", "label": "Startups you list", "type": "text", "help": "Their PitchBook IDs (such as 12345-67) or websites, separated by commas, at most 60. No other company is shown.", "required": true },
+      { "key": "show", "label": "What to show", "type": "select", "options": ["Profile only", "Profile and funding"], "help": "Funding adds the total raised and the last completed round, and reads one more PitchBook record per startup.", "required": true },
+      { "key": "display_rights", "label": "May you show this data to the public?", "type": "select", "options": ["Yes, our PitchBook contract allows it", "No, or not sure"], "help": "The plugin shows it to anyone who asks in ChatGPT or Claude. Ask your PitchBook account manager if you are not sure.", "required": true },
+      { "key": "website", "label": "Website (optional)", "type": "url", "help": "Your directory's https site.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/startup-ecosystem/pitchbook",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/startup-ecosystem/pitchbook/README.md",
+  "added": "2026-12-16"
+}
