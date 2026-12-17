@@ -16,7 +16,8 @@
 /** The kinds a business's value can be, each with a fixed check. */
 export const VALUE_KINDS = {
   digits: { test: /^[0-9]{1,20}$/, says: "digits only" },
-  slug: { test: /^[a-z0-9][a-z0-9-]{0,62}$/, says: "lower-case letters, digits and hyphens" },
+  // Up to 120: a page name of a WordPress site (WP Booking System) is often a whole sentence.
+  slug: { test: /^[a-z0-9][a-z0-9-]{0,119}$/, says: "lower-case letters, digits and hyphens" },
   code: { test: /^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$/, says: "letters, digits, hyphens, dots and underscores" },
   currency: { test: /^[A-Z]{3}$/, says: "a three-letter currency code, such as USD" },
   /** A booking site's own host name, such as book.example.com: only ever the whole host of the address. */
