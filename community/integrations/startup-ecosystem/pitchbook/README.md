@@ -1,6 +1,7 @@
 # PitchBook adapter (`track/1`, DRAFT)
 
-**Status: DRAFT, not deployed or listed.** Built against the [`track/1`](../../kit/contracts/track-1.md) DRAFT
+**Status: DRAFT, deployed, not listed.** BizPlug runs it at `https://adapters.bizplug.ai/pitchbook` since 16 December
+2026; it is listed, so that a business can connect it, once it has run with a real key. Built against the [`track/1`](../../kit/contracts/track-1.md) DRAFT
 contract and the [kit](../../kit/README.md). Every test runs against a stand-in built from PitchBook's published API
 reference; nothing here has run with a real PitchBook key yet. See [To verify](#to-verify-with-a-pitchbook-key).
 
