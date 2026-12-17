@@ -72,6 +72,17 @@ const MAX_NAMED = MAX_UNITS;
 export type Unit = Home & { sleeps: number };
 type Listing = { units: Unit[]; leftOut: { id: number; why: "inactive" | "guests" }[]; missing: number[] };
 
+/** The nights a feed reserves: a night is taken when a stay starts on it or before it, and ends after it. */
+type Reserved = { has: (night: string) => boolean };
+/**
+ * A feed's stays as its reserved nights. They are kept as they are and not spread out one night each: two stays that
+ * say the same nights reserve them once, and one long stay costs no more than a short one.
+ */
+const reservedOfStays = (stays: { start: string; end: string }[]): Reserved => {
+  const ranges = stays.map((s) => ({ from: dayNumber(s.start), to: dayNumber(s.end) })).filter((s) => s.to > s.from);
+  return { has: (night) => { const n = dayNumber(night); return ranges.some((s) => s.from <= n && n < s.to); } };
+};
+
 /**
  * The website's booking page for a stay: the home's page with the dates and guests filled in, in the parameters of
  * the WP Booking System plug-in for WordPress (wpbs-*) and a `guests` count.
@@ -137,19 +148,18 @@ export function createAdapter(env: Env, deps: Deps = {}) {
     return found;
   }
 
-  /** The nights taken in each home's feed, read every two minutes. The feed needs no key: it is kept by system and home. */
-  const reservedCache = new Map<string, { at: number; value: Promise<Set<string>> }>();
-  function reservedOf(conn: Connected, home: number): Promise<Set<string>> {
+  /**
+   * The nights taken in each home's feed, read every two minutes (so each new, changed or cancelled reservation shows
+   * at the next question without anyone uploading a file). The feed needs no key: it is kept by system and home.
+   */
+  const reservedCache = new Map<string, { at: number; value: Promise<Reserved> }>();
+  function reservedOf(conn: Connected, home: number): Promise<Reserved> {
     const id = `${conn.apiBase} ${home}`;
     const hit = reservedCache.get(id);
     if (hit && kit.now() - hit.at < RESERVED_MS) return hit.value;
     const value = client(conn)
       .reserved(home)
-      .then((stays) => {
-        const nights = new Set<string>();
-        for (const s of stays) for (let d = dayNumber(s.start); d < dayNumber(s.end); d++) nights.add(isoDay(d));
-        return nights;
-      });
+      .then(reservedOfStays);
     reservedCache.delete(id);
     if (reservedCache.size >= MAX_REMEMBERED) reservedCache.delete(reservedCache.keys().next().value!);
     reservedCache.set(id, { at: kit.now(), value });

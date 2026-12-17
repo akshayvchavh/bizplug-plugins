@@ -20,11 +20,12 @@
  *                                                  409 stay_unavailable (the stay breaks a booking rule, such as the
  *                                                  minimum stay)
  *   GET {api_base}/ecbo/{propertyId}           iCalendar of the reserved stays (no key): DTSTART;VALUE=DATE and
- *                                                  DTEND;VALUE=DATE, the end not included
+ *                                                  DTEND;VALUE=DATE, the end not included. An event marked
+ *                                                  STATUS:CANCELLED was cancelled, so its nights are free
  *
  * The quote is the price the host's own website charges, so it is signed as it is and never added up here.
  */
-import { AdapterError, type FetchLike } from "../../../kit/src/index.ts";
+import { AdapterError, dayNumber, isoDay, type FetchLike } from "../../../kit/src/index.ts";
 
 /** BizPlug waits 8 seconds for a read call; the kit answers 503 a little before that. The home list can be large. */
 const LIST_TIMEOUT_MS = 6_000;
@@ -239,41 +240,78 @@ export class DirectClient {
   /** The reserved stays of one home (its iCalendar feed, which needs no key). */
   async reserved(id: number): Promise<{ start: string; end: string }[]> {
     const r = await this.get(`/ecbo/${id}`, [], false);
-    if (r.status !== 200 || !/BEGIN:VCALENDAR/.test(r.text)) throw broken("calendar of reserved dates");
+    if (r.status !== 200 || !/BEGIN:VCALENDAR/i.test(r.text)) throw broken("calendar of reserved dates");
     return reservedStays(r.text);
   }
 }
 
 /**
  * The reserved stays of an iCalendar text: one { start, end } per VEVENT, dates as YYYY-MM-DD, `end` not included.
- * A date-time is read as its date. An event without an end is one day. An event that cannot be read makes the whole
- * feed unreadable: a night is never offered on a calendar only partly understood.
+ * A date-time is read as the date it writes, whatever its zone or offset. An event without an end takes one day, and
+ * one with a DURATION the whole days it names. An event marked cancelled (STATUS:CANCELLED) is left out: a cancelled
+ * reservation is not a stay.
+ *
+ * An event that cannot be read (no start, a date that is not one, an end before its start, a duration with hours, a
+ * recurring event), or a feed that stops inside one, makes the whole feed unreadable: a night is never offered on a
+ * calendar only partly understood.
  */
 export function reservedStays(ics: string): { start: string; end: string }[] {
   // Lines folded by RFC 5545 (a line break, then a space or a tab) are joined first.
-  const lines = ics.replace(/\r?\n[ \t]/g, "").split(/\r?\n/);
-  const out: { start: string; end: string }[] = [];
-  let event: { start?: string; end?: string } | null = null;
-  const dateOf = (line: string) => {
-    const m = /:(\d{4})(\d{2})(\d{2})(?:T\d{6}Z?)?\s*$/.exec(line);
-    return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+  const lines = ics.replace(/\r\n[ \t]|\n[ \t]|\r[ \t]/g, "").split(/\r\n|\n|\r/);
+  const unreadable = () => broken("calendar of reserved dates");
+  /** A property's name, whatever its case (RFC 5545 reads names without one). */
+  const nameOf = (line: string) => /^\s*([A-Za-z0-9-]+)/.exec(line)?.[1].toUpperCase() ?? "";
+  /** What follows the first colon: the parameters, when there are any, come before it. */
+  const valueOf = (line: string) => (line.includes(":") ? line.slice(line.indexOf(":") + 1).trim() : "");
+  /** A DATE or DATE-TIME value as the date it writes; null for anything else, a 30 February included. */
+  const dateOf = (value: string) => {
+    const m = /^(\d{4})(\d{2})(\d{2})(?:T\d{6}(?:Z|[+-]\d{4})?)?$/i.exec(value);
+    const date = m ? `${m[1]}-${m[2]}-${m[3]}` : "";
+    return date && !Number.isNaN(dayNumber(date)) ? date : null;
   };
+  /** A DURATION value (P3D, P1W, P1W2D) as whole days; null when it is not a number of nights (hours in it). */
+  const daysOf = (value: string) => {
+    const m = /^P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:\d+H)?(?:\d+M)?(?:\d+S)?)?$/i.exec(value);
+    return m && !/T/i.test(value) ? 7 * Number(m[1] ?? 0) + Number(m[2] ?? 0) : null;
+  };
+  const out: { start: string; end: string }[] = [];
+  let event: { start?: string; end?: string; duration?: number; status?: string } | null = null;
+  /** A component inside the event (its alarm) is open: its lines are not the event's. */
+  let inside = 0;
   for (const line of lines) {
-    if (line === "BEGIN:VEVENT") event = {};
-    else if (line === "END:VEVENT") {
-      if (!event?.start) throw broken("calendar of reserved dates");
-      const end = event.end ?? new Date(Date.parse(`${event.start}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
-      out.push({ start: event.start, end: end > event.start ? end : event.start });
-      event = null;
-    } else if (event && /^DTSTART[;:]/.test(line)) {
-      const d = dateOf(line);
-      if (!d) throw broken("calendar of reserved dates");
-      event.start = d;
-    } else if (event && /^DTEND[;:]/.test(line)) {
-      const d = dateOf(line);
-      if (!d) throw broken("calendar of reserved dates");
-      event.end = d;
+    const name = nameOf(line);
+    const value = valueOf(line).toUpperCase();
+    if (name === "BEGIN") {
+      if (event) inside++;
+      else if (value === "VEVENT") event = {};
+    } else if (name === "END") {
+      if (!event) continue;
+      if (inside) inside--;
+      else {
+        if (value !== "VEVENT" || !event.start) throw unreadable();
+        if (event.status !== "CANCELLED") {
+          // RFC 5545: an event with neither DTEND nor DURATION takes one day.
+          const end = event.end ?? isoDay(dayNumber(event.start) + Math.max(1, event.duration ?? 0));
+          if (!(dayNumber(end) >= dayNumber(event.start))) throw unreadable();
+          out.push({ start: event.start, end });
+        }
+        event = null;
+      }
+    } else if (event && !inside) {
+      if (name === "DTSTART" || name === "DTEND") {
+        const date = dateOf(value);
+        if (!date) throw unreadable();
+        event[name === "DTSTART" ? "start" : "end"] = date;
+      } else if (name === "DURATION") {
+        const days = daysOf(value);
+        if (days === null) throw unreadable();
+        event.duration = days;
+      } else if (name === "STATUS") event.status = value;
+      // A recurring event reserves nights the feed does not list, so none of it is read.
+      else if (name === "RRULE" || name === "RDATE") throw unreadable();
     }
   }
+  // A feed that stops inside an event may have lost the event's end.
+  if (event) throw unreadable();
   return out;
 }
