@@ -1,0 +1,35 @@
+{
+  "id": "guesty",
+  "name": "Guesty",
+  "version": "1.0.0",
+  "description": "Guesty Booking Engine: the guest lands on the home's page on your Guesty booking site with the dates and number of guests filled in, then presses Book now and pays there.",
+  "author": "BizPlug",
+  "authorUrl": "https://www.bizplug.ai",
+  "site": "https://www.guesty.com",
+  "address": "https://{site}/en/properties/{property}",
+  "fields": [
+    {
+      "key": "site",
+      "label": "Booking site address",
+      "hint": "Your Guesty booking site's address without https:// and in lower case, such as your-rentals.guestybookings.com or book.example.com.",
+      "kind": "host",
+      "example": "your-rentals.guestybookings.com"
+    }
+  ],
+  "property": {
+    "label": "Listing ID",
+    "hint": "Open the home on your Guesty booking site: the 24 letters and digits after /properties/ in the address.",
+    "kind": "code",
+    "example": "64b1f0c2a9e3d4001a2b3c4d"
+  },
+  "params": {
+    "check_in": "checkIn",
+    "check_out": "checkOut",
+    "guests": "minOccupancy"
+  },
+  "notes": [
+    "Guesty takes the number of guests, adults and children together.",
+    "The link opens the home's page with the dates filled in, and the guest presses Book now there. If the stay is too short or the home is taken, the page says so.",
+    "Add-ons cannot be put in a Guesty link; any extras are offered on Guesty's own checkout."
+  ]
+}

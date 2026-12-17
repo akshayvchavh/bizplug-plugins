@@ -11,6 +11,11 @@ A file is data, never code: BizPlug checks every value, runs nothing from it, an
 | System | Version | By |
 | --- | --- | --- |
 | [Lodgify](lodgify.json) | 1.0.0 | BizPlug |
+| [OwnerRez](ownerrez.json) | 1.0.0 | BizPlug |
+| [Guesty](guesty.json) | 1.0.0 | BizPlug |
+| [Hostaway](hostaway.json) | 1.0.0 | BizPlug |
+| [eviivo](eviivo.json) | 1.0.0 | BizPlug |
+| [WP Booking System (WordPress)](wp-booking-system.json) | 1.0.0 | BizPlug |
 
 ## The format
 
@@ -72,12 +77,12 @@ Here is the Lodgify file, `lodgify.json`:
 ```
 
 - `id`: the file's name without `.json`: lower-case letters, digits and hyphens.
-- `address`: the booking page, https, with `{property}` for the home's id in the system and `{key}` for a field. No placeholder in the host name, and no `?`: the query is made from `params` and the fields.
+- `address`: the booking page, https, with `{property}` for the home's id in the system and `{key}` for a field. No `?`: the query is made from `params` and the fields. The host is fixed, or, for a system where every business has its own booking site, it is one field of kind `host`, whole: `https://{site}/...` (see the Guesty and Hostaway files). A placeholder is never part of a host name.
 - `fields`: the values a business gives once: in the address as `{key}`, or sent as the query parameter `param`. `optional` only for a `param`.
-- `property`: the home's id in the system, and how a business finds it.
+- `property`: the home's id in the system, and how a business finds it. With `param`, the id is sent as that query parameter instead of `{property}` in the address, for a booking page shared by all of a business's homes (see the OwnerRez file).
 - `params`: the query parameters for the stay: `check_in` and `check_out` (sent as YYYY-MM-DD), and optionally `adults`, `children` and `guests`.
 - `addons` (optional): how chosen add-ons are sent: each as `item` (`{addon}` is its id in the system, `{count}` how many), joined with `join` (one of `, ; | +`) in the parameter `param`.
-- Every value a business gives is one `kind`: `digits` (digits only), `slug` (lower-case letters, digits and hyphens), `code` (letters, digits, hyphens, dots and underscores), `currency` (a three-letter currency code, such as USD). Each example must be of its kind.
+- Every value a business gives is one `kind`: `digits` (digits only), `slug` (lower-case letters, digits and hyphens), `code` (letters, digits, hyphens, dots and underscores), `currency` (a three-letter currency code, such as USD), `host` (a host name in lower case, such as book.example.com, without https://). Each example must be of its kind.
 - `notes` (optional): what a business should know, shown with the system in the portal.
 
 ## Add a system

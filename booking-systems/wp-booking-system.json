@@ -1,0 +1,42 @@
+{
+  "id": "wp-booking-system",
+  "name": "WP Booking System (WordPress)",
+  "version": "1.0.0",
+  "description": "WP Booking System on your own WordPress website: the guest lands on the home's page on your site with the dates selected and the number of guests set, then reserves and pays there.",
+  "author": "BizPlug",
+  "authorUrl": "https://www.bizplug.ai",
+  "site": "https://www.wpbookingsystem.com",
+  "address": "https://{site}/{section}/{property}/",
+  "fields": [
+    {
+      "key": "site",
+      "label": "Website address",
+      "hint": "Your website's address without https:// and in lower case, such as www.example.com.",
+      "kind": "host",
+      "example": "www.example.com"
+    },
+    {
+      "key": "section",
+      "label": "Folder of your home pages",
+      "hint": "In the address of a home's page, the part between your website and the home's name, such as listing in www.example.com/listing/beach-house/.",
+      "kind": "slug",
+      "example": "listing"
+    }
+  ],
+  "property": {
+    "label": "Page name",
+    "hint": "In the address of the home's page, its last part, such as beach-house in www.example.com/listing/beach-house/.",
+    "kind": "slug",
+    "example": "beach-house"
+  },
+  "params": {
+    "check_in": "wpbs-selection-start",
+    "check_out": "wpbs-selection-end",
+    "guests": "guests"
+  },
+  "notes": [
+    "The dates are WP Booking System's own (as its search widget links them); the number of guests is read where your site's booking form has a guests field.",
+    "If your home pages are not in a folder (www.example.com/beach-house/), use My own address instead, with an address per home.",
+    "Extras are chosen on your booking form; they cannot be put in the link."
+  ]
+}

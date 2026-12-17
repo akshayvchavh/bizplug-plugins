@@ -1,0 +1,35 @@
+{
+  "id": "hostaway",
+  "name": "Hostaway",
+  "version": "1.0.0",
+  "description": "Hostaway's booking website: the guest lands on the home's checkout with the dates and number of guests already chosen, then books and pays there.",
+  "author": "BizPlug",
+  "authorUrl": "https://www.bizplug.ai",
+  "site": "https://www.hostaway.com",
+  "address": "https://{site}/checkout/{property}",
+  "fields": [
+    {
+      "key": "site",
+      "label": "Booking website address",
+      "hint": "Your Hostaway booking website's address without https:// and in lower case, such as your-rentals.holidayfuture.com, or your own domain.",
+      "kind": "host",
+      "example": "your-rentals.holidayfuture.com"
+    }
+  ],
+  "property": {
+    "label": "Listing ID",
+    "hint": "In Hostaway, the listing's ID; on your booking website, the number after /listings/ in the home's address.",
+    "kind": "digits",
+    "example": "123456"
+  },
+  "params": {
+    "check_in": "start",
+    "check_out": "end",
+    "guests": "numberOfGuests"
+  },
+  "notes": [
+    "Hostaway takes one number of guests, adults and children together; children's ages are asked on the checkout page.",
+    "Extras (Hostaway's custom fees) cannot be put in the link: the guest adds them on the checkout page.",
+    "If the dates are not open, the checkout asks the guest to pick dates again."
+  ]
+}

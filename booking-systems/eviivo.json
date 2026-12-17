@@ -1,0 +1,28 @@
+{
+  "id": "eviivo",
+  "name": "eviivo",
+  "version": "1.0.0",
+  "description": "eviivo's booking page: the guest lands on the property's page with the dates and party filled in, sees the rooms free for those dates, then chooses a room and any extras and pays there.",
+  "author": "BizPlug",
+  "authorUrl": "https://www.bizplug.ai",
+  "site": "https://eviivo.com",
+  "address": "https://via.eviivo.com/{property}",
+  "fields": [],
+  "property": {
+    "label": "Property reference",
+    "hint": "In your eviivo booking link, the part after via.eviivo.com/ (and after the language, such as en-US/), such as ExampleInn12345. Rooms of one property all have its reference.",
+    "kind": "code",
+    "example": "ExampleInn12345"
+  },
+  "params": {
+    "check_in": "startdate",
+    "check_out": "enddate",
+    "adults": "adults1",
+    "children": "children1"
+  },
+  "notes": [
+    "eviivo's link opens the whole property, not one room: the guest sees every room free for the dates and picks one there. Give every room or suite the same property reference.",
+    "Extras are chosen on eviivo's payment page; they cannot be put in the link.",
+    "The link books one room, for the party set in the card."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ownerrez",
+  "name": "OwnerRez",
+  "version": "1.0.0",
+  "description": "OwnerRez's Booking/Inquiry widget page: the guest lands on the home's widget with the dates and party already filled in, then enters their details and books and pays on OwnerRez.",
+  "author": "BizPlug",
+  "authorUrl": "https://www.bizplug.ai",
+  "site": "https://www.ownerrez.com",
+  "address": "https://app.ownerrez.com/widgets/{widget}",
+  "fields": [
+    {
+      "key": "widget",
+      "label": "Widget key",
+      "hint": "In OwnerRez, open your Booking/Inquiry widget's code: the 32 letters and digits after app.ownerrez.com/widgets/.",
+      "kind": "slug",
+      "example": "0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+    }
+  ],
+  "property": {
+    "label": "Property ID",
+    "hint": "In OwnerRez, the property's ID, such as ORP12345 (Properties, then the property).",
+    "kind": "code",
+    "example": "ORP12345",
+    "param": "or_propertyId"
+  },
+  "params": {
+    "check_in": "or_arrival",
+    "check_out": "or_departure",
+    "adults": "or_adults",
+    "children": "or_children"
+  },
+  "notes": [
+    "The widget must be one that covers the homes you list here; with a home it does not cover, OwnerRez opens another home.",
+    "The guest gives their name and email on the widget before OwnerRez opens its booking and payment page.",
+    "Add-ons, optional fees and pets are chosen on OwnerRez's pages; they cannot be put in the link."
+  ]
+}

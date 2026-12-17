@@ -2613,7 +2613,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     date: "2026-12-17",
     summary: "Booking sites: pick your booking system, give each home's id, and guests choose add-ons before they book online.",
     notes: [
-      "Under Your booking site, pick your booking system (Lodgify to start with) and give only your own values: your account, each home's id in the system, and your add-ons. The system's own rules for its links come from BizPlug's open-source repository, where anyone can add a system.",
+      "Under Your booking site, pick your booking system (Lodgify, OwnerRez, Guesty, Hostaway, eviivo or WP Booking System) and give only your own values: your account, each home's id in the system, and your add-ons. The system's own rules for its links come from BizPlug's open-source repository, where anyone can add a system.",
       "On the booking screen, each home offers its own add-ons, such as a pet fee, a golf cart or a gate pass: on or off, a number, or as many as the dogs the guest set. Book online opens your booking page with them already chosen.",
       "A home without its id in the system still opens the address you saved before.",
     ],

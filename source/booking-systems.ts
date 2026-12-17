@@ -19,6 +19,8 @@ export const VALUE_KINDS = {
   slug: { test: /^[a-z0-9][a-z0-9-]{0,62}$/, says: "lower-case letters, digits and hyphens" },
   code: { test: /^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$/, says: "letters, digits, hyphens, dots and underscores" },
   currency: { test: /^[A-Z]{3}$/, says: "a three-letter currency code, such as USD" },
+  /** A booking site's own host name, such as book.example.com: only ever the whole host of the address. */
+  host: { test: /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/, says: "a host name in lower case, such as book.example.com, without https://" },
 } as const;
 export type ValueKind = keyof typeof VALUE_KINDS;
 
@@ -44,7 +46,11 @@ export type BookingSystem = {
   address: string;
   fields: BookingSystemField[];
   /** The home's id in the system: how a business finds it, and its kind. */
-  property: { label: string; hint: string; kind: ValueKind; example: string };
+  /**
+   * The home's id in the system: how a business finds it, and its kind. In the address as {property}, or, with `param`,
+   * sent as that query parameter (a booking page shared by all of a business's homes).
+   */
+  property: { label: string; hint: string; kind: ValueKind; example: string; param?: string };
   /** The query parameters the stay is sent in. check_in and check_out are YYYY-MM-DD. */
   params: { check_in: string; check_out: string; adults?: string; children?: string; guests?: string };
   /**
@@ -130,17 +136,27 @@ export function bookingSystemProblems(s: BookingSystem): string[] {
   else {
     const used = [...s.address.matchAll(PLACE)].map((m) => m[1]);
     for (const u of used) if (u !== "property" && !keys.has(u)) bad(`address: {${u}} is neither {property} nor a field`);
-    if (!used.includes("property")) bad("address: needs {property}, the home's id in the system");
-    if (/\{/.test(s.address.split(/[/?#]/).slice(0, 3).join("/"))) bad("address: no placeholder in the host name");
+    const byParam = typeof s.property?.param === "string";
+    if (!byParam && !used.includes("property")) bad("address: needs {property}, the home's id in the system, or property.param");
+    if (byParam && used.includes("property")) bad("address: {property} is sent as property.param, so it is not in the address too");
+    // The host is fixed, or it is one field of kind host, whole: never part of a name, and never anything else.
+    const host = s.address.slice("https://".length).split("/")[0];
+    const whole = host.match(/^\{([a-z_]+)\}$/);
+    if (whole) {
+      const hf = fields.find((f) => f?.key === whole[1]);
+      if (!hf || hf.kind !== "host" || hf.param) bad("address: a placeholder may be the host only when it is a field of kind host");
+    } else if (/[{}]/.test(host)) bad("address: no placeholder in the host name, unless one field of kind host is the whole host");
+    for (const f of fields) if (f?.kind === "host" && !(whole && whole[1] === f.key)) bad(`fields.${f.key}: a field of kind host is the whole host of the address, and only that`);
     if (s.address.includes("?") || s.address.includes("#")) bad("address: no ? or #; the query is made from params and fields");
     for (const f of fields) if (f && !f.param && !used.includes(f.key)) bad(`fields.${f.key}: neither in the address nor a param`);
     for (const f of fields) if (f && !f.param && f.optional) bad(`fields.${f.key}: a field in the address cannot be optional`);
   }
-  if (!s.property || !text(s.property.label, 40) || !text(s.property.hint, 200) || !isKind(s.property.kind) || typeof s.property.example !== "string" || !valueFits(s.property.kind, s.property.example)) bad("property: label, hint, kind and an example of that kind");
+  if (!s.property || !text(s.property.label, 40) || !text(s.property.hint, 200) || !isKind(s.property.kind) || s.property.kind === "host" || typeof s.property.example !== "string" || !valueFits(s.property.kind, s.property.example)) bad("property: label, hint, kind (not host) and an example of that kind");
+  if (s.property?.param !== undefined && (typeof s.property.param !== "string" || !PARAM.test(s.property.param))) bad("property.param: a query parameter name");
   const p = s.params ?? ({} as BookingSystem["params"]);
   for (const k of ["check_in", "check_out"] as const) if (typeof p[k] !== "string" || !PARAM.test(p[k])) bad(`params.${k}: a query parameter name`);
   for (const k of ["adults", "children", "guests"] as const) if (p[k] !== undefined && (typeof p[k] !== "string" || !PARAM.test(p[k]!))) bad(`params.${k}: a query parameter name`);
-  const names = [...Object.values(p), ...fields.map((f) => f?.param), s.addons?.param].filter((x): x is string => typeof x === "string");
+  const names = [...Object.values(p), ...fields.map((f) => f?.param), s.addons?.param, s.property?.param].filter((x): x is string => typeof x === "string");
   if (new Set(names).size !== names.length) bad("params: a query parameter is used twice");
   if (s.addons !== undefined) {
     const a = s.addons;
@@ -227,6 +243,13 @@ export function systemLink(s: BookingSystem, setup: BookingSystemSetup, ask: Sta
   try {
     const u = new URL(path);
     if (u.protocol !== "https:") return "";
+    // A host from a business's value is that value exactly: a value of kind host has no character that could change it.
+    const hostKey = s.address.slice("https://".length).split("/")[0].match(/^\{([a-z_]+)\}$/)?.[1];
+    if (hostKey) {
+      const v = (setup.values[hostKey] ?? "").trim();
+      if (!valueFits("host", v) || u.hostname !== v) return "";
+    }
+    if (s.property.param) u.searchParams.set(s.property.param, property);
     for (const f of s.fields) {
       const v = (setup.values[f.key] ?? "").trim();
       if (f.param && v) u.searchParams.set(f.param, v);
@@ -275,5 +298,98 @@ export const BOOKING_SYSTEMS: BookingSystem[] = [
       example: "12345",
     },
     notes: ["An add-on Lodgify charges once, or per night but not per piece (a pet fee, a gate pass), is added once whatever the number: set its most to 1, and the guest adds a second dog or car on the booking page."],
+  },
+  {
+    id: "ownerrez",
+    name: "OwnerRez",
+    version: "1.0.0",
+    description: "OwnerRez's Booking/Inquiry widget page: the guest lands on the home's widget with the dates and party already filled in, then enters their details and books and pays on OwnerRez.",
+    author: "BizPlug",
+    authorUrl: "https://www.bizplug.ai",
+    site: "https://www.ownerrez.com",
+    address: "https://app.ownerrez.com/widgets/{widget}",
+    fields: [{ key: "widget", label: "Widget key", hint: "In OwnerRez, open your Booking/Inquiry widget's code: the 32 letters and digits after app.ownerrez.com/widgets/.", kind: "slug", example: "0a1b2c3d4e5f60718293a4b5c6d7e8f9" }],
+    property: { label: "Property ID", hint: "In OwnerRez, the property's ID, such as ORP12345 (Properties, then the property).", kind: "code", example: "ORP12345", param: "or_propertyId" },
+    params: { check_in: "or_arrival", check_out: "or_departure", adults: "or_adults", children: "or_children" },
+    notes: [
+      "The widget must be one that covers the homes you list here; with a home it does not cover, OwnerRez opens another home.",
+      "The guest gives their name and email on the widget before OwnerRez opens its booking and payment page.",
+      "Add-ons, optional fees and pets are chosen on OwnerRez's pages; they cannot be put in the link.",
+    ],
+  },
+  {
+    id: "guesty",
+    name: "Guesty",
+    version: "1.0.0",
+    description: "Guesty Booking Engine: the guest lands on the home's page on your Guesty booking site with the dates and number of guests filled in, then presses Book now and pays there.",
+    author: "BizPlug",
+    authorUrl: "https://www.bizplug.ai",
+    site: "https://www.guesty.com",
+    address: "https://{site}/en/properties/{property}",
+    fields: [{ key: "site", label: "Booking site address", hint: "Your Guesty booking site's address without https:// and in lower case, such as your-rentals.guestybookings.com or book.example.com.", kind: "host", example: "your-rentals.guestybookings.com" }],
+    property: { label: "Listing ID", hint: "Open the home on your Guesty booking site: the 24 letters and digits after /properties/ in the address.", kind: "code", example: "64b1f0c2a9e3d4001a2b3c4d" },
+    params: { check_in: "checkIn", check_out: "checkOut", guests: "minOccupancy" },
+    notes: [
+      "Guesty takes the number of guests, adults and children together.",
+      "The link opens the home's page with the dates filled in, and the guest presses Book now there. If the stay is too short or the home is taken, the page says so.",
+      "Add-ons cannot be put in a Guesty link; any extras are offered on Guesty's own checkout.",
+    ],
+  },
+  {
+    id: "hostaway",
+    name: "Hostaway",
+    version: "1.0.0",
+    description: "Hostaway's booking website: the guest lands on the home's checkout with the dates and number of guests already chosen, then books and pays there.",
+    author: "BizPlug",
+    authorUrl: "https://www.bizplug.ai",
+    site: "https://www.hostaway.com",
+    address: "https://{site}/checkout/{property}",
+    fields: [{ key: "site", label: "Booking website address", hint: "Your Hostaway booking website's address without https:// and in lower case, such as your-rentals.holidayfuture.com, or your own domain.", kind: "host", example: "your-rentals.holidayfuture.com" }],
+    property: { label: "Listing ID", hint: "In Hostaway, the listing's ID; on your booking website, the number after /listings/ in the home's address.", kind: "digits", example: "123456" },
+    params: { check_in: "start", check_out: "end", guests: "numberOfGuests" },
+    notes: [
+      "Hostaway takes one number of guests, adults and children together; children's ages are asked on the checkout page.",
+      "Extras (Hostaway's custom fees) cannot be put in the link: the guest adds them on the checkout page.",
+      "If the dates are not open, the checkout asks the guest to pick dates again.",
+    ],
+  },
+  {
+    id: "eviivo",
+    name: "eviivo",
+    version: "1.0.0",
+    description: "eviivo's booking page: the guest lands on the property's page with the dates and party filled in, sees the rooms free for those dates, then chooses a room and any extras and pays there.",
+    author: "BizPlug",
+    authorUrl: "https://www.bizplug.ai",
+    site: "https://eviivo.com",
+    address: "https://via.eviivo.com/{property}",
+    fields: [],
+    property: { label: "Property reference", hint: "In your eviivo booking link, the part after via.eviivo.com/ (and after the language, such as en-US/), such as ExampleInn12345. Rooms of one property all have its reference.", kind: "code", example: "ExampleInn12345" },
+    params: { check_in: "startdate", check_out: "enddate", adults: "adults1", children: "children1" },
+    notes: [
+      "eviivo's link opens the whole property, not one room: the guest sees every room free for the dates and picks one there. Give every room or suite the same property reference.",
+      "Extras are chosen on eviivo's payment page; they cannot be put in the link.",
+      "The link books one room, for the party set in the card.",
+    ],
+  },
+  {
+    id: "wp-booking-system",
+    name: "WP Booking System (WordPress)",
+    version: "1.0.0",
+    description: "WP Booking System on your own WordPress website: the guest lands on the home's page on your site with the dates selected and the number of guests set, then reserves and pays there.",
+    author: "BizPlug",
+    authorUrl: "https://www.bizplug.ai",
+    site: "https://www.wpbookingsystem.com",
+    address: "https://{site}/{section}/{property}/",
+    fields: [
+      { key: "site", label: "Website address", hint: "Your website's address without https:// and in lower case, such as www.example.com.", kind: "host", example: "www.example.com" },
+      { key: "section", label: "Folder of your home pages", hint: "In the address of a home's page, the part between your website and the home's name, such as listing in www.example.com/listing/beach-house/.", kind: "slug", example: "listing" },
+    ],
+    property: { label: "Page name", hint: "In the address of the home's page, its last part, such as beach-house in www.example.com/listing/beach-house/.", kind: "slug", example: "beach-house" },
+    params: { check_in: "wpbs-selection-start", check_out: "wpbs-selection-end", guests: "guests" },
+    notes: [
+      "The dates are WP Booking System's own (as its search widget links them); the number of guests is read where your site's booking form has a guests field.",
+      "If your home pages are not in a folder (www.example.com/beach-house/), use My own address instead, with an address per home.",
+      "Extras are chosen on your booking form; they cannot be put in the link.",
+    ],
   },
 ];
