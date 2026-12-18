@@ -62,6 +62,7 @@
     "nav": true,
     "stayCal": false,
     "countBase": "https://www.bizplug.ai/go/retail/demo-shop",
+    "crash": "https://www.bizplug.ai/go/retail",
     "listing": "panel",
     "listingGrid": true,
     "eventPanels": true,

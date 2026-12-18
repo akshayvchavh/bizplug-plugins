@@ -490,6 +490,19 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .room .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .room .chip.left{color:#f5b942;border-color:#f5b94266}
 .room .per{font-size:12.5px;color:var(--muted)}
+.ldesc{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted)}.ldesc .ld{flex:none;width:4px;height:4px;margin:.6em 4px 0 2px;border-radius:50%;background:currentColor;opacity:.55}.ldesc ul{list-style:none;margin:0;padding:0}.ldesc .link{font-size:inherit;padding:0;margin:0}
+.ldesc .lstrip{display:flex;overflow-x:auto;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:none}.ldesc .lstrip::-webkit-scrollbar{display:none}
+.ldesc .lcell{flex:1 0 auto;min-width:64px;padding:0 12px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1px}.ldesc .lcell:first-child{padding-left:0;border-left:0}
+.ldesc .lcell .lico{font-size:17px;line-height:1.2;height:1.2em;margin-bottom:3px}.ldesc .lcell b{font-size:15px;color:var(--fg);font-weight:650}.ldesc .lcell small{font-size:11.5px;max-width:16ch}
+.ldesc .llines{margin-top:8px}.ldesc .llines li{display:flex;gap:8px;padding:2px 0;color:var(--fg)}
+.ldesc .llead{margin:10px 0 0;color:var(--fg)}
+.ldesc details summary{cursor:pointer;list-style:none}.ldesc details summary::-webkit-details-marker{display:none}
+.ldesc .lmore{margin-top:4px}.ldesc .lmore summary{font-size:12.5px;font-weight:600;color:var(--fg);text-decoration:underline;text-underline-offset:3px}.ldesc .lmore[open] summary{margin-bottom:4px}
+.ldesc .llist li{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--line)}.ldesc .llist li:first-child{border-top:0}
+.ldesc .lofh{margin:14px 0 6px;font-size:14px;font-weight:650;color:var(--fg)}
+.ldesc .loffers{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.ldesc .loffers li{display:flex;gap:8px;align-items:flex-start;color:var(--fg)}
+@media (max-width:340px){.ldesc .loffers{grid-template-columns:1fr}}
+.ldesc .lall summary{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:10px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--fg)}.ldesc .lall .loff,.ldesc .lall[open] .lon{display:none}.ldesc .lall[open] .loff{display:inline}.ldesc .lall .loffers{margin-top:6px}.ldesc .lall[open]{display:flex;flex-direction:column-reverse;align-items:flex-start}
 .room details{margin-top:8px;font-size:12.5px;color:var(--muted)}
 .room details summary{cursor:pointer}
 .room details div{display:flex;justify-content:space-between;padding:2px 0}
@@ -617,6 +630,9 @@ button.tlink{all:unset;cursor:pointer;color:var(--a2);font-weight:600;text-decor
 .sent p.msg{color:var(--fg);font-size:14px;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
 `;
 
+/** What the server was built from, in the card: where a card error was in its code is read in that build (plugin-crashes.ts). */
+const BUILD = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").trim().slice(0, 12) || "local";
+
 const SCRIPT_SRC = String.raw`
 const ICONS = __ICONS__;
 const MARK = __MARK__;
@@ -632,6 +648,72 @@ let lastId = 0;
 const post = (m) => { try { window.parent.postMessage(Object.assign({ jsonrpc: "2.0" }, m), "*"); } catch (e) {} };
 const request = (method, params) => new Promise((resolve, reject) => { const id = ++lastId; waiting[id] = { resolve, reject }; post({ id, method, params }); });
 const quiet = (pr) => { pr.catch(() => {}); };
+// ---- Errors the card reports (plugin-crashes.ts) ----
+// An error the card did not catch, and a call to a tool that the assistant's app refused or lost, is reported to
+// BizPlug with a request for a picture, the way the card's counted taps go (/go/<industry>/<business>/crash): the
+// error's type and message, the screen it happened on, where in the card's code, the assistant, its size and its
+// language. Nothing the customer typed is in it. An email address, an address on the web and a long number are
+// taken out of a message before it leaves the card, and a message that did not come from the browser itself (the
+// browser's own TypeError names a property in quotes) loses what is in quotes. At most five a card, one of each
+// error on each screen. Until the card knows its plugin (its first result) they wait; one without a plugin to
+// report to is dropped.
+const CRASH_BUILD = __BUILD__;
+const crashSent = {};
+let crashCount = 0, crashQueue = [];
+// keep: true for the browser's own TypeError, which names a property in quotes. A call the host refused may be a
+// TypeError too, with what it likes in quotes.
+function crashText(e, s, keep) {
+  var t = String(s == null ? "" : s);
+  if (!keep || !e || e.name !== "TypeError") t = t.replace(/"[^"]*"|'[^']*'|\u201c[^\u201d]*\u201d/g, "\u2026");
+  return t.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]").replace(/\b(?:https?:\/\/|www\.)\S+/gi, "[url]").replace(/\+?\d[\d\s()./-]{6,}\d/g, "[number]").replace(/\s+/g, " ").trim().slice(0, 240);
+}
+// Where in the card's one script ("name@line:column"), as the browser gives it; the server keeps the build.
+function crashFrames(e) {
+  var out = [];
+  String((e && e.stack) || "").split("\n").slice(1).forEach((l) => {
+    var at = /(\d+):(\d+)\)?\s*$/.exec(l), fn = /^\s*(?:at\s+)?(?:async\s+)?([\w$.]+)/.exec(l);
+    if (at && out.length < 10) out.push((fn && fn[1] && fn[1] !== "async" ? fn[1].slice(0, 40) + "@" : "") + at[1] + ":" + at[2]);
+  });
+  return out.join(",");
+}
+function crashSend(x) {
+  try {
+    const slug = state.business || (p().bound && p().slug) || "";
+    if (!p().crash || !slug) return;
+    (new Image()).src = p().crash + "/" + encodeURIComponent(slug) + "/crash?" + x;
+  } catch (e) {}
+}
+function flushCrashes() { const q = crashQueue; crashQueue = []; q.forEach(crashSend); }
+function crashReport(kind, e, extra) {
+  try {
+    const err = e && typeof e === "object" ? e : { name: "Error", message: String(e == null ? "" : e) };
+    const message = crashText(err, err.message, kind !== "call");
+    if (!message) return;
+    const view = String(state.view || "");
+    const key = kind + "|" + view + "|" + message;
+    if (crashSent[key] || crashCount >= 5) return;
+    crashSent[key] = 1; crashCount += 1;
+    const q = new URLSearchParams();
+    q.set("k", kind); q.set("m", message); q.set("v", view.slice(0, 40));
+    if (err.name) q.set("n", String(err.name).slice(0, 40));
+    if (p().layout) q.set("l", String(p().layout).slice(0, 40));
+    q.set("h", window.openai ? "chatgpt" : mcp && mcp.assistant === "Claude" ? "claude" : "");
+    if (extra && extra.tool) q.set("t", extra.tool);
+    if (curMode()) q.set("d", curMode());
+    q.set("g", String(curLang() || "").slice(0, 12));
+    q.set("w", String(window.innerWidth || 0));
+    const frames = crashFrames(err);
+    if (frames) q.set("f", frames);
+    q.set("b", CRASH_BUILD);
+    if (p().crashTest) q.set("stage", "test");
+    q.set("r", String(Date.now()));
+    if (!p().crash) { crashQueue.push(q.toString()); if (crashQueue.length > 5) crashQueue.shift(); return; }
+    crashSend(q.toString());
+  } catch (e2) {}
+}
+window.addEventListener("error", (e) => crashReport("error", e.error || { name: "Error", message: e.message || "" }), { passive: true });
+window.addEventListener("unhandledrejection", (e) => crashReport("rejection", e.reason), { passive: true });
+// ---- End of the card's crash reports (plugin-crashes.ts; scripts/check-plugin-crashes.ts runs this block) ----
 let sentHeight = 0;
 function tellHeight() {
   const h = Math.ceil(document.documentElement.getBoundingClientRect().height);
@@ -750,6 +832,7 @@ function receive(sc) {
     if (sc.plugin && sc.plugin.businessName) state.bizName = sc.plugin.businessName;
   }
   if (!state.plugin) return;
+  flushCrashes();
   if (sc.view === "menu" || !sc.view) { if (state.view === "loading") state.view = "menu"; }
   else {
     state.data[sc.view] = sc[sc.view];
@@ -791,7 +874,7 @@ function receive(sc) {
 }
 function pickStructured(res) {
   if (!res) return null;
-  if (res.isError) throw new Error(firstSentence((res.content || []).map((c) => c.text).filter(Boolean).join(" ")) || "That did not work.");
+  if (res.isError) { const e = new Error(firstSentence((res.content || []).map((c) => c.text).filter(Boolean).join(" ")) || "That did not work."); e.toolResult = true; throw e; }
   if (res.structuredContent) return res.structuredContent;
   const r = res.result;
   return r && typeof r === "object" && r.structuredContent ? r.structuredContent : null;
@@ -918,12 +1001,18 @@ async function run(tool, args, fallbackPrompt, onNone) {
   save();
   if (!inCard() || !tool) { ask(fallbackPrompt); return; }
   state.busy = true; state.error = ""; render();
+  let answered = false;
   try {
-    const sc = pickStructured(await callFirst(tool, withLang(Object.assign({}, biz(), args))));
+    const raw = await callFirst(tool, withLang(Object.assign({}, biz(), args)));
+    answered = true;
+    const sc = pickStructured(raw);
     state.busy = false;
     if (sc) receive(sc); else if (onNone) onNone(); else ask(fallbackPrompt);
   } catch (e) {
     state.busy = false;
+    // The tool's own answer (toolResult) is not a crash. A call that did not go through is reported as that, and
+    // an error in drawing what came back as the card's error (plugin-crashes.ts).
+    if (!(e && e.toolResult)) crashReport(answered ? "error" : "call", e, { tool });
     // 0.24.0: a restricted part needs the customer signed in, which the chat asks for; the card cannot.
     const locked = (p().restricted || []).indexOf(tool) >= 0 && fallbackPrompt;
     state.error = locked ? "This part needs you to sign in first." : (e && e.message) || "That did not run.";
@@ -1470,6 +1559,17 @@ function openDeck() {
   if (canMode() && curMode() !== "fullscreen") displayMode("fullscreen");
   render();
 }
+// 0.154.0 (\`sessionDeck\`): a session's own slides open in the same viewer. The deck is kept on the open deck itself
+// (state.deck.d), so the viewer reads one deck whether it is the menu's or a session's, and Closing returns to the session.
+function openSessionDeck(id) {
+  const x = findSession(id);
+  if (!x || !x.deck || !x.deck.count) return;
+  state.deck = { i: 0, from: state.view, mode: curMode(), d: { title: x.title, count: x.deck.count, ratio: x.deck.ratio, src: x.deck.src } };
+  state.view = "deck"; state.error = "";
+  if (canMode() && curMode() !== "fullscreen") displayMode("fullscreen");
+  render();
+}
+const deckOf = () => (state.deck && state.deck.d) || p().deck;
 function closeDeck() {
   const g = state.deck;
   if (!g) return;
@@ -1477,16 +1577,16 @@ function closeDeck() {
   if (canMode() && curMode() === "fullscreen" && g.mode !== "fullscreen") { displayMode(g.mode); setTimeout(render, 250); }
   render();
 }
-const slideSrc = (i) => p().deck.src + i;
+const slideSrc = (i) => deckOf().src + i;
 function deckView() {
-  const d = p().deck, i = state.deck.i;
+  const d = deckOf(), i = state.deck.i;
   return '<div class="deck' + (curMode() === "fullscreen" ? " fs" : "") + '" tabindex="-1" style="--r:' + Math.max(0.75, Number(d.ratio) || 1.778) + '"><div class="dkp"><i></i></div>' +
     '<div class="dks"><img data-slide alt=""><div class="dkm" role="status" hidden>' + esc(tr("This slide could not be shown. Open the menu again.")) + "</div></div>" +
     '<div class="dkn"><button class="btn" data-dkx>' + esc(tr("Close")) + "</button><b>" + esc(tr(d.title)) + '</b><span aria-live="polite" data-dkc></span><button class="btn" data-dk="-1">' + esc(tr("Previous")) + '</button><button class="btn go" data-dk="1">' + esc(tr("Next")) + "</button></div></div>";
 }
 // A step changes the slide in place, so the card does not blink between slides; the next one is loaded ahead.
 function showSlide(app) {
-  const box = app.querySelector(".deck"), d = p().deck, g = state.deck;
+  const box = app.querySelector(".deck"), d = deckOf(), g = state.deck;
   if (!box || !d || !g) return;
   const img = box.querySelector("[data-slide]"), msg = box.querySelector(".dkm");
   msg.hidden = true; img.hidden = false;
@@ -1500,9 +1600,9 @@ function showSlide(app) {
   if (g.i + 1 < d.count) new Image().src = slideSrc(g.i + 1);
 }
 function stepDeck(by) {
-  const g = state.deck;
-  if (!g || !p().deck) return;
-  const i = Math.max(0, Math.min(p().deck.count - 1, g.i + by));
+  const g = state.deck, d = deckOf();
+  if (!g || !d) return;
+  const i = Math.max(0, Math.min(d.count - 1, g.i + by));
   if (i !== g.i) { g.i = i; showSlide(document.getElementById("app")); }
 }
 document.addEventListener("keydown", (e) => {
@@ -2592,13 +2692,15 @@ function houseView() {
 const partyFields = () => trip1() ? guestPicker() : '<div class="row three">' + field("cadults", "Adults", { type: "number", min: 1, placeholder: "2" }) + field("ckids", "Children", { type: "number", placeholder: "0" }) + field("cdogs", "Dogs", { type: "number", placeholder: "0" }) + "</div>";
 const party = () => trip1() ? guests() : clean({ adults: Math.max(1, Math.floor(num("cadults") || 2)), children: Math.floor(num("ckids") || 0) || undefined, dogs: Math.floor(num("cdogs") || 0) || undefined });
 const INTERESTS = [["beaches", "Beaches"], ["food", "Food"], ["nature", "Nature & wildlife"], ["golf", "Golf"], ["tennis", "Tennis"], ["shopping", "Shopping"], ["history", "History"], ["day-trips", "Day trips"], ["family-activities", "Family"], ["relax", "Relax"]];
+// 0.155.0 (\`savedPicksFirst\`, concierge.savedFirst): one saved pick or several, in the card's language.
+const savedNote = (n) => (conc() || {}).savedFirst ? esc(n === 1 ? tr("Your saved pick is planned first.") : fill("Your {n} saved picks are planned first.", { n: n })) : "Your " + n + " saved picks are planned first.";
 function planFormView() {
   const o = opt("plan"), ints = (state.f.cints || "").split(",").filter(Boolean), pace = state.f.cpace || "balanced";
   return '<div class="form">' + top(o ? o.title : "Plan my stay") + '<div class="hint">' + esc((o && o.description) || "") + "</div>" +
     '<div class="row">' + field("start", "Arrive", { type: "date" }) + field("end", "Leave", { type: "date" }) + '</div><div class="qs">' + whenChips() + "</div>" + partyFields() + (trip1() && trip1().homes.length ? stayAtField() : "") +
     '<div class="qlabel">What do you enjoy?</div><div class="qs" style="margin-top:0">' + INTERESTS.map((i) => chip(esc(i[1]), "data-cint", i[0], ints.indexOf(i[0]) >= 0)).join("") + "</div>" +
     '<div class="qlabel">Pace</div><div class="qs" style="margin-top:0">' + [["relaxed", "Relaxed"], ["balanced", "Balanced"], ["packed", "Packed"]].map((x) => chip(x[1], "data-cpace", x[0], pace === x[0])).join("") + "</div>" +
-    (tripList().length ? '<div class="note">Your ' + tripList().length + " saved picks are planned first.</div>" : "") + errLine() +
+    (tripList().length ? '<div class="note">' + savedNote(tripList().length) + "</div>" : "") + errLine() +
     '<div class="actions">' + primary("Plan my stay", "cplan") + "</div></div>";
 }
 function planView() {
@@ -2606,7 +2708,7 @@ function planView() {
   if (trip1() && d.where) return tripPlanView();
   const day = (x) => '<div class="cday"><div class="cdh">' + esc(x.label) + "</div>" + x.items.map((i) =>
     '<div class="cslot"><small>' + esc(i.part) + "</small><div>" + (i.place ? '<b>' + esc(i.place.name) + "</b>" + (i.place.distance ? " <span>" + esc(i.place.distance) + "</span>" : "") + (i.place.why ? '<p>' + esc(i.place.why) + "</p>" : "") : "") + (i.note ? '<p class="cnote">' + esc(i.note) + "</p>" : "") +
-      (i.place ? '<div class="acts">' + '<button class="link" data-tsave="' + esc(i.place.name) + '">' + (inTrip(i.place.name) ? "✓ Saved" : "♡ Save") + "</button>" + (i.place.mapsUrl ? '<button class="link" data-href="' + esc(i.place.mapsUrl) + '">Directions</button>' : "") + '<button class="link" data-own="1" data-ask="' + esc(pickQ(i.place, d)) + '">Ask ' + esc(AI()) + "</button></div>" : "") + "</div></div>").join("") +
+      (i.place ? '<div class="acts">' + '<button class="link" data-tsave="' + esc(i.place.name) + '">' + (inTrip(i.place.name) || i.saved ? "✓ Saved" : "♡ Save") + "</button>" + (i.place.mapsUrl ? '<button class="link" data-href="' + esc(i.place.mapsUrl) + '">Directions</button>' : "") + '<button class="link" data-own="1" data-ask="' + esc(pickQ(i.place, d)) + '">Ask ' + esc(AI()) + "</button></div>" : "") + "</div></div>").join("") +
     (x.events || []).map((e) => '<div class="cslot cev"><small>On</small><div><b>' + esc(e.name) + "</b>" + (e.place ? " <span>" + esc(e.place) + "</span>" : "") + (e.url ? ' <button class="link" data-href="' + esc(e.url) + '">Its page</button>' : "") + "</div></div>").join("") + "</div>";
   const homes = (d.homes || []).map((h) => '<div class="it"><div class="nm"><b>' + esc(h.name) + "</b><b>" + esc(h.total) + '</b></div><div class="bl">' + esc(h.nights + " nights · " + h.nightly + " a night on average") + (h.capacity ? " · sleeps " + h.capacity : "") + "</div>" +
     '<div class="acts"><button class="btn go" data-cbook="' + esc(h.id) + '">Check availability & book</button></div></div>').join("");
@@ -2636,6 +2738,75 @@ function matchView() {
   return top(capw(cw().homes) + " for " + ((d.party || {}).text || "your group")) + '<div class="list" style="margin-top:10px">' + rows + "</div>" +
     '<div class="note">From ' + esc(possOf(hostName(d))) + " published details and rates. The availability check confirms the dates and the price.</div>";
 }
+// 0.156.0 (homeDescriptions, homeListDetails): a home's listing in parts instead of one block. The description splits
+// on "•" or a new line; its first lines of short "·" facts become a strip of facts (a number and its word per cell) with
+// the rest of those facts as lines; the next piece (or a long paragraph's first sentence) leads and the rest folds under
+// Read more, one line per piece; a web address in it is a link showing its site. Amenities are a two-column "What this
+// place offers" list, six shown and the rest under Show all. Emojis show only in the strip of facts: every other line
+// has a plain dot, and a description's emojis are dropped there. What the amenities already say is left out of Read
+// more (unsaid). All of it is the business's own text, drawn as text.
+const EMO = /^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator})*)\s*/u;
+const URLS = /https:\/\/[^\s<>"']+/g;
+const emoSplit = (s) => { const m = EMO.exec(s); return m ? { e: m[1], t: s.slice(m[0].length) } : { e: "", t: s }; };
+const linkHost = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+function richLine(s) {
+  const urls = (s.match(URLS) || []).map((u) => u.replace(/[.,;:)]+$/, ""));
+  const text = s.replace(URLS, "").replace(/\s*[:\-–—]\s*$/, "").replace(/\s{2,}/g, " ").trim();
+  return esc(text) + urls.map((u) => (text ? " " : "") + '<button class="link" data-href="' + esc(u) + '">' + esc(linkHost(u) || u) + " ↗</button>").join("");
+}
+// The facts strip: a number with a short word ("2 bedrooms", "sleeps 6") is a cell; other facts (an address) are lines under it.
+const factCell = (x) => { const f = emoSplit(x), a = /^(\d[\d,.]*)\s+(\p{L}[\p{L} .'-]{0,15}?(?:\s*\([^()]{1,40}\))?)$/u.exec(f.t), b = /^(\p{L}[\p{L} '-]{0,15}?)\s+(\d[\d,.]*)$/u.exec(f.t); return a ? { e: f.e, v: a[1], l: a[2] } : b ? { e: f.e, v: b[2], l: b[1] } : null; };
+// What the amenities already say: a part of a Read more line (split at ", " or ";" outside brackets, then at "and")
+// is said already when one amenity's every word is in it and it adds at most one word of its own ("Private dock",
+// "beach chairs supplied", "chase loungers at the water"). Such parts are left out from the start and the end of a
+// line, never from its middle, so a sentence still reads as written; a line with nothing left is left out.
+const SAID_SKIP = new Set("a an the and or with of on in at to for by from your our its it's their own each every all both there is are has have plenty lots some free included supplied provided available use premise premises".split(" "));
+const saidWords = (t) => String(t).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w && !SAID_SKIP.has(w)).map((w) => (w.length > 3 && /s$/.test(w) && !/ss$/.test(w) ? w.slice(0, -1) : w));
+const saidPart = (part, ams) => { const w = saidWords(part); if (!w.length) return true; return ams.some((a) => a.length && a.every((x) => w.indexOf(x) >= 0) && w.filter((x) => a.indexOf(x) < 0).length <= 1); };
+function unsaid(line, ams) {
+  if (!ams.length || /https:\/\//.test(line)) return line;
+  const bits = []; let depth = 0, cur = "";
+  for (let k = 0; k < line.length; k++) {
+    const ch = line[k];
+    if (ch === "(") depth++;
+    if (ch === ")") depth = Math.max(0, depth - 1);
+    if (depth === 0 && (ch === ";" || (ch === "," && /\s/.test(line[k + 1] || "")))) { bits.push(cur, ch); cur = ""; } else cur += ch;
+  }
+  bits.push(cur);
+  const n = (bits.length + 1) / 2, said = [];
+  for (let k = 0; k < n; k++) { const part = bits[2 * k].trim().replace(/[.!?]+$/, ""); said.push(!part || part.split(/\s+and\s+/i).every((x) => saidPart(x, ams))); }
+  let from = 0, to = n - 1;
+  while (from <= to && said[from]) from++;
+  while (to >= from && said[to]) to--;
+  if (from > to) return "";
+  if (from === 0 && to === n - 1) return line;
+  let out = bits[2 * from].trim();
+  for (let k = from + 1; k <= to; k++) out += bits[2 * k - 1] + " " + bits[2 * k].trim();
+  out = out.replace(/[.!?]+$/, "");
+  const end = (line.trim().match(/[.!?]$/) || [""])[0];
+  return out.charAt(0).toUpperCase() + out.slice(1) + end;
+}
+const dot = '<span class="ld" aria-hidden="true"></span>';
+function listingBody(h) {
+  let parts = String(h.description || "").split(/\s*(?:•|\n)+\s*/).map((x) => x.trim()).filter(Boolean);
+  let facts = [];
+  const factLine = (x) => { const f = x.split(/\s+·\s+/); return f.length > 1 && f.every((y) => y.length <= 70 && !/https:\/\//.test(y)) ? f : null; };
+  while (parts.length > 1 && factLine(parts[0])) { facts = facts.concat(factLine(parts[0])); parts = parts.slice(1); }
+  const one = parts.length === 1 && parts[0].length > 220 ? /^(.{40,}?[.!?])\s+(\S[\s\S]*)$/.exec(parts[0]) : null;
+  if (one) parts = [one[1], one[2]];
+  const cells = facts.map(factCell).filter(Boolean), lines = facts.filter((x) => !factCell(x)).map(emoSplit);
+  if (h.capacity && !cells.some((c) => /sleep|guest/i.test(c.l))) cells.push({ e: "👥", v: String(h.capacity), l: "Sleeps" });
+  const am = h.amenities || [], ams = am.map(saidWords);
+  const lead = parts[0] ? emoSplit(parts[0]) : null, more = parts.slice(1).map((x) => unsaid(emoSplit(x).t, ams)).filter(Boolean);
+  const item = (html) => "<li>" + dot + "<span>" + html + "</span></li>";
+  return '<div class="ldesc">' +
+    (cells.length ? '<div class="lstrip">' + cells.map((c) => '<div class="lcell"><span class="lico" aria-hidden="true">' + esc(c.e) + "</span><b>" + esc(c.v) + "</b><small>" + esc(c.l) + "</small></div>").join("") + "</div>" : "") +
+    (lines.length ? '<ul class="llines">' + lines.map((x) => item(richLine(x.t))).join("") + "</ul>" : "") +
+    (lead ? '<p class="llead">' + richLine(lead.t) + "</p>" : "") +
+    (more.length ? '<details class="lmore"><summary>' + esc(tr("Read more")) + '</summary><ul class="llist">' + more.map((x) => item(richLine(x))).join("") + "</ul></details>" : "") +
+    (am.length ? '<div class="lofh">' + esc(tr("What this place offers")) + '</div><ul class="loffers">' + am.slice(0, 6).map((a) => item(esc(a))).join("") + "</ul>" +
+      (am.length > 6 ? '<details class="lall"><summary><span class="lon">' + esc(fill("Show all {n} amenities", { n: am.length })) + '</span><span class="loff">' + esc(tr("Show fewer")) + '</span></summary><ul class="loffers">' + am.slice(6).map((a) => item(esc(a))).join("") + "</ul></details>" : "") : "") + "</div>";
+}
 // 0.121.0 (propertyList): every home, each with its way to the booking screen.
 function homesView() {
   const o = opt("homes");
@@ -2644,7 +2815,7 @@ function homesView() {
     const chips = (h.capacity ? ['Sleeps ' + h.capacity] : []).concat(h.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
     return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") +
       '<div class="nm"><b>' + esc(h.name) + "</b>" + (h.price ? '<span class="pr">' + esc(h.price) + "</span>" : "") + "</div>" + (h.price ? '<div class="per">a night</div>' : "") +
-      (h.description ? '<div class="bl">' + esc(h.description) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") +
+      (p().homeListDetails ? listingBody(h) : (h.description ? '<div class="bl">' + esc(h.description) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "")) +
       '<div class="acts"><button class="btn go" data-hbook="' + esc(h.id) + '">Find availability & book</button></div>' + (pic ? "</div>" : "") + "</div>";
   }).join("");
   return top(o ? o.title : "All property listings") + '<div class="stay"><div class="list">' + cards + '</div><div class="note">Published rates. The availability check confirms the dates and the price.</div></div>' + links("");
@@ -2774,7 +2945,7 @@ function tripPlanView() {
   const d = state.data.plan, w = d.where, h = w.home;
   const place = (i) => '<b>' + esc(i.place.name) + "</b>" + (i.place.distance ? " <span>" + esc(i.place.distance) + "</span>" : "") + (i.place.why ? "<p>" + esc(i.place.why) + "</p>" : "") + (i.place.note ? "<p>“" + esc(i.place.note) + "”</p>" : "");
   const day = (x) => '<div class="cday"><div class="cdh">' + esc(x.label) + "</div>" + x.items.map((i) => '<div class="cslot"><small>' + esc(i.part) + "</small><div>" + (i.place ? place(i) : "") + (i.note ? '<p class="cnote">' + esc(i.note) + "</p>" : "") +
-    (i.place ? '<div class="acts"><button class="link" data-tsave="' + esc(i.place.name) + '">' + (inTrip(i.place.name) ? "✓ Saved" : "♡ Save") + "</button>" + (i.place.mapsUrl ? '<button class="link" data-href="' + esc(i.place.mapsUrl) + '">Directions</button>' : "") + '<button class="link" data-own="1" data-ask="' + esc(pickQ(i.place, d)) + '">Ask ' + esc(AI()) + "</button></div>" : "") + "</div></div>").join("") +
+    (i.place ? '<div class="acts"><button class="link" data-tsave="' + esc(i.place.name) + '">' + (inTrip(i.place.name) || i.saved ? "✓ Saved" : "♡ Save") + "</button>" + (i.place.mapsUrl ? '<button class="link" data-href="' + esc(i.place.mapsUrl) + '">Directions</button>' : "") + '<button class="link" data-own="1" data-ask="' + esc(pickQ(i.place, d)) + '">Ask ' + esc(AI()) + "</button></div>" : "") + "</div></div>").join("") +
     (x.events || []).map((e) => '<div class="cslot cev"><small>On</small><div><b>' + esc(e.name) + "</b>" + (e.place ? " <span>" + esc(e.place) + "</span>" : "") + (e.url ? ' <button class="link" data-href="' + esc(e.url) + '">Its page</button>' : "") + "</div></div>").join("") + "</div>";
   const who = guestLine(d.party, ", ");
   const at = '<div class="form planat"><label><span>Where are you staying?</span><select data-planat><option value="none">Not decided</option>' + homeOptions(h ? h.id : "") + "</select></label></div>";
@@ -3233,26 +3404,62 @@ const calButtons = (x, style) => (calLink(x)
   ? '<div class="qlabel" style="' + style + '">Add to calendar</div><div class="actions" style="margin-top:6px"><button class="btn" data-href="' + esc(x.calendar) + '">' + icon("calendar") + "Google Calendar</button>" +
     (calFile(x.file) ? '<button class="btn" data-href="' + esc(x.file) + '">' + icon("bell") + "Calendar file</button>" : "") + "</div>"
   : "");
-const evPaneSheet = (kind, label, inner) => '<div class="fly" data-act="mflyx"><div class="sheet" role="dialog" aria-label="' + esc(label) + '">' +
-  '<div class="bar-top"><span class="kd">' + kind + '</span><button class="link" data-act="mflyx">Close ✕</button></div>' + inner + "</div></div>";
-function sessionFly(x, biz) {
-  const when = [x.day, [x.start, x.end].filter(Boolean).join("–")].filter(Boolean).join(" · ");
-  const ask = listMode() !== "off";
-  const prompt = "Tell me more about the session \"" + x.title + "\" at " + biz + (when ? ", " + when : "") + ": what it covers and who it suits. Use what " + biz + " published; tell me which parts are not from its agenda.";
-  return evPaneSheet("Session", x.title,
-    '<div class="mhero" style="margin-top:8px"><div><b>' + esc(x.title) + "</b><span>" + esc(when) + "</span>" + (x.format ? '<div style="margin-top:6px"><span class="lvl" style="margin:0">' + esc(x.format) + "</span></div>" : "") + "</div></div>" +
-    (x.stage ? '<div class="qlabel" style="margin-top:12px">Where</div><div class="bl" style="margin-top:3px">' + esc(x.stage) + "</div>" : "") +
-    (x.speakers ? '<div class="qlabel" style="margin-top:12px">Speakers</div><div class="bl" style="margin-top:3px">' + esc(x.speakers) + "</div>" : "") +
-    (x.description ? '<p class="about">' + esc(x.description) + "</p>" : "") +
-    calButtons(x, "margin-top:12px") + (calFile(x.file) ? '<div class="note">' + "The calendar file reminds you 15 minutes before." + "</div>" : "") +
-    (ask ? '<div class="actions" style="margin-top:14px"><button class="primary" data-own="1" data-ask="' + esc(prompt) + '">Ask about this session</button></div><div class="note"><b>The answer appears in the chat below this card.</b></div>' : '<div class="note">As published in ' + esc(biz) + "&rsquo;s agenda.</div>"));
+// 0.154.0 (\`sessionDetails\`, \`sessionDeck\`): a session's page says more. From here on a session is one item with the same fields
+// wherever it was listed (event-guide.ts \`sessionItem\`): the agenda's, a speaker's Speaks in, or Who should I meet's. Its id is its key,
+// so it opens from a speaker's list too: in the panel beside the list on a computer, on its own page on a phone.
+const findSession = (id) => ((state.data.agenda || {}).items || []).filter((x) => x.id === id)[0] || Object.keys(state.spk).map((k) => state.spk[k]).flatMap((sp) => sp.sessions || []).filter((x) => x.id === id)[0] || null;
+// The session in the panel beside a list (agenda, speakers, Who should I meet), when one is open.
+const flySession = () => (evPanel() && String(state.fly || "").indexOf("ses:") === 0 ? findSession(state.fly.slice(4)) : null);
+const eventBiz = () => (state.data.agenda || {}).business || (state.data.speakers || {}).business || (state.data.meet || {}).business || "the event";
+// A prompt the organiser wrote for a session goes to the assistant as the customer's own question, with the session named
+// first so the answer comes from the event's programme. Nothing else is sent, and the card stays on the session.
+const sessionPrompt = (x, biz, prompt) => "About the session \"" + x.title + "\" at " + biz + (x.day ? " (" + [x.day, [x.start, x.end].filter(Boolean).join("–")].filter(Boolean).join(", ") + ")" : "") + ": " + prompt;
+function askHere(prompt, b) {
+  save();
+  if (oa() && oa().sendFollowUpMessage) oa().sendFollowUpMessage({ prompt, scrollToBottom: true });
+  else window.parent.postMessage({ jsonrpc: "2.0", id: Date.now(), method: "ui/message", params: { role: "user", content: [{ type: "text", text: prompt }] } }, "*");
+  if (window.innerWidth >= 640 && curMode() === "inline" && canMode()) displayMode("pip");
+  b.textContent = tr("Asked \u2713") + " " + AI() + "\u2019s answer is in the chat";
+  b.disabled = true;
 }
+// What 0.154.0 adds to a session: its details, its prompt buttons (only where Ask is allowed, as Ask about this session is), and its slides.
+const sessionExtras = (x, ask, biz) =>
+  (x.details ? '<p class="about pre">' + esc(x.details) + "</p>" : "") +
+  ((x.prompts || []).length && ask ? '<div class="qlabel" style="margin-top:12px">' + esc(tr("Ask about this session")) + '</div><div class="qs">' + x.prompts.map((a) => '<button class="q" data-sprompt="' + esc(sessionPrompt(x, biz, a.prompt)) + '" data-slabel="' + esc(a.label) + '">' + esc(a.label) + "</button>").join("") + "</div>" + '<div class="note"><b>' + esc(tr("The answer appears in the chat below this card.")) + "</b></div>" : "") +
+  (x.deck && x.deck.count ? '<div class="actions" style="margin-top:12px"><button class="btn go" data-sdeck="' + esc(x.id) + '">' + icon("slides") + esc(tr("Slides")) + "</button></div>" : "");
+const sessionWhen = (x) => [x.day, [x.start, x.end].filter(Boolean).join("–")].filter(Boolean).join(" · ");
+// A session's page: what the event published, then what 0.154.0 adds, then Ask about this session where it is allowed.
+function sessionBody(x, biz, ask) {
+  const prompt = "Tell me more about the session \"" + x.title + "\" at " + biz + (x.day ? ", " + sessionWhen(x) : "") + ": what it covers and who it suits. Use what " + biz + " published; tell me which parts are not from its agenda.";
+  return '<div class="mhero" style="margin-top:8px"><div><b>' + esc(x.title) + "</b><span>" + esc(sessionWhen(x)) + "</span>" + (x.format ? '<div style="margin-top:6px"><span class="lvl" style="margin:0">' + esc(x.format) + "</span></div>" : "") + "</div></div>" +
+    (x.stage ? '<div class="qlabel" style="margin-top:12px">' + esc(tr("Where")) + '</div><div class="bl" style="margin-top:3px">' + esc(x.stage) + "</div>" : "") +
+    (x.speakers ? '<div class="qlabel" style="margin-top:12px">' + esc(tr("Speakers")) + '</div><div class="bl" style="margin-top:3px">' + esc(x.speakers) + "</div>" : "") +
+    (x.description ? '<p class="about">' + esc(x.description) + "</p>" : "") +
+    sessionExtras(x, ask, biz) +
+    calButtons(x, "margin-top:12px") + (calFile(x.file) ? '<div class="note">' + "The calendar file reminds you 15 minutes before." + "</div>" : "") +
+    (ask ? '<div class="actions" style="margin-top:14px"><button class="primary" data-own="1" data-ask="' + esc(prompt) + '">' + esc(tr("Ask about this session")) + "</button></div><div class=\"note\"><b>" + esc(tr("The answer appears in the chat below this card.")) + "</b></div>" : '<div class="note">As published in ' + esc(biz) + "&rsquo;s agenda.</div>");
+}
+// The panel beside a list on a computer. \`back\`: a link to the speaker whose list opened it.
+const evPaneSheet = (kind, label, inner, back) => '<div class="fly" data-act="mflyx"><div class="sheet" role="dialog" aria-label="' + esc(label) + '">' +
+  '<div class="bar-top"><span class="kd">' + kind + "</span>" + (back || "") + '<button class="link" data-act="mflyx">Close ✕</button></div>' + inner + "</div></div>";
+function sessionFly(x, biz) {
+  const from = state.flyBack && String(state.flyBack).indexOf("spk:") === 0 ? state.spk[state.flyBack.slice(4)] : null;
+  return evPaneSheet("Session", x.title, sessionBody(x, biz, listMode() !== "off"), from ? '<button class="link" data-act="sflyback">&larr; ' + esc(from.name) + "</button>" : "");
+}
+// On a phone a session opened from a speaker's list is its own page, with Back to the speaker.
+function sessionView() {
+  const x = findSession(state.ses);
+  if (!x) { state.view = "speaker"; return speakerView(); }
+  return '<div class="bar-top"><h3>' + esc(tr("Session")) + '</h3><button class="link" data-act="sessback">&larr; ' + esc(tr("Back")) + "</button></div>" + sessionBody(x, eventBiz(), listMode() !== "off");
+}
+// A speaker's sessions as rows: from 0.154.0 one with an id opens (in the panel beside the list, or on its own page on a phone).
+const speaksIn = (x) => x.sessions || [];
+const speaksRows = (x, joiner) => speaksIn(x).map((s) => '<div class="it">' + (s.id ? '<button class="rowb" data-ses="' + esc(s.id) + '">' : "") + '<div class="nm"><b>' + esc(s.title) + '</b><span class="qlabel">' + esc([s.day, s.start].filter(Boolean).join(joiner)) + "</span></div>" + (s.id ? "</button>" : "") + "</div>").join("");
 function speakerFly(x, biz) {
-  const sessions = x.sessions || [];
   return evPaneSheet("Speaker", x.name,
     '<div class="mhero" style="margin-top:8px"><div><b>' + esc(x.name) + "</b><span>" + esc([x.title, x.company].filter(Boolean).join(", ")) + "</span></div></div>" +
     (x.bio ? '<p class="about">' + esc(x.bio) + "</p>" : "") +
-    (sessions.length ? '<div class="qlabel" style="margin-top:12px">Speaks in</div><div class="list" style="margin-top:6px">' + sessions.map((s) => '<div class="it"><div class="nm"><b>' + esc(s.title) + '</b><span class="qlabel">' + esc([s.day, s.start].filter(Boolean).join(" · ")) + "</span></div></div>").join("") + "</div>" : "") +
+    (speaksIn(x).length ? '<div class="qlabel" style="margin-top:12px">Speaks in</div><div class="list" style="margin-top:6px">' + speaksRows(x, " · ") + "</div>" : "") +
     (/^https:\/\//.test(x.linkedin || "") ? '<div class="actions" style="margin-top:14px"><button class="btn" data-href="' + esc(x.linkedin) + '">LinkedIn</button></div>' : "") +
     '<div class="note">As published by ' + esc(biz) + ".</div>");
 }
@@ -3275,10 +3482,10 @@ function agendaView() {
     const open = state.ses === x.id;
     return sub + '<div class="it"><button class="rowb" data-ses="' + esc(x.id) + '"><div class="nm"><b>' + esc(x.title) + '</b><span class="qlabel">' + esc([x.start, x.end].filter(Boolean).join("–")) + "</span></div>" +
       '<div class="bl' + (open ? "" : " clamp") + '">' + esc([x.format, x.stage, x.speakers].filter(Boolean).join(" · ")) + "</div>" + (open && x.description ? '<div class="bl">' + esc(x.description) + "</div>" : "") + "</button>" +
-      // 0.84.0: an open session can be added to the customer's own calendar.
-      (open ? calButtons(x, "margin-top:8px") : "") + "</div>";
+      // 0.84.0: an open session can be added to the customer's own calendar. 0.154.0: its details, prompts and slides.
+      (open ? calButtons(x, "margin-top:8px") + sessionExtras(x, listMode() !== "off", d.business || "the event") : "") + "</div>";
   }).join("");
-  const flyS = evPanel() && String(state.fly || "").indexOf("ses:") === 0 ? items.filter((x) => "ses:" + x.id === state.fly)[0] : null;
+  const flyS = flySession();
   return head + '<div class="list">' + rows + "</div>" + (d.more ? '<div class="note">' + d.more + " more: choose a day or search.</div>" : "") + errLine() + links("agenda") +
     (flyS ? sessionFly(flyS, d.business || "the event") : "");
 }
@@ -3289,18 +3496,18 @@ function speakersView() {
   const head = top(o ? o.title : "Speakers") + '<div class="find"><input type="search" data-f="pq" data-enter="pfind" value="' + esc(state.f.pq || "") + '" placeholder="A name, a company or a topic"><button class="btn" data-act="pfind">Search</button></div><div style="height:8px"></div>';
   const items = d.items || [];
   if (!items.length) return head + '<div class="empty">' + (d.query ? 'No speaker matches "' + esc(d.query) + '".' : "No speakers are published here yet.") + "</div>" + errLine() + links("speakers");
+  const flyX = evPanel() && String(state.fly || "").indexOf("spk:") === 0 ? state.spk[state.fly.slice(4)] : null, flyS = flySession();
   return head + '<div class="list">' + items.map((x) => '<div class="it"><button class="rowb" data-spk="' + esc(x.id) + '"><div class="nm"><b>' + esc(x.name) + "</b></div>" +
     '<div class="bl clamp">' + esc([x.title, x.company].filter(Boolean).join(", ")) + "</div></button></div>").join("") + "</div>" +
     (d.more ? '<div class="note">' + d.more + " more: search to narrow the list.</div>" : "") + errLine() + links("speakers") +
-    (evPanel() && String(state.fly || "").indexOf("spk:") === 0 && state.spk[state.fly.slice(4)] ? speakerFly(state.spk[state.fly.slice(4)], d.business || "the event") : "");
+    (flyX ? speakerFly(flyX, d.business || "the event") : "") + (flyS ? sessionFly(flyS, d.business || "the event") : "");
 }
 function speakerView() {
   const x = state.spk[state.sel];
   if (!x) return speakersView();
-  const sessions = x.sessions || [];
   return top(x.name) + (x.title || x.company ? '<div class="sum"><div><b>' + esc(x.title || x.company) + "</b><span>" + esc(x.title ? x.company : "") + "</span></div></div>" : "") +
     (x.bio ? '<p class="about" style="margin:0 0 4px">' + esc(x.bio) + "</p>" : "") +
-    (sessions.length ? '<div class="qlabel" style="margin-top:12px">Speaks in</div><div class="list" style="margin-top:6px">' + sessions.map((s) => '<div class="it"><div class="nm"><b>' + esc(s.title) + '</b><span class="qlabel">' + esc([s.day, s.start].filter(Boolean).join(" ")) + "</span></div></div>").join("") + "</div>" : "") +
+    (speaksIn(x).length ? '<div class="qlabel" style="margin-top:12px">Speaks in</div><div class="list" style="margin-top:6px">' + speaksRows(x, " ") + "</div>" : "") +
     (x.linkedin ? '<div class="actions" style="margin-top:14px"><button class="btn" data-href="' + esc(x.linkedin) + '">LinkedIn</button></div>' : "");
 }
 function exhibitorsView() {
@@ -3454,7 +3661,8 @@ function meetView() {
   return head + companies + speakers + errLine() + again +
     '<div class="note">' + "Matched by the words in what the event published. It is not a recommendation." + '</div><div class="note" style="margin-top:4px">' + "You contact a company directly; nobody introduces you or passes a message on." + "</div>" +
     (flyX ? companyFly(flyX, biz, [flyX.kind === "sponsor" ? "Sponsor" : "Exhibitor", flyX.category].filter(Boolean).join(" · "), flyX.stand ? "Stand " + flyX.stand : "", "exhibitor and sponsor list", "exh") : "") +
-    (flyS ? speakerFly(flyS, biz) : "");
+    (flyS ? speakerFly(flyS, biz) : "") +
+    (flySession() ? sessionFly(flySession(), biz) : "");
 }
 // The free meeting times the event set up in msg2ai, read when the form opens. None: the request carries no time.
 async function mtTimesLoad() {
@@ -4052,9 +4260,9 @@ function render() {
   // 0.35.0: a video that is playing is left alone when the card is drawn again for something else (a new theme).
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
-  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView };
+  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, session: sessionView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView };
   // 0.147.0: the presentation takes the whole card, also in full screen, where the menu is otherwise on the left.
-  if (state.view === "deck" && !(state.deck && p().deck)) { state.view = "menu"; state.deck = null; }
+  if (state.view === "deck" && !(state.deck && deckOf())) { state.view = "menu"; state.deck = null; }
   if (state.view === "deck") { app.classList.remove("is-split"); app.innerHTML = deckView(); wireDeck(app); return; }
   // 0.113.0 (eventsHome): the home screen is the events list.
   const homeNow = state.plugin && evHome() && (state.view === "menu" || state.view === "events");
@@ -4449,7 +4657,18 @@ function render() {
   // ---- Event guide (version 0.18.0) ----
   on('[data-act="afind"]', () => runShow("agenda", { query: v("aq"), date: (state.data.agenda || {}).date || "" }));
   on("[data-aday]", (b) => { state.f.aq = ""; runShow("agenda", { date: b.dataset.aday }); });
-  on("[data-ses]", (b) => { if (evPanel()) { state.fly = "ses:" + b.dataset.ses; render(); return; } state.ses = state.ses === b.dataset.ses ? "" : b.dataset.ses; render(); });
+  // 0.154.0: a session opens from a speaker's Speaks in too: in the panel beside the list (with a link back to the speaker), or on its own page on a phone.
+  on("[data-ses]", (b) => {
+    if (evPanel()) { state.flyBack = String(state.fly || "").indexOf("spk:") === 0 ? state.fly : ""; state.fly = "ses:" + b.dataset.ses; render(); return; }
+    if (state.view === "speaker" || state.view === "session") { state.ses = b.dataset.ses; state.view = "session"; state.error = ""; render(); return; }
+    state.ses = state.ses === b.dataset.ses ? "" : b.dataset.ses; render();
+  });
+  on('[data-act="sessback"]', () => { state.view = "speaker"; render(); });
+  on('[data-act="sflyback"]', () => { state.fly = state.flyBack || ""; state.flyBack = ""; render(); });
+  // 0.154.0 (\`sessionDetails\`): a prompt the organiser wrote for a session goes to the assistant as the customer's own question (askHere), and the session stays.
+  on("[data-sprompt]", (b) => { if (b.dataset.slabel) tap("ask", b.dataset.slabel); logAsk(b.dataset.sprompt); askHere(b.dataset.sprompt, b); });
+  // 0.154.0 (\`sessionDeck\`): the session's own slides, in the deck viewer.
+  on("[data-sdeck]", (b) => openSessionDeck(b.dataset.sdeck));
   on('[data-act="pfind"]', () => runShow("speakers", { query: v("pq") }));
   // 0.58.0: My registration.
   on('[data-act="mrsend"]', () => { const e = mrVal("mr-email") || mr().email || ""; mrCall({ action: "send_code", email: e }); });
@@ -4458,7 +4677,7 @@ function render() {
   on("[data-mredit]", (b) => { mr().edit = b.dataset.mredit; state.error = ""; render(); });
   on('[data-act="mrcancel"]', () => { mr().edit = ""; state.error = ""; render(); });
   on('[data-act="mrsave"]', (b) => mrCall({ action: "change", session: mr().token || "", ticket: b.dataset.mrt, first_name: mrVal("mr-first"), last_name: mrVal("mr-last"), new_email: mrVal("mr-mail"), phone: mrVal("mr-phone"), linkedin: mrVal("mr-linkedin"), consent: Boolean((document.getElementById("mr-consent") || {}).checked) }));
-  on("[data-spk]", (b) => { if (evPanel()) { state.fly = "spk:" + b.dataset.spk; render(); return; } state.sel = b.dataset.spk; state.view = "speaker"; state.error = ""; render(); });
+  on("[data-spk]", (b) => { if (evPanel()) { state.flyBack = ""; state.fly = "spk:" + b.dataset.spk; render(); return; } state.sel = b.dataset.spk; state.view = "speaker"; state.error = ""; render(); });
   on('[data-act="xfind"]', () => runShow("exhibitors", { query: v("xq"), category: (state.data.exhibitors || {}).category || "" }));
   on("[data-xcat]", (b) => { state.f.xq = ""; runShow("exhibitors", { category: b.dataset.xcat }); });
   on("[data-exh]", (b) => { state.sel = b.dataset.exh; if (listPanel()) { state.fly = state.sel; render(); return; } state.fly = ""; state.view = "exhibitor"; state.error = ""; render(); });
@@ -4699,6 +4918,7 @@ if (!window.openai && window.parent !== window) {
   request("ui/initialize", { appInfo: { name: "BizPlug plugin card", version: "1.0.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" }).then((init) => {
     mcp = mcpHost(init);
     post({ method: "ui/notifications/initialized" });
+    flushCrashes();
     render();
     try { new ResizeObserver(tellHeight).observe(document.documentElement); } catch (e) {}
   }, () => {});
@@ -4715,7 +4935,7 @@ function buildCard(packages: LayoutPackage[]): string {
   // 0.122.0: the kit's runtime, then each activity's screen.js as a function of its own, strict, with nothing of the card in reach.
   // 0.139.0: GamezPlug's game kit first (pure helpers, no page access), which the runtime hands to every game as ctx.kit.
   const acts = `${GAME_KIT_JS}\n${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n") + "\n" + BUILT_ACTIVITIES.filter((b) => b.game).map((b) => `ACT_GAMES[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.game}\nreturn game;\n})();`).join("\n");
-  const script = SCRIPT_SRC.replace("__LAYOUTS__", () => code).replace("__ACTIVITIES__", () => acts).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI));
+  const script = SCRIPT_SRC.replace("__LAYOUTS__", () => code).replace("__ACTIVITIES__", () => acts).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI)).replace("__BUILD__", () => JSON.stringify(BUILD));
   // 0.31.0: the layouts' own styles, each scoped under .lay-<id> (layout-check.ts), after the card's. A style
   // closing tag in a layout's CSS would end the style element, so it is taken out.
   const layoutCss = ".lay [hidden]{display:none!important}\n.lay svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" + packages.map((l) => l.css.replace(/<\/style/gi, "")).join("\n");

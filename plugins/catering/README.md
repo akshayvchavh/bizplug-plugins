@@ -1,6 +1,6 @@
 # BizPlug Catering & Events
 
-Version 0.153.0. Catering price by headcount for catering & events businesses.
+Version 0.157.0. Catering price by headcount for catering & events businesses.
 
 - Main function: Catering price by headcount
 - MCP server URL: `https://mcp.bizplug.ai/plugin/catering` (streamable HTTP, no sign-in)
@@ -33,6 +33,10 @@ Version 0.153.0. Catering price by headcount for catering & events businesses.
 
 ## Changes
 
+- **0.157.0** (18 December 2026): Vacation rentals: with several homes, the first calendar shows which nights are free and no prices. Each home's own calendar keeps its prices.
+- **0.156.0** (18 December 2026): All property listings shows each home as a clear listing: a strip of key facts, a short lead with Read more, and a What this place offers list.
+- **0.155.0** (17 December 2026): Plan my stay places every pick a guest saved before it fills the rest of the plan, and marks it as saved.
+- **0.154.0** (17 December 2026): Event guides: a session's page in the card shows more that you write about it, up to three questions visitors can ask with one tap, and, for the sessions you choose, your slides on the full screen.
 - **0.153.0** (17 December 2026): Events: your scrolling icons can be your own sponsors, every one you published, in order, with its logo and website.
 - **0.152.0** (17 December 2026): The area guide shows What's on only when you list local events, and says there are none only after a guest searches by date.
 - **0.151.0** (17 December 2026): Booking sites: pick your booking system, give each home's id, and guests choose add-ons before they book online.

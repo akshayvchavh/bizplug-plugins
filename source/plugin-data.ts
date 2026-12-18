@@ -200,8 +200,16 @@ const sessionsDataset: Dataset = {
     col("speakers", "Speakers", false, "text", "Jane Doe; John Smith", "The speakers' names, separated by semicolons, as in speakers.csv."),
     col("stage", "Where", false, "text", "Main stage", "Stage, hall or room."),
     col("description", "About", false, "text", "What the session covers.", "One or two sentences."),
+    // 0.154.0 (`sessionDetails`): a longer text and up to three prompts for the session's page in the card, in the organiser's own words (event-guide.ts).
+    col("details", "Details", false, "text", "Who the session is for, what it covers in depth and what to expect.", "From plugin version 0.154.0: up to 1500 characters, a longer text on the session's page in the card, in your own words."),
+    col("prompt1_label", "Prompt 1 button", false, "text", "What to ask the speaker", "From plugin version 0.154.0: up to 40 characters, the words on a button on the session's page."),
+    col("prompt1", "Prompt 1", false, "text", "What should I ask the speaker after this session?", "Up to 300 characters, in your own words. Sent as the visitor's own question when they press the button, and answered from your programme. Needs prompt1_label."),
+    col("prompt2_label", "Prompt 2 button", false, "text", "Sessions like this one", "Up to 40 characters, the words on the second button."),
+    col("prompt2", "Prompt 2", false, "text", "Which other sessions cover what this one does?", "Up to 300 characters. Needs prompt2_label."),
+    col("prompt3_label", "Prompt 3 button", false, "text", "Where to read next", "Up to 40 characters, the words on the third button."),
+    col("prompt3", "Prompt 3", false, "text", "Where can I read more about this session's topic?", "Up to 300 characters. Needs prompt3_label."),
   ],
-  collect: ["Copy the agenda from the event's own programme page: one row per session, with its date, times, title and speakers."],
+  collect: ["Copy the agenda from the event's own programme page: one row per session, with its date, times, title and speakers.", "Write details and prompts yourself, only where they help a visitor: what the session is for, what to ask, where to read next. Never invent a fact about a session or a speaker."],
 };
 const speakersDataset: Dataset = {
   id: "speakers",
@@ -1113,8 +1121,10 @@ export function validateCsv(d: Dataset, text: string): ValidationResult {
   if (!body.length) errors.push("No data rows under the header.");
   if (body.length > d.maxRows) errors.push(`${body.length} rows; this file takes at most ${d.maxRows}.`);
   const ids = new Set<string>();
+  let promptNotes = 0;
   body.slice(0, d.maxRows).forEach((r, i) => {
     const line = i + 2;
+    const cell = (key: string) => { const at = header.indexOf(key); return at >= 0 ? (r[at] ?? "").trim() : ""; };
     for (const c of d.columns) {
       const at = header.indexOf(c.key);
       const v = at >= 0 ? (r[at] ?? "").trim() : "";
@@ -1130,6 +1140,15 @@ export function validateCsv(d: Dataset, text: string): ValidationResult {
       const id = (r[idAt] ?? "").trim();
       if (id && ids.has(id)) errors.push(`Row ${line}: id "${id}" is used twice.`);
       ids.add(id);
+    }
+    // 0.154.0 (`sessionDetails`): a session's prompt needs its button's words, and a button its prompt; one without the other is left out (event-guide.ts).
+    if (d.id === "sessions" && promptNotes < 5) {
+      for (const n of [1, 2, 3]) {
+        const label = cell(`prompt${n}_label`), prompt = cell(`prompt${n}`);
+        if (!prompt === !label) continue;
+        warnings.push(`Row ${line}: "${prompt ? `prompt${n}` : `prompt${n}_label`}" has no "${prompt ? `prompt${n}_label` : `prompt${n}`}", so it is left out.`);
+        promptNotes++;
+      }
     }
   });
   return { ok: errors.length === 0, rows: body.length, errors: errors.slice(0, 20).concat(errors.length > 20 ? [`…and ${errors.length - 20} more.`] : []), warnings };

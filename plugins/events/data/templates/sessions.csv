@@ -1,2 +1,2 @@
-date,start,end,title,format,speakers,stage,description
-2026-09-01,09:00,09:50,Opening keynote,Panel,Jane Doe; John Smith,Main stage,What the session covers.
+date,start,end,title,format,speakers,stage,description,details,prompt1_label,prompt1,prompt2_label,prompt2,prompt3_label,prompt3
+2026-09-01,09:00,09:50,Opening keynote,Panel,Jane Doe; John Smith,Main stage,What the session covers.,"Who the session is for, what it covers in depth and what to expect.",What to ask the speaker,What should I ask the speaker after this session?,Sessions like this one,Which other sessions cover what this one does?,Where to read next,Where can I read more about this session's topic?

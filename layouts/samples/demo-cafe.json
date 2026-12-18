@@ -57,6 +57,7 @@
     "nav": true,
     "stayCal": false,
     "countBase": "https://www.bizplug.ai/go/coffee-shops/demo-cafe",
+    "crash": "https://www.bizplug.ai/go/coffee-shops",
     "listing": "panel",
     "listingGrid": true,
     "eventPanels": true,

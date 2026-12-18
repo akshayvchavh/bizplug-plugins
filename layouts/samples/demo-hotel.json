@@ -57,6 +57,7 @@
     "nav": true,
     "stayCal": true,
     "countBase": "https://www.bizplug.ai/go/hospitality/demo-hotel",
+    "crash": "https://www.bizplug.ai/go/hospitality",
     "listing": "panel",
     "listingGrid": true,
     "eventPanels": true,
@@ -101,7 +102,8 @@
         "match": "match_home",
         "plan": "plan_stay",
         "whatsapp": "continue_on_whatsapp"
-      }
+      },
+      "savedFirst": true
     },
     "engine": "stay",
     "span": "nights",

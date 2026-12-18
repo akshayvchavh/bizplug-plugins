@@ -615,7 +615,7 @@
         if (asking || st.screen !== sc.id || document.hidden || el.isConnected === false) return;
         asking = true;
         var r = null;
-        try { r = await opts.call(name, {}); } catch (e) { r = null; }
+        try { r = await opts.call(name, {}); } catch { r = null; }
         asking = false;
         if (!r || r.error || st.screen !== sc.id) return;
         var same = JSON.stringify(r) === JSON.stringify(st.results[name]);

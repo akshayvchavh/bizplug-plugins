@@ -121,9 +121,17 @@ Columns (first row of the file, exactly these names):
 - `speakers`: Speakers, text. The speakers' names, separated by semicolons, as in speakers.csv. Example: Jane Doe; John Smith
 - `stage`: Where, text. Stage, hall or room. Example: Main stage
 - `description`: About, text. One or two sentences. Example: What the session covers.
+- `details`: Details, text. From plugin version 0.154.0: up to 1500 characters, a longer text on the session's page in the card, in your own words. Example: Who the session is for, what it covers in depth and what to expect.
+- `prompt1_label`: Prompt 1 button, text. From plugin version 0.154.0: up to 40 characters, the words on a button on the session's page. Example: What to ask the speaker
+- `prompt1`: Prompt 1, text. Up to 300 characters, in your own words. Sent as the visitor's own question when they press the button, and answered from your programme. Needs prompt1_label. Example: What should I ask the speaker after this session?
+- `prompt2_label`: Prompt 2 button, text. Up to 40 characters, the words on the second button. Example: Sessions like this one
+- `prompt2`: Prompt 2, text. Up to 300 characters. Needs prompt2_label. Example: Which other sessions cover what this one does?
+- `prompt3_label`: Prompt 3 button, text. Up to 40 characters, the words on the third button. Example: Where to read next
+- `prompt3`: Prompt 3, text. Up to 300 characters. Needs prompt3_label. Example: Where can I read more about this session's topic?
 
 How to collect it:
 1. Copy the agenda from the event's own programme page: one row per session, with its date, times, title and speakers.
+2. Write details and prompts yourself, only where they help a visitor: what the session is for, what to ask, where to read next. Never invent a fact about a session or a speaker.
 
 ### speakers.csv (optional, up to 1000 rows)
 The speakers, for Speakers.
