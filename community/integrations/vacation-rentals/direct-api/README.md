@@ -1,9 +1,13 @@
 # bizplug-direct-api
 
 An adapter that serves a host's homes, open nights and prices from the host's **own booking system** to their
-[BizPlug](https://www.bizplug.ai) plug-in in ChatGPT and Claude. It speaks BizPlug's
+[BizPlug](https://www.bizplug.ai) plugin in ChatGPT and Claude. It speaks BizPlug's
 [`stay/1`](https://github.com/msg2ai/bizplug-plugins/blob/main/integrations/stay-1.md) contract on one side and, on
 the other, a booking system that offers the four calls below on an address the host gives when connecting.
+
+In BizPlug's portal it is listed as **Custom API**: a host whose booking system is their own picks Custom API under
+Property management systems (PMS), next to Guesty, Hospitable, Lodgify and the other listed systems, and gives the
+address and key of their own API.
 
 MIT licence. No database, no dependencies, no call to an AI. No guest data is kept, and nothing is written to the
 host's system.
@@ -15,7 +19,7 @@ host's system.
 | `GET {api_base}/listings?apikey=` | The homes: id (`sourceId`), name, guests it sleeps, bedrooms, bathrooms, summary, photos, the home's page (`directBookingUrl`), minimum stay, pets |
 | `GET {api_base}/rates?apikey=&propertyid=&mindate=&maxdate=` | Each night's base price and minimum stay |
 | `GET {api_base}/quote?apikey=&propertyid=&check_in=&check_out=` | The total the website charges for a stay, with its discount, cleaning fee and taxes |
-| `GET {api_base}/ecbo/{propertyId}` | The reserved stays, as iCalendar (end date not included) |
+| `GET {api_base}/ecbo/{propertyId}` | The reserved stays of that home, as iCalendar (no key; end date not included) |
 
 The exact fields and error codes are in `src/client.ts`.
 
@@ -36,11 +40,47 @@ another reason, answers for another stay or currency, or gives a total that cann
 At most eight calls reach a booking system at once from one process, and a read that failed quickly (a 5xx, a
 dropped connection) is asked once more while BizPlug is still waiting.
 
+## Reserved dates
+
+Each home's feed is read again every two minutes, so a new, changed or cancelled reservation shows the next time a
+guest asks. Nobody uploads the dates as a file.
+
+- A stay takes its nights from `DTSTART` up to, not including, `DTEND`. All-day dates (`DTSTART;VALUE=DATE` and
+  `DTEND;VALUE=DATE`) are what the adapter expects; a date-time is read as the date it writes, whatever its zone or
+  offset.
+- An event with a `DURATION` takes the whole days and weeks it names; one with neither `DTEND` nor `DURATION` takes
+  one day.
+- An event marked `STATUS:CANCELLED` was cancelled: its nights are free.
+- Two events over the same nights reserve them once.
+- An event that cannot be read makes the whole feed unreadable, and the adapter answers 503 for that home's
+  calendar and for any stay in it: no start, a date that is not one, an end before the start, a duration with hours
+  in it, a recurring event (`RRULE` or `RDATE`), or a feed that stops inside an event. A night is never offered on a
+  calendar only partly understood. BizPlug then uses the homes and dates the host published instead, and shows the
+  error on the host's Integrations tile.
+
+When the feed or the rates cannot be read (the system is down, answers slowly or in another form), BizPlug falls
+back the same way: the plugin shows the host's published homes with the dates the host uploaded, and nothing is
+priced from the adapter.
+
 ## Connecting
 
-The host fills in, in BizPlug's portal: the API address (`api_base`, https), the API key, optionally the currency
-(default USD) and the ids of the homes to offer (BizPlug offers at most 50; empty: every active home with a guest
-count). All of it is sealed in the connection token BizPlug holds and kept nowhere else.
+In the portal's **Custom API** form the host fills in: the API address (`api_base`, https), the API key, optionally
+the currency (default USD) and the ids of the homes to offer (`property_ids`; BizPlug offers at most 50; empty: every
+active home with a guest count). The address is the part the four calls have in common, before `/listings`,
+`/rates`, `/quote` and `/ecbo`. All of it is sealed in the connection token BizPlug holds and kept nowhere else.
+
+Connect checks the key and the homes by reading them, so a wrong address or key is refused with the reason.
+
+## What has been checked, and what has not
+
+- Before the adapter was merged it was run read-only against one booking system: connecting, the homes, a calendar,
+  a quote equal to the website's total, the signature and the booking link all answered.
+- `bizplug integration test` has not been run against the deployment, and no booking was completed through the link.
+- That system's read calls were sometimes slow (about 5 seconds). BizPlug waits 8 seconds for a read call and asks
+  for the calendars of up to 20 homes at once, so a booking system that answers slowly can make a month fail when
+  many homes are offered. BizPlug then uses the published homes and dates and shows the error on the Integrations
+  tile.
+- Connect it on a test plugin first and check its homes, open nights and prices against the website.
 
 ## Try it
 
@@ -53,4 +93,5 @@ npm test
 
 ## Settings
 
-Only the kit's variables (its README: Deploy). Nothing about a host is configured here.
+Only the kit's variables (its README: Deploy). Nothing about a host is configured here: each host's API address and
+key come with their connection.

@@ -248,14 +248,93 @@ test("a read that fails once is asked again; at most eight calls reach the API a
   assert.ok(most <= 8, `at most eight at once (saw ${most})`);
 });
 
+/** One event of a feed, and a calendar around events. Every home, date and address here is made up. */
+const event = (lines: string[]) => ["BEGIN:VEVENT", ...lines, "END:VEVENT"].join("\r\n");
+const feedOf = (events: string[]) => ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Casa Azul//EN", ...events, "END:VCALENDAR", ""].join("\r\n");
+const calendar = (text: string) => new Response(text, { headers: { "content-type": "text/calendar; charset=utf-8" } });
+/** A reservation as a feed writes it: whole days, the end not included. */
+const stayOf = (i: number, start: string, end: string, ...more: string[]) => event([`UID:${i}@casa-azul.example`, `DTSTART;VALUE=DATE:${start.replaceAll("-", "")}`, `DTEND;VALUE=DATE:${end.replaceAll("-", "")}`, ...more]);
+
 test("the reserved-dates feed: folded lines, date-times and a missing end are read; anything unreadable fails whole", () => {
   const ics = "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270420\r\nDTEND;VALUE=DATE:2027\r\n 0423\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nDTSTART:20270501T150000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
   assert.deepEqual(reservedStays(ics), [
     { start: "2027-04-20", end: "2027-04-23" },
     { start: "2027-05-01", end: "2027-05-02" },
   ]);
-  assert.throws(() => reservedStays("BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART;VALUE=DATE:soon\nEND:VEVENT\nEND:VCALENDAR"));
-  assert.throws(() => reservedStays("BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:Reserved\nEND:VEVENT\nEND:VCALENDAR"));
+  const good = stayOf(1, "2027-04-20", "2027-04-23");
+  const unreadable = [
+    event(["DTSTART;VALUE=DATE:soon"]),
+    event(["SUMMARY:Reserved"]),
+    event(["DTSTART;VALUE=DATE:20270420", "DTEND;VALUE=DATE:20270419"]),
+    event(["DTSTART;VALUE=DATE:20270230"]),
+    event(["DTSTART;VALUE=DATE:20270420", "DTSTART;VALUE=DATE:soon"]),
+    event(["DTSTART;VALUE=DATE:20270420", "DURATION:PT4H"]),
+    event(["DTSTART;VALUE=DATE:20270420", "DURATION:-P3D"]),
+    event(["DTSTART;VALUE=DATE:20270420", "DURATION:P999999999D"]),
+    event(["DTSTART;VALUE=DATE:20270420", "RRULE:FREQ=WEEKLY"]),
+    event(["DTSTART;VALUE=DATE:20270420", "RDATE;VALUE=DATE:20270427"]),
+    event(["DTSTART;VALUE=DATE:20270420", "BEGIN:VALARM", "ACTION:DISPLAY"]),
+  ];
+  for (const bad of unreadable) assert.throws(() => reservedStays(feedOf([good, bad])), JSON.stringify(bad));
+  // A feed that stops inside an event may have lost the event's end.
+  assert.throws(() => reservedStays(`${feedOf([good]).replace("END:VCALENDAR", "")}BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270420\r\n`));
+  // A feed with no event reserves nothing.
+  assert.deepEqual(reservedStays(feedOf([])), []);
+  assert.deepEqual(reservedStays(feedOf(["BEGIN:VTIMEZONE", "TZID:America/New_York", "BEGIN:DAYLIGHT", "DTSTART:19700308T020000", "RRULE:FREQ=YEARLY", "END:DAYLIGHT", "END:VTIMEZONE"])), []);
+});
+
+test("the reserved-dates feed: a cancelled reservation is not a stay; offsets, durations and lowercase names are read", () => {
+  assert.deepEqual(
+    reservedStays(
+      feedOf([
+        stayOf(1, "2027-04-20", "2027-04-23", "STATUS:CONFIRMED"),
+        // Cancelled: its nights are free again, although another reservation starts in them.
+        stayOf(2, "2027-04-22", "2027-04-25", "STATUS:CANCELLED"),
+        stayOf(3, "2027-04-24", "2027-04-26"),
+        // A date-time with an offset is read as the date it writes; a zone name is not converted either.
+        event(["UID:4@casa-azul.example", "DTSTART:20270610T150000-0400", "DTEND:20270613T100000-0400"]),
+        event(["UID:5@casa-azul.example", "dtstart;tzid=America/New_York:20270805T160000", "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT1H", "DTSTART:20270101T000000Z", "END:VALARM", "dtend;tzid=America/New_York:20270807T100000"]),
+        // A duration in whole days and weeks; the same reservation twice.
+        stayOf(6, "2027-07-01", "2027-07-10"),
+        event(["UID:7@casa-azul.example", "DTSTART;VALUE=DATE:20270701", "DURATION:P1W2D"]),
+        event(["UID:7@casa-azul.example", "DTSTART;VALUE=DATE:20270901", "DURATION:P2W"]),
+      ]),
+    ),
+    [
+      { start: "2027-04-20", end: "2027-04-23" },
+      { start: "2027-04-24", end: "2027-04-26" },
+      { start: "2027-06-10", end: "2027-06-13" },
+      { start: "2027-08-05", end: "2027-08-07" },
+      { start: "2027-07-01", end: "2027-07-10" },
+      { start: "2027-07-01", end: "2027-07-10" },
+      { start: "2027-09-01", end: "2027-09-15" },
+    ],
+  );
+});
+
+test("calendar and quote: nights a cancelled reservation took are open again; a feed that cannot be read fails whole", async () => {
+  // Villa Azul's feed: a reservation over 20 to 23 April was cancelled; another, over 22 to 24 April, stands.
+  const app = makeApp({ host: fakeHost({ now: () => NOW, on: (c) => (c.path === "/api/ecbo/1" ? calendar(feedOf([stayOf(1, "2027-04-20", "2027-04-23", "STATUS:CANCELLED"), stayOf(2, "2027-04-22", "2027-04-24")])) : undefined) }) });
+  // The website's own quote call knows the first reservation is cancelled too.
+  app.host.reserved.set(1, [{ start: "2027-04-22", end: "2027-04-24" }]);
+  const token = await app.connect();
+  const cal = await app.bizplug.call("GET", "/v1/calendar?unit=1&from=2027-04-19&to=2027-04-24", { token });
+  assert.equal(cal.status, 200, cal.text);
+  assert.deepEqual(
+    cal.json.days.map((d: { date: string; available: boolean }) => `${d.date} ${d.available ? "open" : "taken"}`),
+    ["2027-04-19 open", "2027-04-20 open", "2027-04-21 open", "2027-04-22 taken", "2027-04-23 taken", "2027-04-24 open"],
+  );
+  assert.equal((await quoteFor(app, token, { ...STAY, check_in: "2027-04-19", check_out: "2027-04-22" })).answer.state, "quoteable", "the cancelled nights can be booked");
+  assert.deepEqual((await quoteFor(app, token, { ...STAY, check_in: "2027-04-21", check_out: "2027-04-24" })).offer.availability, { available: false, reason: "dates_unavailable" });
+
+  for (const text of [feedOf([stayOf(1, "2027-04-20", "2027-04-23", "RRULE:FREQ=WEEKLY")]), "<html>Not found</html>"]) {
+    const brokenFeed = makeApp({ host: fakeHost({ now: () => NOW, on: (c) => (c.path === "/api/ecbo/1" ? calendar(text) : undefined) }) });
+    const t = await brokenFeed.connect();
+    const c = await brokenFeed.bizplug.call("GET", "/v1/calendar?unit=1&from=2027-04-19&to=2027-04-24", { token: t });
+    assert.deepEqual([c.status, c.json.error.code], [503, "upstream_unavailable"], "a calendar is never answered from a feed only partly understood");
+    const q = await brokenFeed.bizplug.call("POST", "/v1/quote", { token: t, body: { ...STAY, check_in: "2027-04-20", check_out: "2027-04-22" } });
+    assert.deepEqual([q.status, q.json.error.code], [503, "upstream_unavailable"], "and no stay is priced on it");
+  }
 });
 
 test("the booking page: the home's page with the WP Booking System date parameters and the guests", () => {
