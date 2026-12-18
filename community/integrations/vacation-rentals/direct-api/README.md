@@ -47,16 +47,17 @@ guest asks. Nobody uploads the dates as a file.
 
 - A stay takes its nights from `DTSTART` up to, not including, `DTEND`. All-day dates (`DTSTART;VALUE=DATE` and
   `DTEND;VALUE=DATE`) are what the adapter expects; a date-time is read as the date it writes, whatever its zone or
-  offset.
+  offset, and one written as 24:00 takes its own day too.
 - An event with a `DURATION` takes the whole days and weeks it names; one with neither `DTEND` nor `DURATION` takes
   one day.
 - An event marked `STATUS:CANCELLED` was cancelled: its nights are free.
 - Two events over the same nights reserve them once.
-- An event that cannot be read makes the whole feed unreadable, and the adapter answers 503 for that home's
-  calendar and for any stay in it: no start, a date that is not one, an end before the start, a duration with hours
-  in it, a recurring event (`RRULE` or `RDATE`), or a feed that stops inside an event. A night is never offered on a
-  calendar only partly understood. BizPlug then uses the homes and dates the host published instead, and shows the
-  error on the host's Integrations tile.
+- What cannot be read makes the whole feed unreadable, and the adapter answers 503 for that home's calendar and for
+  any stay in it: an event with no start, a date that is not one, an end before the start, a duration with hours in
+  it, or a recurring event (`RRULE` or `RDATE`); a text that does not begin with `BEGIN:VCALENDAR` (an error page
+  that mentions one); and a feed that stops before `END:VCALENDAR`, inside an event or between two, because the
+  reservations after the cut are not known. A night is never offered on a calendar only partly understood. BizPlug
+  then uses the homes and dates the host published instead, and shows the error on the host's Integrations tile.
 
 When the feed or the rates cannot be read (the system is down, answers slowly or in another form), BizPlug falls
 back the same way: the plugin shows the host's published homes with the dates the host uploaded, and nothing is
@@ -75,11 +76,16 @@ Connect checks the key and the homes by reading them, so a wrong address or key 
 
 - Before the adapter was merged it was run read-only against one booking system: connecting, the homes, a calendar,
   a quote equal to the website's total, the signature and the booking link all answered.
+- BizPlug's own side of `stay/1` was run against this adapter in one process, on the stand-in: connecting, a month's
+  calendar with exactly the reserved nights blocked, every rule above, a signed quote BizPlug accepts, an unavailable
+  stay, and the booking link.
 - `bizplug integration test` has not been run against the deployment, and no booking was completed through the link.
-- That system's read calls were sometimes slow (about 5 seconds). BizPlug waits 8 seconds for a read call and asks
-  for the calendars of up to 20 homes at once, so a booking system that answers slowly can make a month fail when
-  many homes are offered. BizPlug then uses the published homes and dates and shows the error on the Integrations
-  tile.
+- **A slow booking system fails.** The adapter gives a call 4 seconds. BizPlug waits 8 seconds for a calendar and
+  asks for the calendars of up to 20 homes at once, which the adapter reads eight calls at a time. Measured on a
+  stand-in that answers every call after the same delay, with nothing cached yet: a call that takes 4 seconds or
+  more always fails; 20 homes need every call under about 1.4 seconds, 12 homes under about 2.4 and 8 homes under
+  about 3.7. One real system's read calls were sometimes slow (about 5 seconds). When a month fails, BizPlug uses the
+  published homes and dates and shows the error on the Integrations tile.
 - Connect it on a test plugin first and check its homes, open nights and prices against the website.
 
 ## Try it
