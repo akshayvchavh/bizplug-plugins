@@ -1,6 +1,6 @@
 # BizPlug Meal Kits & Subscriptions
 
-Version 0.151.0. Pick a plan and order a weekly box for meal kits & subscriptions businesses.
+Version 0.153.0. Pick a plan and order a weekly box for meal kits & subscriptions businesses.
 
 - Main function: Pick a plan and order a weekly box
 - MCP server URL: `https://mcp.bizplug.ai/plugin/meal-kits` (streamable HTTP, no sign-in)
@@ -33,6 +33,8 @@ Version 0.151.0. Pick a plan and order a weekly box for meal kits & subscription
 
 ## Changes
 
+- **0.153.0** (17 December 2026): Events: your scrolling icons can be your own sponsors, every one you published, in order, with its logo and website.
+- **0.152.0** (17 December 2026): The area guide shows What's on only when you list local events, and says there are none only after a guest searches by date.
 - **0.151.0** (17 December 2026): Booking sites: pick your booking system, give each home's id, and guests choose add-ons before they book online.
 - **0.150.0** (16 December 2026): Vacation rentals: one calendar for all your homes, then each free home with its own calendar, prices and booking button.
 - **0.149.0** (16 December 2026): Vacation rentals: one guest picker, a plan made from the home your guest chose, homes by best fit, and a fuller booking request.

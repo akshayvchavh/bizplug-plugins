@@ -2501,11 +2501,15 @@ function areaView() {
   const tiles = (d.topics || []).map((t) => '<button class="ctile" data-ctopic="' + esc(t.topic + "|" + t.title) + '">' + (d.tileImages && t.image ? '<img class="ctimg" src="' + esc(t.image) + '" alt="" loading="lazy">' : "") + '<small>' + esc(t.label) + "</small><b>" + esc(t.title) + "</b><span>" + esc(t.text.slice(0, 90)) + (t.text.length > 90 ? "…" : "") + "</span></button>").join("");
   const ev = (d.events || []).map((e) => '<div class="it"><div class="nm"><b>' + esc(e.name) + '</b></div><div class="bl">' + esc(e.when) + (e.place ? " · " + esc(e.place) : "") + "</div>" + (e.description ? '<div class="bl">' + esc(e.description) + "</div>" : "") +
     '<div class="acts">' + (e.url ? '<button class="btn go" data-href="' + esc(e.url) + '">Its page</button>' : "") + '<button class="btn" data-own="1" data-ask="' + esc("Tell me more about " + e.name + " (" + e.when + (e.place ? ", " + e.place : "") + "): what to expect, tickets and how to get there. Tell me which parts are not from " + possOf(hostName(d)) + " list.") + '">Ask ' + esc(AI()) + "</button></div></div>").join("");
-  return top(o ? o.title : "Area guide") + '<div class="cgrid">' + tiles + "</div>" +
+  // 0.152.0 (areaEventsSection): no What's on section when the business lists no events, and the empty text only
+  // after a search by date (d.start or d.end); the first load, the next four months, shows nothing when it is empty.
+  const evSection = !d.eventsSection || d.hasEvents;
+  const empty = d.eventsSection && !d.start && !d.end ? "" : '<div class="empty">No events listed for these dates.</div>';
+  return top(o ? o.title : "Area guide") + '<div class="cgrid">' + tiles + "</div>" + (evSection ?
     '<div class="bar-top" style="margin-top:16px"><h3 style="font-size:15px">What&rsquo;s on · ' + esc(d.range || "") + "</h3></div>" +
     // 0.142.0 (areaDateChecks): neither date before today (min on both inputs), and the range is checked before the search.
     '<div class="row">' + field("cstart", "From", { type: "date", min: d.checkDates ? isoDay(new Date()) : "" }) + field("cend", "To", { type: "date", min: d.checkDates ? isoDay(new Date()) : "" }) + '</div><div class="actions" style="margin-top:6px"><button class="btn" data-act="cevents">Show events for these dates</button></div>' + (d.checkDates ? errLine() : "") +
-    '<div class="list" style="margin-top:10px">' + (ev || '<div class="empty">No events listed for these dates.</div>') + "</div>" +
+    '<div class="list" style="margin-top:10px">' + (ev || empty) + "</div>" : "") +
     '<div class="note">As written by ' + esc(hostName(d)) + ".</div>" + (open && wideNow() ? areaSheet(open, d) : "");
 }
 // 0.88.0 (menu-card.ts): the menu of dishes to read: a hotel's room service menu, a restaurant's menu. By section; a

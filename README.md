@@ -166,10 +166,12 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plugin. Questions: info@bizplug.ai.
 
-## Version 0.151.0
+## Version 0.153.0
 
 All 94 plugins share one version. What changed in each:
 
+- **0.153.0** (17 December 2026): Events: your scrolling icons can be your own sponsors, every one you published, in order, with its logo and website.
+- **0.152.0** (17 December 2026): The area guide shows What's on only when you list local events, and says there are none only after a guest searches by date.
 - **0.151.0** (17 December 2026): Booking sites: pick your booking system, give each home's id, and guests choose add-ons before they book online.
 - **0.150.0** (16 December 2026): Vacation rentals: one calendar for all your homes, then each free home with its own calendar, prices and booking button.
 - **0.149.0** (16 December 2026): Vacation rentals: one guest picker, a plan made from the home your guest chose, homes by best fit, and a fuller booking request.
