@@ -276,8 +276,13 @@ test("the reserved-dates feed: folded lines, date-times and a missing end are re
     event(["DTSTART;VALUE=DATE:20270420", "BEGIN:VALARM", "ACTION:DISPLAY"]),
   ];
   for (const bad of unreadable) assert.throws(() => reservedStays(feedOf([good, bad])), JSON.stringify(bad));
-  // A feed that stops inside an event may have lost the event's end.
+  // A feed that stops early may have lost an event's end, or the reservations after the cut.
   assert.throws(() => reservedStays(`${feedOf([good]).replace("END:VCALENDAR", "")}BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270420\r\n`));
+  assert.throws(() => reservedStays(feedOf([good]).replace("END:VCALENDAR", "")), "cut between two events");
+  assert.throws(() => reservedStays("BEGIN:VCALENDAR\r\n"), "cut after its first line");
+  // An error page that mentions a calendar is not one.
+  for (const page of ["<html>Not found</html>", "<html><pre>BEGIN:VCALENDAR\nEND:VCALENDAR</pre></html>", "BEGIN:VCALENDAR"])
+    assert.throws(() => reservedStays(page), page);
   // A feed with no event reserves nothing.
   assert.deepEqual(reservedStays(feedOf([])), []);
   assert.deepEqual(reservedStays(feedOf(["BEGIN:VTIMEZONE", "TZID:America/New_York", "BEGIN:DAYLIGHT", "DTSTART:19700308T020000", "RRULE:FREQ=YEARLY", "END:DAYLIGHT", "END:VTIMEZONE"])), []);
@@ -298,6 +303,8 @@ test("the reserved-dates feed: a cancelled reservation is not a stay; offsets, d
         stayOf(6, "2027-07-01", "2027-07-10"),
         event(["UID:7@casa-azul.example", "DTSTART;VALUE=DATE:20270701", "DURATION:P1W2D"]),
         event(["UID:7@casa-azul.example", "DTSTART;VALUE=DATE:20270901", "DURATION:P2W"]),
+        // An end written as 24:00 is the end of that day, so the day itself is taken.
+        event(["UID:8@casa-azul.example", "DTSTART;VALUE=DATE:20270910", "DTEND:20270911T240000Z"]),
       ]),
     ),
     [
@@ -308,6 +315,7 @@ test("the reserved-dates feed: a cancelled reservation is not a stay; offsets, d
       { start: "2027-07-01", end: "2027-07-10" },
       { start: "2027-07-01", end: "2027-07-10" },
       { start: "2027-09-01", end: "2027-09-15" },
+      { start: "2027-09-10", end: "2027-09-12" },
     ],
   );
 });
@@ -327,7 +335,7 @@ test("calendar and quote: nights a cancelled reservation took are open again; a 
   assert.equal((await quoteFor(app, token, { ...STAY, check_in: "2027-04-19", check_out: "2027-04-22" })).answer.state, "quoteable", "the cancelled nights can be booked");
   assert.deepEqual((await quoteFor(app, token, { ...STAY, check_in: "2027-04-21", check_out: "2027-04-24" })).offer.availability, { available: false, reason: "dates_unavailable" });
 
-  for (const text of [feedOf([stayOf(1, "2027-04-20", "2027-04-23", "RRULE:FREQ=WEEKLY")]), "<html>Not found</html>"]) {
+  for (const text of [feedOf([stayOf(1, "2027-04-20", "2027-04-23", "RRULE:FREQ=WEEKLY")]), feedOf([stayOf(1, "2027-04-20", "2027-04-23")]).replace("END:VCALENDAR", ""), "<html>Not found</html>", "<html><pre>BEGIN:VCALENDAR\r\nEND:VCALENDAR</pre></html>"]) {
     const brokenFeed = makeApp({ host: fakeHost({ now: () => NOW, on: (c) => (c.path === "/api/ecbo/1" ? calendar(text) : undefined) }) });
     const t = await brokenFeed.connect();
     const c = await brokenFeed.bizplug.call("GET", "/v1/calendar?unit=1&from=2027-04-19&to=2027-04-24", { token: t });
